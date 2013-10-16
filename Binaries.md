@@ -1,0 +1,1 @@
+Please download the latest version from http://sourceforge.net/projects/elenalang

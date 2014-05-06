@@ -87,7 +87,7 @@ ELENA does not support multiple inheritance, though it is possible to inherit th
          = MyClass new &Field1:(theField1 + aField1) &Field2:(theField2 + aField2).
     }
     
-To create a class instance we have to send a message (usually new) to its symbol (a class symbol is declared explicitly for every class and can be used as a normal one)
+To create a class instance we have to send a message (usually new) to its symbol (a class symbol is declared implicitly for every class and can be used as a normal one)
 
     #var anObject := DerivedClass new &field1:1 &field2:1. // DerivedClass is a symbol
 

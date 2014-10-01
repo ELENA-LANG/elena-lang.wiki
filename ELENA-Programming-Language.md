@@ -1,10 +1,10 @@
-Introduction
+1. Introduction
 --
 
 ELENA is a general-purpose, object-oriented, polymorphic language with late binding. 
 It promotes more object-oriented program design, reusable and more standardized code. 
 
-Namespaces
+1.1. Namespaces
 --
 
 Any ELENA program or library consists of modules (files with .NL extension) containing 
@@ -17,7 +17,7 @@ namespace and the output type (stand-alone executable, VM executable or a librar
 The project may produce several modules if it contains the files located in sub folders 
 (the new module namespace consists of the root one plus the folder relative path)
 
-Messaging
+1.2. Messaging
 --
 
 As in the most of dynamic object-oriented languages the main way to interact with objects in ELENA is sending a message. Unlike others the message name is structured and consists of a verb, a signature and a parameter counter. The verb defines a message action, for example read or write some data. There are only limited set of possible verbs (e.g. eval[uate], add, set, get, run, seek and so on). In general the signature is user defined and describes the message parameters. It can be used to define some custom 
@@ -52,7 +52,7 @@ The generic message can have several parameters as well:
     consoleEx writeLine:”a+b=”: (a + b).
 
 
-Classes, Roles and Symbols
+1.3. Classes, Roles and Symbols
 --
 
 ELENA is an object-oriented language, so to create a program we have to declare new classes.
@@ -111,7 +111,7 @@ A static symbol is the class instance which state is preserved. There could be o
 
     #static SingletonClass = DerivedClass new &field:0 &field:0.
 
-Code blocks
+1.4. Code blocks
 --
 
 ELENA code block consists of a sequence of statements. The block is enclosed in square brackets and may contain nested sub code blocks (which in fact are inline action classes). The statement terminator is a dot.
@@ -152,7 +152,7 @@ It is possible to declare the block variable and assigns the value to it. The va
     #var aRetVal := Integer new:0.
 
 
-Conditional branching
+1.5. Conditional branching
 --
 ELENA like Smalltalk does not support any special language constructs to implement the conditional branching. Instead special Boolean symbols (system’true and system’false) are used. All conditional operations should return these symbols as a result.
 

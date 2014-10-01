@@ -258,3 +258,13 @@ The raw input stream of Unicode characters is reduced by ELENA DFA into a sequen
 			<operator>
 
 Of these basic elements, only tokens are significant in the syntactic grammar of an ELENA program.
+
+2.1. White space
+--
+ELENA White space are a space, a horizontal tab and line terminators. They are used to separate tokens.
+
+	<white space> :
+		SP (space)
+		HT (horizontal tab)
+		CR (return)
+		LF (new line)

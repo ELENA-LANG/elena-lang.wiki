@@ -229,3 +229,32 @@ A switch statement can be implemented using => operator
                  
                  ^ true.
             ].
+
+2. Lexical Structure
+--
+
+An ELENA module consists of one or more source files. A source file is an ordered sequence of Unicode characters (usually encoded with the UTF-8 encoding).
+
+There are several sequences of input elements: white space, comments and tokens. The tokens are the identifiers, keywords, literals, operators 
+and punctuators.
+
+The raw input stream of Unicode characters is reduced by ELENA DFA into a sequence of <input elements>. 
+
+	<input> :
+			{ <input element> }*
+		
+	<input element> :
+			<white space>
+			<comment>
+			<token>
+			
+	<token> :
+			<identifier>
+			<full identifier>
+			<local identifier>
+			<keyword>
+			<literal>
+			<punctuator>
+			<operator>
+
+Of these basic elements, only tokens are significant in the syntactic grammar of an ELENA program.

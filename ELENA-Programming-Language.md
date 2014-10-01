@@ -268,3 +268,42 @@ ELENA White space are a space, a horizontal tab and line terminators. They are u
 		HT (horizontal tab)
 		CR (return)
 		LF (new line)
+	
+2.2. Comments	
+--
+
+ELENA uses c++-style comments:
+
+   /* block comment */
+
+   // end-of-line comment
+
+	<comment> :
+		<block comment>
+		<end-of-line comment>
+		
+	<block comment> :
+		'/' '*' <block comment tail>
+		
+	<end-of-line comment> :	
+		'/' '/' { <not line terminator> }*
+		
+	<block comment tail> :
+		'*' <block comment star tail> 
+                <not star> <block comment tail>
+		
+	<block comment star tail> :
+		'/' 
+                '*' <block comment star tail> 
+                <neither star nor slash> <block comment tail>
+		
+	<not star> :
+		any Unicode character except '*'
+		
+	<neither star nor slash> :
+		any Unicode character except '*' and '/'
+
+	<not line terminator> :
+		any symbol except LR and CF
+
+ELENA comments do not nest. Comments do not occur inside string literals

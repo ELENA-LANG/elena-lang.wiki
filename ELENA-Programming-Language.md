@@ -238,7 +238,7 @@ An ELENA module consists of one or more source files. A source file is an ordere
 There are several sequences of input elements: white space, comments and tokens. The tokens are the identifiers, keywords, literals, operators 
 and punctuators.
 
-The raw input stream of Unicode characters is reduced by ELENA DFA into a sequence of <input elements>. 
+The raw input stream of Unicode characters is reduced by ELENA DFA into a sequence of %3cinput elements%3c. 
 
 	<input> :
 			{ <input element> }*

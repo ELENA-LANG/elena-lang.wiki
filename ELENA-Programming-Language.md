@@ -1,5 +1,5 @@
 1. Introduction
---
+-
 
 ELENA is a general-purpose, object-oriented, polymorphic language with late binding. 
 It promotes more object-oriented program design, reusable and more standardized code. 

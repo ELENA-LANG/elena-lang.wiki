@@ -1,11 +1,11 @@
 1. Introduction
--
+--
 
 ELENA is a general-purpose, object-oriented, polymorphic language with late binding. 
 It promotes more object-oriented program design, reusable and more standardized code. 
 
 1.1. Namespaces
-----
+---
 
 Any ELENA program or library consists of modules (files with .NL extension) containing 
 classes and symbols. Every class or symbol may be referred by its namespace 

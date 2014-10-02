@@ -307,3 +307,56 @@ ELENA uses c++-style comments:
 		any symbol except LR and CF
 
 ELENA comments do not nest. Comments do not occur inside string literals
+
+2.3. Identifiers
+--
+
+An identifier is a sequence of letters, underscore and digits starting with letter or underscore. An identifier length is restricted 
+in the current compiler design (maximal 255 characters)
+
+	<identifier> :
+		<letter> { <letter or digit> }*
+		
+	<letter> :
+		Unicode character except white space, punctuator or operator
+		'_'
+		
+	<letter or digit> :
+		<letter>
+		Digit 0-9
+		
+ELENA identifiers are case sensitive.
+
+2.4. Full identifiers
+--
+
+A full identifier is a sequence of identifiers separated with "'" characters. It consists of a namespace and a proper name.  
+A full identifier length is restricted in the current compiler design (maximal 255 characters)
+
+	<full identifier> :
+		[ <name space> ]? "'" <identifier>		
+		
+	<name space> :
+		<identifier> [ "'" { <identifier> } ]*
+		
+2.5. Local identifiers
+--
+
+A local identifier is a sequence of letters, underscore and digits starting with '$' character. A local identifier length is restricted 
+in the current compiler design (maximal 255 characters)
+
+	<local identifier> :
+		'$' <identifier>
+		
+2.6. Keywords
+--
+
+A keyword is a sequence of letters starting with '#' character. Currently only following keywords are used though others reserved for future use: 
+#class, #symbol, #static, #field, #method, #constructor, #var, #loop, #define, #type, #throw, #break. Keywords can be placed only in the beginning 
+of the statement.
+	
+	<local identifier> :
+		'#' { <letter> }+
+	
+	<letter> :
+		Unicode characters

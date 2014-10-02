@@ -361,3 +361,120 @@ of the statement.
 	
 	<letter> :
 		Unicode character
+
+2.7. Literals
+---
+
+A literal is the source code representation of a value.
+
+	<literal> :
+		<integer>
+		<float>
+		<string>
+		
+2.7.1. Integer literals
+----
+
+An integer literal may be expressed in decimal (base 10) or hexadecimal(16).
+
+	<integer> :
+		<decimal integer>
+		<hexadecimal integer>
+		
+	<decimal integer> :
+		[ <sign> ] { <digit> }+
+
+	<sign> :
+		"+"
+		"-"
+		
+	<digit> :
+		digit 0-9
+		
+	<hexadecimal integer> :
+		<digit> <digit or hexdigit>* 'h'
+		
+	<digit or hexdigit> :
+		<digit>		
+		one of following character - a b c d e f A B C D E F
+		
+2.7.2. Floating-point literals
+----
+
+A floating-point literal has the following parts: a whole-number part, a decimal point, and fractional part, an exponent.  The exponent, if present, 
+is indicated by the Unicide letter 'e' or 'E' followed by an optionally signed integer.
+
+At least one digit, in either the whole number or the fraction part, and a decimal point or an exponent are required. All other parts are optional.
+
+	<float> :
+		{ <digit> }* '.' { <digit> }* [ <exponent> ] 'r'
+		{ <digit> }+ <exponent> 'r'
+		
+	<digit> :
+		digit 0-9
+
+	<exponent> :
+		<exponent sign> <integer>
+		
+	<exponent sign> :
+		either 'E' or 'e'
+		
+	<integer> :
+		<sign>? <digit>+
+		
+	<sign> :
+		"+"
+		"-"
+
+Real literals are represented with 64-bit double-precision binary floating-point formats.
+
+2.7.3. String literal
+----
+
+A string literal consists of zero or more characters enclosed in double quotes. Characters may be represented by escape sequences.
+
+	<string> : 
+		'"' <string tail> '"'
+		
+	<string tail> :
+		<string character> { <string tail> }*
+		<escape sequence>  { <string tail> }*
+		'%' '%' { <string tail> }*
+		'"' '"' { <string tail> }*
+		
+	<string character> :
+		any character except CR or LF or '"'
+		
+2.7.4. String literal escape sequences
+----
+
+The string literal escape sequences allow for the representation of some non-graphic character as well as the double quote and percent character.
+
+	<escape sequence> :
+		'%' <decimal escape>
+		
+	<decimal escape> :
+		{ <digit> }+
+		<alert>
+		<backspace>
+		<horizontal tab>
+		<carriage return>
+		<new line>
+		
+	<digit> :
+		digit 0-9
+    
+	<alert> :
+		'a'
+    
+	<backspace> :
+		'b'
+    
+	<horizontal tab> :
+		't'
+    
+	<carriage return> :
+		'r'
+    
+	<new line> :
+		'n'

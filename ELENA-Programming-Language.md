@@ -352,7 +352,7 @@ in the current compiler design (maximal 255 characters)
 --
 
 A keyword is a sequence of letters starting with '#' character. Currently only following keywords are used though others reserved for future use: 
-#class, #symbol, #static, #field, #method, #constructor, #var, #loop, #define, #type, #throw, #break. Keywords can be placed only in the beginning 
+<nowiki>#class, #symbol, #static, #field, #method, #constructor, #var, #loop, #define, #type, #throw, #break. </nowiki> Keywords can be placed only in the beginning 
 of the statement.
 	
 	<local identifier> :

@@ -477,3 +477,13 @@ The string literal escape sequences allow for the representation of some non-gra
     
 	<new line> :
 		'n'
+		
+2.8. Operators and punctuators
+---
+
+There are several kinds of operators and punctuators. Operators are short-cut form of messages taking one operand. Punctuators are for grouping and separating. 
+
+	<operator-or-punctuator> : one of
+		'(', ')', '[', ']', '<', '>', '{', '}', '.', ',', '|', ':', '::', '=', '=>', 
+		 '+', '-', '*', '/', '+=', '-=', '*=', '/=', '||', '&&', '^^', '<<', '>>', ':='
+

@@ -254,8 +254,7 @@ The raw input stream of Unicode characters is reduced by ELENA DFA into a sequen
 			<local identifier>
 			<keyword>
 			<literal>
-			<punctuator>
-			<operator>
+			<operator-or-punctuator>
 
 Of these basic elements, only tokens are significant in the syntactic grammar of an ELENA program.
 

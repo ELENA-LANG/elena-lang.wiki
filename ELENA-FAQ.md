@@ -69,7 +69,7 @@
     x := 0F0h or: 0Fh.                                          // or bits
     x := 0FFh xor: 0Fh.                                         // xor bits
     x := 0FFh not.                                              // invert bits
-    x := 0Fh shift: -4.                                         // left shift
-    x := 0F0h shift: 4.                                         // right shift
+    x := 0Fh shift &index: -4.                                  // left shift
+    x := 0F0h shift &index: 4.                                  // right shift
     b := 0FFh allMask: 0Fh.                                     // test if all bits set in mask set in receiver
     b := 0FFh anyMask: 0Fh.                                     // test if any bits set in mask set in receiver

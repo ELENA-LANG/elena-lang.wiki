@@ -33,7 +33,7 @@
     #var y := 2.
     #var b := (x == y).                                           // equals
     b := (x != y).                                                // not equals
-    b := (x equal &type'object: y).                               // identical
+    b := (x equal &reference: y).                                 // identical
     b := (x > y).                                                 // greater than
     b := (x < y).                                                 // less than"
     b := (x >= y).                                                // greater than or equal

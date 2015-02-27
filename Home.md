@@ -1,1 +1,1 @@
-Welcome to the elena-lang wiki!
+ELENA is a general-purpose, object-oriented, polymorphic language with late binding

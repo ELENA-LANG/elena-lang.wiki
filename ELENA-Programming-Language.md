@@ -1,7 +1,9 @@
 1. Introduction
 --
 
-ELENA is a general-purpose, object-oriented, polymorphic language with late binding.
+ELENA is a general-purpose, object-oriented, polymorphic language with late binding. 
+It features message dispatching / manipulation, dynamic object mutation, a script 
+engine / interpreter and group object support.
 
 1.1. Namespaces
 ---

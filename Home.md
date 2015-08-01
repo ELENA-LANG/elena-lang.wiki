@@ -17,7 +17,7 @@ generic handler which will be called for all incoming messages.
 The project includes ELENA documentation, standard library source code, 
 samples, command-line compiler, IDE.
 
-Currently Win32-x86 (Windows 7/8) / Linux-I386 (alpha) platforms are supported.
+Currently Win32-x86 (Windows 7/8/10) / Linux-I386 (alpha) platforms are supported.
 
 Features:
 - Pure polymorphic object oriented language

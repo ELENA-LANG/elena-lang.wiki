@@ -1,3 +1,5 @@
+## Description
+
 ELENA is a general-purpose, object-oriented, polymorphic language with late binding.
 It features message dispatching / manipulation, dynamic object mutation, a script
 engine / interpreter and group object support.
@@ -20,9 +22,10 @@ See full description [here](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-
 The project includes ELENA documentation, standard library source code, 
 samples, command-line compiler, IDE.
 
+## OS requirements
 Currently Win32-x86 (Windows 7/8/10) / Linux-I386 (alpha) platforms are supported.
 
-Features:
+## Features
 - Pure polymorphic object oriented language
 - Dynamic "class mutation"
 - Message dispatching

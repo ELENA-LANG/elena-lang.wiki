@@ -13,7 +13,8 @@ is considered to be generic and can be qualified (by dispatching).
 If the object wants to handle the message it has to contain the method with the same name.
 If no method mapping was found the flow is considered to be broken and the control goes to
 the next alternative flow (exception handler) or the program is stopped. It is possible to declare
-generic handler which will be called for all incoming messages.    
+generic handler which will be called for all incoming messages.
+
 The project includes ELENA documentation, standard library source code, 
 samples, command-line compiler, IDE.
 

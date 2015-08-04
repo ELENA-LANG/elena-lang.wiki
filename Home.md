@@ -15,6 +15,8 @@ If no method mapping was found the flow is considered to be broken and the contr
 the next alternative flow (exception handler) or the program is stopped. It is possible to declare
 generic handler which will be called for all incoming messages.
 
+See full description [here](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Programming-Language)
+
 The project includes ELENA documentation, standard library source code, 
 samples, command-line compiler, IDE.
 

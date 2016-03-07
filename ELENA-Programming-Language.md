@@ -28,7 +28,7 @@ The simple code to send a message looks like this:
 
     console write:"Hello World".
 
-Note: *write* is a generic message; a literal constant is a parameter. 
+Note: *write* is a generic message; a literal constant is a parameter. A dot is a statement terminator.
 
 Several messages can be send in one statement, the parameter itself may be result of object interactions as well:
 

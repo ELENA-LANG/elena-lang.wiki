@@ -131,22 +131,17 @@ Closure is a special case of the nested class and consists of the code enclosed 
 1.4. Code blocks
 --
 
-ELENA code block consists of a sequence of statements. The block is enclosed in square brackets and may contain nested sub code blocks (which in fact are inline action classes). The statement terminator is a dot.
+ELENA code block consists of one or more declarations and statements. The block is enclosed in square brackets and may contain nested sub code blocks. The statement terminator is a dot.
 
-    #method printAckermann &n:n &m:m
+    control run &int:0 &int:MAX &every: (&int:i)
     [
-        control forrange &int:0 &int:n &do: (&int:i)
-        [
-            control forrange &int:0 &int:m &do: (&int:j)
-            [
-                ...
-                
-                console writeLine.
-            ].
-        ].
-    ]
+        pi += -1.0r power &int:i / (2*i+1) * 4.
+    ].
 
-When a method should return a result (other than self) return statement is used. It should be the last statement in the block.
+    console writeLine:pi.
+    console writeLine:"Time elapsed in msec:":(aDiff milliseconds).
+
+When a method should return a result (other than $self) return statement is used. It should be the last statement in the block.
 
     [
         ...

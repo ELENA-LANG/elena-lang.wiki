@@ -184,8 +184,6 @@ This expression can be written using special operators
       ? [ r append:(n + 1). ]
       ! [ r append:(m + n). ].
 
-Note: the main difference between using explicit messages and conditional operators is that the compiler may optimize the resulting code in the later case.
-
 We could omit true or else part
 
     (m == 0) 

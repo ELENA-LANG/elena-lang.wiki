@@ -208,15 +208,15 @@ Note that in this case both condition will be evaluated even if the first one is
 A switch statement can be implemented using => operator
 
     ^ aBulls =>
-         -1 ? [ consoleEx writeLine:"Not a valid guess.". ^ true. ]
+         -1 ? [ console writeLine:"Not a valid guess.". ^ true. ]
           4 ? [ 
-                  consoleEx writeLine:"Congratulations! You have won!". 
+                  console writeLine:"Congratulations! You have won!". 
                   ^ false. 
               ]
             ! [
                  theAttempt += 1.
                  
-                 consoleEx writeLine:
+                 console writeLine:
                       "Your Score is " : aBulls 
                       : " bulls and " : aCows : " cows".
                  

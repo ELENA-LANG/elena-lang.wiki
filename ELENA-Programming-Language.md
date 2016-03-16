@@ -53,7 +53,7 @@ The generic message can have several parameters as well:
 
 
 1.3. Classes, Symbols, Nested classes and Closures
---
+---
 
 ELENA is an object-oriented language. To create a program we have	 to declare new classes and symbols.
 
@@ -129,7 +129,7 @@ Closure is a special case of the nested class and consists of the code enclosed 
 
 
 1.4. Code blocks
---
+---
 
 ELENA code block consists of one or more declarations and statements. The block is enclosed in square brackets and may contain nested sub code blocks. The statement terminator is a dot.
 
@@ -223,6 +223,35 @@ A switch statement can be implemented using => operator
                  
                  ^ true.
             ].
+
+1.6. Hello world program
+---
+
+To write a simple console application, we have to declare the program main symbol - an object handling _eval[0]_ message. The simplest way is to declare nested stateless class:
+
+    #symbol program =
+    {
+        eval
+        [
+            system'console writeLine:"Hello World" .
+        ] 
+    }.
+
+A nested class containing only one _eval_ method can be declared as a closure:
+
+    #symbol program =
+    [
+        system'console writeLine:"Hello World" .
+    ].
+
+Finally we may import system namespace:
+
+    #import system.
+
+    #symbol program =
+    [
+        system'console writeLine:"Hello World" .
+    ].
 
 2. Lexical Structure
 --

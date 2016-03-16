@@ -249,7 +249,7 @@ Finally we may import system namespace:
 
     #symbol program =
     [
-        system'console writeLine:"Hello World" .
+        console writeLine:"Hello World" .
     ].
 
 # 2. Interactions

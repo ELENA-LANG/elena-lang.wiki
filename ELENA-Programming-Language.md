@@ -190,7 +190,7 @@ We could omit true or else part
 
 Boolean symbols supports basic logical operations (AND, OR, XOR and NOT), so several conditions can be checked
 
-    (aChar >= 48) and:(aChar < 58)
+    ((aChar >= 48) and:(aChar < 58))
     ? [
         theToken += aChar.
     ]
@@ -200,7 +200,7 @@ Boolean symbols supports basic logical operations (AND, OR, XOR and NOT), so sev
 
 Note that in this case both condition will be evaluated even if the first one is false. If we want to use short-circuit evaluation, lazy expression should be used:
 
-    (x >= 0)and:[ array@x != 0] ?
+    ((x >= 0)and:[ array@x != 0]) ?
     [
         ...
     ]

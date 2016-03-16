@@ -1,5 +1,4 @@
-1. Introduction
---
+# 1. Introduction
 
 ELENA is a general-purpose, object-oriented, polymorphic language with late binding. It features message dispatching/manipulation, dynamic object mutation, a script engine / interpreter and group object support.
 
@@ -253,7 +252,9 @@ Finally we may import system namespace:
         system'console writeLine:"Hello World" .
     ].
 
-2. Lexical Structure
+# 2. Interactions
+
+# 3. Lexical Structure
 --
 
 An ELENA module consists of one or more source files. A source file is an ordered sequence of Unicode characters (usually encoded with the UTF-8 encoding).

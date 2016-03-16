@@ -226,7 +226,7 @@ A switch statement can be implemented using => operator
 1.6. Hello world program
 ---
 
-To write a simple console application, we have to declare the program main symbol - an object handling _eval[0]_ message. The simplest way is to declare nested stateless class:
+To write a simple console application, we have to declare the program main symbol - an object handling _eval[0]_ message. The simplest way is to declare a nested class:
 
     #symbol program =
     {

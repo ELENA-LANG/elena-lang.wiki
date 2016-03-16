@@ -166,40 +166,23 @@ It is possible to declare the block variable and assigns the value to it. The va
 
 1.5. Conditional branching
 --
-ELENA like Smalltalk does not support any special language constructs to implement the conditional branching. Instead special Boolean symbols (system’true and system’false) are used. All conditional operations should return these symbols as a result.
+Conditional branching is implemented with a help of special Boolean symbols (system’true and system’false). All conditional operations should return these symbols as a result.
 
 There are three branching methods : then[1] , then&else[2], else[1]
 
     (m == 0) then:
     [
-       n + 1
+       r append:(n + 1).
     ]
     &else: [
-       m + n
+       r append:(m + n).
     ].
-
-Note that code in square brackets are in fact nested action classes ( an action class is a class supporting evaluate message). So this code is can be written in this form:
-
-    (m == 0) then: 
-    {
-       eval
-       [
-          ^ n + 1.
-       ]
-    }
-    &else: 
-    {
-       eval
-       [
-          ^ m + n.
-       ]
-    }.
 
 This expression can be written using special operators
 
     (m == 0) 
-      ? [ n + 1 ]
-      ! [ m + n ].
+      ? [ r append:(n + 1). ]
+      ! [ r append:(m + n). ].
 
 Note: the main difference between using explicit messages and conditional operators is that the compiler may optimize the resulting code in the later case.
 
@@ -218,7 +201,7 @@ Boolean symbols supports basic logical operations (AND, OR, XOR and NOT), so sev
        #throw Exception new:"Invalid expression".
     ]
 
-Note that in this case both condition will be evaluated even if the first one is false If we want to use short-circuit evaluation expression brackets should be used
+Note that in this case both condition will be evaluated even if the first one is false If we want to use short-circuit evaluation, lazy expression should be used
     (x >= 0)and:[ array@x != 0] ?
     [
         ...

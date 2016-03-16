@@ -167,7 +167,7 @@ It is possible to declare the block variable and assigns the value to it. The va
 --
 Conditional branching is implemented with a help of special Boolean symbols (system’true and system’false). All conditional operations should return these symbols as a result.
 
-There are three branching methods : then[1] , then&else[2], else[1]
+There are three branching methods : _then[1]_ , _then&else[2]_, _else[1]_
 
     (m == 0) then:
     [
@@ -198,7 +198,7 @@ Boolean symbols supports basic logical operations (AND, OR, XOR and NOT), so sev
        #throw Exception new:"Invalid expression".
     ]
 
-Note that in this case both condition will be evaluated even if the first one is false If we want to use short-circuit evaluation, lazy expression should be used:
+Note that in this case both condition will be evaluated even if the first one is false. If we want to use short-circuit evaluation, lazy expression should be used:
 
     (x >= 0)and:[ array@x != 0] ?
     [

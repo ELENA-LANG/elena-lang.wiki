@@ -70,47 +70,47 @@ is used mostly to initialize the class fields. There are special types of classe
 and can be used directly (nested classes, extensions, closures). A class itself is considered as a stateless
 object.
 
-    #class BaseClass
+    class BaseClass
     {
-      #field theField1.
-      #field theField2.
+      object theField1.
+      #object theField2.
       
-      #method field1 = theField1.
+      field1 = theField1.
     
-      #method field2 = theField.
+      field2 = theField.
     
     }
     
-    #class DerivedClass : BaseClass
+    class DerivedClass :: BaseClass
     {
-      #constructor new &field1:object1 &field2:object2
+      constructor new &field1:object1 &field2:object2
       [  
          theField1 := object1.
          theField2 := object2.
       ]
     
-      #method add &field1:object1 &field2:object2
+      add &field1:object1 &field2:object2
          = MyClass new &field1:(theField1 + object1) &field2:(theField2 + object1).
     }
     
 To create a class instance we have to send a message (usually new) to its class.
 
-    #var anObject := DerivedClass new &field1:1 &field2:1.
+    var anObject := DerivedClass new &field1:1 &field2:1.
 
 A symbol is a named expression and can be used to declare initialized objects, constants, reusable expressions
 and so on.
 
-    #symbol N = 1. 
+    const N = 1. 
  
-    #symbol TheClass = DerivedClass new &field1:N &field2:N.
+    TheClass = DerivedClass new &field1:N &field2:N.
 
 A static symbol is the named expression which state is preserved. There could be only one instance of static symbol.
 
-    #static SingletonClass = DerivedClass new &field1:0 &field2:0.
+    static SingletonClass = DerivedClass new &field1:0 &field2:0.
 
 Nested classes can be declared in the code and used directly.
 
-    #symbol ClassHelper =
+    class ClassHelper =
     {
        sumOf:object1:object2
           = anObject1 add &field1:object1 &field2:object2.
@@ -118,7 +118,7 @@ Nested classes can be declared in the code and used directly.
     
     ...
     
-    #var aSum := ClassHelper sumOf:anObject1:anObject2.
+    var aSum := ClassHelper sumOf:anObject1:anObject2.
 
 Closure is a special case of the nested class and consists of the code enclosed into square brackets
 (with optional parameter declaration)
@@ -150,7 +150,7 @@ When a method should return a result (other than $self) return statement is used
 
 If the code block contains only return statement the simplified syntax can be used:
 
-    #method Number = convertor toReal:theValue.    
+    Number = convertor toReal:theValue.    
 
 or there is an alternative block expression
 
@@ -160,20 +160,20 @@ Note: it should not end with the terminator symbol
 
 It is possible to declare the block variable and assigns the value to it. The variable name must be unique within the code block scope.
 
-    #var aRetVal := Integer new:0.
+    var aRetVal := Integer new:0.
 
 
 1.5. Conditional branching
 --
 Conditional branching is implemented with a help of special Boolean symbols (system’true and system’false). All conditional operations should return these symbols as a result.
 
-There are three branching methods : _then[1]_ , _then&else[2]_, _else[1]_
+There are three branching methods : _if[1]_ , _if[2]_, _ifnot[1]_
 
-    (m == 0) then:
+    (m == 0) if:
     [
        r append:(n + 1).
     ]
-    &else: [
+    : [
        r append:(m + n).
     ].
 
@@ -195,7 +195,7 @@ Boolean symbols supports basic logical operations (AND, OR, XOR and NOT), so sev
         theToken += aChar.
     ]
     ! [
-       #throw Exception new:"Invalid expression".
+       Exception new:"Invalid expression" raise.
     ]
 
 Note that in this case both condition will be evaluated even if the first one is false. If we want to use short-circuit evaluation, lazy expression should be used:
@@ -228,7 +228,7 @@ A switch statement can be implemented using => operator
 
 To write a simple console application, we have to declare the program main symbol - an object handling _eval[0]_ message. The simplest way is to declare a nested class:
 
-    #symbol program =
+    program =
     {
         eval
         [
@@ -238,7 +238,7 @@ To write a simple console application, we have to declare the program main symbo
 
 A nested class containing only one _eval_ method can be declared as a closure:
 
-    #symbol program =
+    program =
     [
         system'console writeLine:"Hello World" .
     ].
@@ -247,7 +247,7 @@ Finally we may import system namespace:
 
     #import system.
 
-    #symbol program =
+    program =
     [
         console writeLine:"Hello World" .
     ].

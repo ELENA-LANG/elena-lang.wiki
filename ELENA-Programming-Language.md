@@ -73,11 +73,11 @@ object.
     class BaseClass
     {
       object theField1.
-      #object theField2.
+      object theField2.
       
       field1 = theField1.
     
-      field2 = theField.
+      field2 = theField2.
     
     }
     

@@ -102,7 +102,7 @@ and so on.
 
     const N = 1. 
  
-    TheClass = DerivedClass new &field1:N &field2:N.
+    symbol TheClass = DerivedClass new &field1:N &field2:N.
 
 A static symbol is the named expression which state is preserved. There could be only one instance of static symbol.
 

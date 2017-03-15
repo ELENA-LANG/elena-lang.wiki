@@ -1,7 +1,16 @@
 ## The simplest program
 
-To create a simple console program we have to declare the program symbol in the project root namespace:
+To create a simple console program we have to declare the program symbol on the root namespace:
 
-    program =
-    [
-    ].
+   program =
+   [
+   ].
+
+Everything in ELENA is an object. To interact with it we have to send a message. The simplest (generic) message consists of an action and a parameter list  (separated by columns).
+
+   program =
+   [
+       console writeLine:"Hello World.
+   ].
+
+In our example the action is **writeLine** and the parameter list consists of a single literal constant

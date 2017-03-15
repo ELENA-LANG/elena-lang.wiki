@@ -17,7 +17,7 @@
     //************************************************************************
     var b := true.                     // true constant
     b := false.                        // false constant
-    b := nil.                          // nil object constant
+    b := $nil.                          // nil object constant
     x := 1.                            // integer constants
     x := 3.14r.                        // float constants
     x := -1.                           // negative constants

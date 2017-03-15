@@ -30,7 +30,7 @@ See further description [here](https://github.com/ELENA-LANG/elena-lang/wiki/ELE
 
 ## Getting started
 
-* [Programming with ELENA](https://github.com/ELENA-LANG/elena-lang/wiki/Programming-with-ELENA)
+* [Getting started with ELENA](https://github.com/ELENA-LANG/elena-lang/wiki/Programming-with-ELENA)
 * [Basic Code Snippets](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Code-Snippets)
 
 ## Tutorials

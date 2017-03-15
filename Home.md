@@ -29,7 +29,7 @@ samples, command-line compiler, IDE.
 ## Getting started
 
 * [Programming with ELENA](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Programming-Language)
-* [Basic Code Snippets](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Code-Snipets)
+* [Basic Code Snippets](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Code-Snippets)
 
 ## Tutorials
 

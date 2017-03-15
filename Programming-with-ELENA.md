@@ -6,7 +6,7 @@ To create a simple console program we have to declare the **program** symbol in 
     [
     ].
 
-Everything in ELENA is an object. To interact with it we have to send a message. The simplest (*generic*) message consists of *an action* and a *parameter list* (separated by columns).
+Everything in ELENA is an object. To interact with it we have to send a message. The simplest (*generic*) message consists of *an action* and a *parameter list* (separated by colons).
 
     program =
     [

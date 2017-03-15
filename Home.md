@@ -1,41 +1,43 @@
+Welcome to the ELENA wiki!
+
+Table of Contents
+=================
++ [Description](#description)
++ [Getting started with ELENA](#getting-started-with-elena)
++ [Tutorials](#tutorials)
+
 ## Description
 
 ELENA is a general-purpose, object-oriented, polymorphic language with late binding.
-It features message dispatching / manipulation, dynamic object mutation, a script
-engine / interpreter and group object / mix-in support.
 
-Any program or library consists of modules containing classes and symbols.
+### Features
 
-The main way to interact with objects in ELENA is sending a message. The message name is structured
-and consists of a verb, a signature and a parameter counter. The verb defines a message action,
-for example read or write some data. There are only limited set of possible verbs. The signature is
-user defined and describes the message parameters. If the signature is not provided the message
-is considered to be generic and can be qualified (by dispatching).
-
-If the object wants to handle the message it has to contain the method with the same name.
-If no method mapping was found the flow is considered to be broken and the control goes to
-the next alternative flow (exception handler) or the program is stopped. It is possible to declare
-generic handler which will be called for all incoming messages.
-
-See full description [here](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Programming-Language)
+  - Pure polymorphic object oriented language
+  - Mixins
+  - Message dispatching
+  - Virtual machine
+  - Command line 32-bit compiler
+  - GUI IDE & Debugger
+  - Unicode support (utf-8)
+  - Complete source code
+  - Number of samples
+  - Script Engine
 
 The project includes ELENA documentation, standard library source code, 
 samples, command-line compiler, IDE.
 
-## OS requirements
-Currently Win32-x86 (Windows 7/8/10) / Linux-I386 (alpha) platforms are supported.
+## Getting started with ELENA
 
-## Features
-- Pure polymorphic object oriented language
-- Dynamic "class mutation"
-- Message dispatching
-- ELENA Virtual machine
-- Command line 32-bit compiler
-- GUI IDE & Debugger
-- Unicode support (utf-8)
-- Complete source code
-- Number of samples
-- Getting started tutorial
-- Simple Assembler compiler
-- Script Engine / Interpreter
-- ELENA Virtual Machine Terminal
+* [Programming with ELENA](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Programming-Language)
+
+## Tutorials
+
+* [Hello World Sample](http://elenalang.blogspot.de/2013/08/elena-20-hello-world-tutorial.html)
+* [Sum of Two Numbers Tutorial ](http://elenalang.blogspot.de/2013/09/elena-20-sum-two-numbers-tutorial.html)
+* [Add a variable to a class instance at run-time](http://elenalang.blogspot.de/2013/10/elena-20-tutorial-add-variable-to-class.html)
+* [Literal as an array of characters ](http://elenalang.blogspot.de/2015/04/tutorial-literal-as-array-of-characters.html)
+* [ELENA 2.x: messages, types, dispatching...](http://elenalang.blogspot.de/2015/02/elena-2x-messages-types-dispatching.html)
+* [Stack allocated variables in ELENA](http://elenalang.blogspot.de/2015/08/stack-allocated-variables-in-elena.html)
+* [Dynamic code generation in ELENA](http://elenalang.blogspot.de/2016/06/tutorial-dynamic-code-generation-in.html)
+* [ELENA Programming Language : Interactions](https://www.codeproject.com/Articles/1165723/ELENA-Programming-Language-Interactions)
+* [Introduction to ELENA Programming Language](https://www.codeproject.com/Articles/1127103/Introduction-to-ELENA-Programming-Language)

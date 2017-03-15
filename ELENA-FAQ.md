@@ -7,14 +7,14 @@
     //************************************************************************
     //* Assignment:                                                          *
     //************************************************************************
-    #var x := 4.                                                  // new variable
+    var x := 4.                                                   // new variable
     x := 5.                                                       // assignment
     x := Object new.                                              // allocated instance of a class
     
     //************************************************************************
     //* Constants:                                                           *
     //************************************************************************
-    #var b := true.                                               // true constant
+    var b := true.                                                // true constant
     b := false.                                                   // false constant
     b := nil.                                                     // nil object constant
     x := 1.                                                       // integer constants
@@ -29,9 +29,9 @@
     //************************************************************************
     //* Booleans:                                                            *
     //************************************************************************
-    #var x := 1.
-    #var y := 2.
-    #var b := (x == y).                                           // equals
+    var x := 1.
+    var y := 2.
+    var b := (x == y).                                           // equals
     b := (x != y).                                                // not equals
     b := (x equal &reference: y).                                 // identical
     b := (x > y).                                                 // greater than
@@ -48,28 +48,28 @@
     //************************************************************************
     //* Arithmetic expressions:                                              *
     //************************************************************************
-    #var x.
+    var x := 0.
     x := 6 + 3.                                                 // addition
     x := 6 - 3.                                                 // subtraction
     x := 6 * 3.                                                 // multiplication
     x := 5 / 3.                                                 // integer divide
-    x := extensions'math'modulus:5:3.                           // integer remainder
-    x := 5.0r / 3.0r.                                           // division with float result"
+    x := 5 mod:3.                                               // integer remainder
+    x := 5 realDiv:3.                                           // division with float result"
     x := -5.                                                    // unary minus
-    x := 5 Negative.                                            // negate receiver
+    x := 5 negative.                                            // negate receiver
     x := 6 * 3.1r.                                              // auto convert to float
-    x := extensions'math'power:5.0r:2.0r.                       // power function
+    x := 5 power:2.                                             // power function
 
     //************************************************************************
     //* Bitwise Manipulation:                                                *
     //************************************************************************
-    #var b.
-    #var x.
+    var b := false.
+    var x := 0.
     x := 0FFh and: 0Fh.                                         // and bits
     x := 0F0h or: 0Fh.                                          // or bits
     x := 0FFh xor: 0Fh.                                         // xor bits
-    x := 0FFh not.                                              // invert bits
-    x := 0Fh shift &index: -4.                                  // left shift
-    x := 0F0h shift &index: 4.                                  // right shift
+    x := 0FFh inverted.                                         // invert bits
+    x := 0Fh shift:-4.                                          // left shift
+    x := 0F0h shift: 4.                                         // right shift
     b := 0FFh allMask: 0Fh.                                     // test if all bits set in mask set in receiver
     b := 0FFh anyMask: 0Fh.                                     // test if any bits set in mask set in receiver

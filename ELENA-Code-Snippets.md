@@ -23,7 +23,6 @@
     x := -1.                           // negative constants
     x := "Hello".                      // string constant
     x := "I""m here".                  // single quote escape
-    x := symbol.                       // symbol constants
     x := (3, 2, 1).                    // array constants
     x := ("abc", 2, 2.3r).             // mixing of types allowed
     

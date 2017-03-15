@@ -17,7 +17,7 @@ The statement should be terminated by a dot (*ELENA is inspired by Smalltalk and
 
 In our example the action is **writeLine** and the parameter list consists of a single literal constant. The message target is **console** symbol (implementing input / output operations with a program console).
 
-The result will be
+The result will be:
 
      Hello World!
 

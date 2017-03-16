@@ -35,12 +35,14 @@ See further description [here](https://github.com/ELENA-LANG/elena-lang/wiki/ELE
 
 ## Tutorials
 
-* [Hello World Sample](http://elenalang.blogspot.de/2013/08/elena-20-hello-world-tutorial.html)
-* [Sum of Two Numbers Tutorial ](http://elenalang.blogspot.de/2013/09/elena-20-sum-two-numbers-tutorial.html)
-* [Add a variable to a class instance at run-time](http://elenalang.blogspot.de/2013/10/elena-20-tutorial-add-variable-to-class.html)
-* [Literal as an array of characters ](http://elenalang.blogspot.de/2015/04/tutorial-literal-as-array-of-characters.html)
-* [ELENA 2.x: messages, types, dispatching...](http://elenalang.blogspot.de/2015/02/elena-2x-messages-types-dispatching.html)
-* [Stack allocated variables in ELENA](http://elenalang.blogspot.de/2015/08/stack-allocated-variables-in-elena.html)
-* [Dynamic code generation in ELENA](http://elenalang.blogspot.de/2016/06/tutorial-dynamic-code-generation-in.html)
-* [Programming with ELENA: Interactions](https://www.codeproject.com/Articles/1165723/ELENA-Programming-Language-Interactions)
+* [Hello World Sample](http://elenalang.blogspot.com/2013/08/elena-20-hello-world-tutorial.html)
+* [Sum of Two Numbers Tutorial ](http://elenalang.blogspot.com/2013/09/elena-20-sum-two-numbers-tutorial.html)
 * [Introduction to ELENA Programming Language](https://www.codeproject.com/Articles/1127103/Introduction-to-ELENA-Programming-Language)
+* [Add a variable to a class instance at run-time](http://elenalang.blogspot.com/2013/10/elena-20-tutorial-add-variable-to-class.html)
+* [Literal as an array of characters ](http://elenalang.blogspot.com/2015/04/tutorial-literal-as-array-of-characters.html)
+* [ELENA 2.x: messages, types, dispatching...](http://elenalang.blogspot.com/2015/02/elena-2x-messages-types-dispatching.html)
+* [Stack allocated variables in ELENA](http://elenalang.blogspot.com/2015/08/stack-allocated-variables-in-elena.html)
+* [Dynamic code generation in ELENA](http://elenalang.blogspot.com/2016/06/tutorial-dynamic-code-generation-in.html)
+* [Mixins in ELENA : State machine](http://elenalang.blogspot.com/2017/02/mixins-in-elena-state-machine.html)
+* [Multi-methods in ELENA](http://elenalang.blogspot.com/2017/03/multi-methods-in-elena.html)
+* [Programming with ELENA: Interactions](https://www.codeproject.com/Articles/1165723/ELENA-Programming-Language-Interactions)

@@ -44,5 +44,6 @@ See further description [here](https://github.com/ELENA-LANG/elena-lang/wiki/ELE
 * [Dynamic code generation in ELENA](http://elenalang.blogspot.com/2016/06/tutorial-dynamic-code-generation-in.html)
 * [Mixins in ELENA : State machine](http://elenalang.blogspot.com/2017/02/mixins-in-elena-state-machine.html)
 * [Multi-methods in ELENA](http://elenalang.blogspot.com/2017/03/multi-methods-in-elena.html)
+* [Event handlers](http://elenalang.blogspot.com/2017/03/elena-30-event-handler.html)
 * [Programming with ELENA: Interactions](https://www.codeproject.com/Articles/1165723/ELENA-Programming-Language-Interactions)
 * [Introduction to ELENA Programming Language](https://www.codeproject.com/Articles/1127103/Introduction-to-ELENA-Programming-Language)

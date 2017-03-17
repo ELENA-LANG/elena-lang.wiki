@@ -1,4 +1,4 @@
-Contents
+Content
 ========
 
 + [The simplest program](#the-simplest-program)

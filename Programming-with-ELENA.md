@@ -1,3 +1,10 @@
+Contents
+========
+
++ [The simplest program](#the-simplest-program)
++ [Declaring a variable](#declaring-a-variable)
++ [Conditions](#conditions)
+
 ## The simplest program
 
 To create a simple console program we have to declare the **program** symbol in the project root namespace:
@@ -44,6 +51,7 @@ The assigning value can be an expression itself:
         console writeLine:"Hello!" writeLine:"How are you?".
         var s := console readLine.
     ].
+
 ## Conditions
 
 Conditional statement in ELENA are defined as follows:

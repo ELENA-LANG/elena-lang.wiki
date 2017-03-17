@@ -44,6 +44,41 @@ The assigning value can be an expression itself:
         console writeLine:"Hello!" writeLine:"How are you?".
         var s := console readLine.
     ].
+## Conditions
+
+Conditional statement in ELENA are defined as follows:
+
+    <Boolean expression>
+       ? [ /* doSomething if TRUE*/ ]
+       ! [ /*doSomehting if ELSE*/ ].
+
+We could omit true or else part
+
+    <Boolean expression>
+       ! [ /*doSomehting if ELSE*/ ].
+
+Usually Boolean expression is a result of a comparison operation:
+
+    program =
+    [
+        console writeLine:"Hello!" writeLine:"How are you?".
+        var s := console readLine.
+        (s == "good")
+           ? [ console writeLine:"Me too". ]
+           ! [ console writeLine:"What happends?". ].
+    ].   
+
+Several conditions can be checked:
+
+    program =
+    [
+        console writeLine:"Hello!" writeLine:"How are you?".
+        var s := console readLine.
+        (s == "good") || (s == "fine")
+           ? [ console writeLine:"Me too". ]
+           ! [ console writeLine:"What happends?". ].
+    ].   
+
 
 
 

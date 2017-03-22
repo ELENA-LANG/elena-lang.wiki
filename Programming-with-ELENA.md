@@ -56,14 +56,14 @@ The assigning value can be an expression itself:
 
 Conditional statement in ELENA are defined as follows:
 
-    <Boolean expression>
-       ? [ /* doSomething if TRUE*/ ]
-       ! [ /*doSomehting if ELSE*/ ].
+    if(<Boolean expression>)
+       [ /* doSomething if TRUE*/ ];
+       [ /*doSomehting if ELSE*/ ].
 
-We could omit true or else part
+We could omit else part
 
-    <Boolean expression>
-       ! [ /*doSomehting if ELSE*/ ].
+    if(<Boolean expression>)
+       [ /*doSomehting if TRUE*/ ].
 
 Usually Boolean expression is a result of a comparison operation:
 
@@ -71,9 +71,9 @@ Usually Boolean expression is a result of a comparison operation:
     [
         console writeLine:"Hello!" writeLine:"How are you?".
         var s := console readLine.
-        (s == "good")
-           ? [ console writeLine:"Me too". ]
-           ! [ console writeLine:"What happends?". ].
+        if(s == "good")
+           [ console writeLine:"Me too". ];
+           [ console writeLine:"What happends?". ].
     ].   
 
 Several conditions can be checked:
@@ -82,9 +82,9 @@ Several conditions can be checked:
     [
         console writeLine:"Hello!" writeLine:"How are you?".
         var s := console readLine.
-        (s == "good") || (s == "fine")
-           ? [ console writeLine:"Me too". ]
-           ! [ console writeLine:"What happens?". ].
+        if((s == "good") || (s == "fine"))
+           [ console writeLine:"Me too". ];
+           [ console writeLine:"What happens?". ].
     ].   
 
 

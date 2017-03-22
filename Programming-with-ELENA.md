@@ -84,7 +84,7 @@ Several conditions can be checked:
         var s := console readLine.
         (s == "good") || (s == "fine")
            ? [ console writeLine:"Me too". ]
-           ! [ console writeLine:"What happends?". ].
+           ! [ console writeLine:"What happens?". ].
     ].   
 
 

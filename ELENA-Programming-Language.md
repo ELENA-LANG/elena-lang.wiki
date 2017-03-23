@@ -198,9 +198,19 @@ Boolean symbols supports basic logical operations (AND, OR, XOR and NOT), so sev
        Exception new:"Invalid expression" raise.
     ]
 
+**IF** code template could be used:
+
+    if ((aChar >= 48) and:(aChar < 58))
+       [
+          theToken += aChar.
+       ];
+       [
+         Exception new:"Invalid expression" raise.
+       ].
+
 Note that in this case both condition will be evaluated even if the first one is false. If we want to use short-circuit evaluation, lazy expression should be used:
 
-    ((x >= 0)and:[ array@x != 0]) ?
+    if ((x >= 0)and:[ array@x != 0])
     [
         ...
     ]
@@ -208,11 +218,11 @@ Note that in this case both condition will be evaluated even if the first one is
 A switch statement can be implemented using => operator
 
     ^ aBulls =>
-         -1 ? [ console writeLine:"Not a valid guess.". ^ true. ]
-          4 ? [ 
+         -1 [ console writeLine:"Not a valid guess.". ^ true. ];
+          4 [ 
                   console writeLine:"Congratulations! You have won!". 
                   ^ false. 
-              ]
+              ];
             ! [
                  theAttempt += 1.
                  

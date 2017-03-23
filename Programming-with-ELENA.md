@@ -96,7 +96,7 @@ A switch statement can be implemented using => operator:
         s =>
           "good" [ console writeLine:"Me too". ];
           "fine" [ console writeLine:"Glad to hear". ];
-          "bad"  [ console writeLine:"What's wrong". ];
+          "bad"  [ console writeLine:"What's wrong?". ];
           "so so" [ console writeLine:"It happens". ];
           ! [ console writeLine:"What happens?". ].
     ].   

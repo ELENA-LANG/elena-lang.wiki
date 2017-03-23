@@ -3,7 +3,7 @@ Content
 
 + [The simplest program](#the-simplest-program)
 + [Declaring a variable](#declaring-a-variable)
-+ [Conditions](#conditions)
++ [Conditions, Multi-select, Loops](#conditions)
 
 ## The simplest program
 
@@ -52,7 +52,7 @@ The assigning value can be an expression itself:
         var s := console readLine.
     ].
 
-## Conditions
+## Conditions, Multi-select, Loops
 
 Conditional statement in ELENA are defined as follows:
 
@@ -87,6 +87,19 @@ Several conditions can be checked:
            [ console writeLine:"What happens?". ].
     ].   
 
+A switch statement can be implemented using => operator:
+
+    program =
+    [
+        console writeLine:"Hello!" writeLine:"How are you?".
+        var s := console readLine.
+        s =>
+          "good" [ console writeLine:"Me too". ];
+          "fine" [ console writeLine:"Glad to hear". ];
+          "bad"  [ console writeLine:"What's wrong". ];
+          "so so" [ console writeLine:"It happens". ];
+          ! [ console writeLine:"What happens?". ].
+    ].   
 
 
 

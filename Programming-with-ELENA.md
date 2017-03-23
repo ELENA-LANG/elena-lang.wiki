@@ -3,7 +3,7 @@ Content
 
 + [The simplest program](#the-simplest-program)
 + [Declaring a variable](#declaring-a-variable)
-+ [Conditions, Multi-select, Loops](#conditions,-Multi-select,-Loops)
++ [Conditions, Multi-select, Loops](#conditions-multi-select-loops)
 
 ## The simplest program
 

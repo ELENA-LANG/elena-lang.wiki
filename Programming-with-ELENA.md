@@ -120,7 +120,7 @@ Alternatively *until* loop is executed until the condition is met :
     [
         console writeLine:"Hello!" writeLine:"Guess what?". 
         var s := console readLine.
-        repeat (s == "nothing")
+        until (s == "nothing")
         [
             console writeLine:"Guess what?". 
             s := console readLine.

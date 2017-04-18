@@ -4,6 +4,7 @@ Content
 + [The simplest program](#the-simplest-program)
 + [Declaring a variable](#declaring-a-variable)
 + [Conditions, Multi-select, Loops](#conditions-multi-select-loops)
++ [Basic arithmetic operations](#basic-arithmetic-operations)
 
 ## The simplest program
 
@@ -127,3 +128,31 @@ Alternatively *until* loop is executed until the condition is met :
         ].
     ].   
 
+## Basic arithmetic operations
+
+ELENA supports basic arithmetic operations with integer and floating-point numbers:
+
+    #import extensions.
+
+    program =
+    [
+        var n1 := 12.     // 32 bit integer number
+        var n2 := 5.
+        var n3 := -3.
+        var r1 := 2.3r.   // 64-bit floating-point number
+     
+        console writeLine:n1:" + ": n2:" = ":(n1 + n2).
+        console writeLine:n1:" - ": n2:" = ":(n1 - n2).
+        console writeLine:n1:" * ": n2:" = ":(n1 * n3).
+        console writeLine:n1:" / ": n2:" = ":(n1 / n2). 
+
+        console writeLine: n1 :" + ": n2 :" * ": r1 :" = " : (n1 + n2 * r1).
+    ].
+
+The result is:
+
+    12 + 5 = 17
+    12 - 5 = 7
+    12 * 5 = -36
+    12 / 5 = 2
+    12 + 5 * 2.3 = 23.5

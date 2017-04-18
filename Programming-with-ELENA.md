@@ -141,10 +141,10 @@ ELENA supports basic arithmetic operations with integer and floating-point numbe
         var n3 := -3.
         var r1 := 2.3r.   // 64-bit floating-point number
      
-        console writeLine:n1:" + ": n2:" = ":(n1 + n2).
-        console writeLine:n1:" - ": n2:" = ":(n1 - n2).
-        console writeLine:n1:" * ": n2:" = ":(n1 * n3).
-        console writeLine:n1:" / ": n2:" = ":(n1 / n2). 
+        console writeLine: n1 :" + ": n2 :" = ": (n1 + n2).
+        console writeLine: n1 :" - ": n2 :" = ": (n1 - n2).
+        console writeLine: n1 :" * ": n2 :" = ": (n1 * n3).
+        console writeLine: n1 :" / ": n2 :" = ": (n1 / n2). 
 
         console writeLine: n1 :" + ": n2 :" * ": r1 :" = " : (n1 + n2 * r1).
     ].
@@ -156,3 +156,5 @@ The result is:
     12 * 5 = -36
     12 / 5 = 2
     12 + 5 * 2.3 = 23.5
+
+*Note that implicit extension method - **extensions'outputOp.writeLine[]** - was used to simplify the output operations.*

@@ -33,7 +33,7 @@
     var y := 2.
     var b := (x == y).                 // equals
     b := (x != y).                     // not equals
-    b := (x equal &reference: y).      // identical
+    b := (x equal reference: y).      // identical
     b := (x > y).                      // greater than
     b := (x < y).                      // less than
     b := (x >= y).                     // greater than or equal
@@ -41,8 +41,8 @@
     b := b not.                        // boolean not
     b := (x < 5) and: (y > 1).         // boolean and
     b := (x < 5) or: (y > 1).          // boolean or
-    b := (x < 5) and: [y > 1].         // boolean and (short-circuit)
-    b := (x < 5) or: [y > 1].          // boolean or (short-circuit)
+    b := (x < 5) and: $(y > 1).         // boolean and (short-circuit)
+    b := (x < 5) or: $(y > 1).          // boolean or (short-circuit)
     b := (x < 5) xor: (y > 1).         // test if one true and other false
     
     //************************************************************************

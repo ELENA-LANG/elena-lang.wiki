@@ -39,17 +39,19 @@ We could use operators to have the shorter code:
 
 Note: In most cases *"<<"* is a synonym to *write* and *"+"* to *add*.
 
-Several parameters can be passed in the message as well:
+Several qualified parameters can be passed in the message:
 
-    console write:"Hello World" &paddingLeft:10 &with:#32
+    console write:"Hello World" paddingLeft:10 with:$32
 
-Ampersand is used to indicate that the signature has several arguments (subjects). The actual 
-message name is *write&paddingLeft&with(2)*.
+The message name is *write&paddingLeft&with[2]*.
 
 The generic message can have several parameters as well:
 
     console writeLine:"a+b=":(a + b).
 
+Several messages can be sent separated by semicolon:
+
+    console write:"Hello"; write:" World".
 
 1.3. Classes, Symbols, Nested classes and Closures
 ---
@@ -83,37 +85,37 @@ object.
     
     class DerivedClass :: BaseClass
     {
-      constructor new &field1:object1 &field2:object2
+      constructor new field1:object1 field2:object2
       [  
          theField1 := object1.
          theField2 := object2.
       ]
     
-      add &field1:object1 &field2:object2
-         = MyClass new &field1:(theField1 + object1) &field2:(theField2 + object1).
+      add field1:object1 field2:object2
+         = MyClass new &field1:(theField1 + object1) field2:(theField2 + object1).
     }
     
 To create a class instance we have to send a message (usually new) to its class.
 
-    var anObject := DerivedClass new &field1:1 &field2:1.
+    var anObject := DerivedClass new field1:1 field2:1.
 
 A symbol is a named expression and can be used to declare initialized objects, constants, reusable expressions
 and so on.
 
     const N = 1. 
  
-    symbol TheClass = DerivedClass new &field1:N &field2:N.
+    symbol TheClass = DerivedClass new field1:N field2:N.
 
 A static symbol is the named expression which state is preserved. There could be only one instance of static symbol.
 
-    static SingletonClass = DerivedClass new &field1:0 &field2:0.
+    static SingletonClass = DerivedClass new field1:0 field2:0.
 
 Nested classes can be declared in the code and used directly.
 
     class ClassHelper =
     {
        sumOf:object1:object2
-          = anObject1 add &field1:object1 &field2:object2.
+          = anObject1 add field1:object1 field2:object2.
     }.
     
     ...
@@ -123,8 +125,8 @@ Nested classes can be declared in the code and used directly.
 Closure is a special case of the nested class and consists of the code enclosed into square brackets
 (with optional parameter declaration)
 
-    str run &each:
-       ch [ console write:ch. ].
+    str run each:
+       (:ch) [ console write:ch. ].
 
 
 1.4. Code blocks
@@ -132,9 +134,9 @@ Closure is a special case of the nested class and consists of the code enclosed 
 
 ELENA code block consists of one or more declarations and statements. The block is enclosed in square brackets and may contain nested sub code blocks. The statement terminator is a dot.
 
-    control run &int:0 &int:MAX &every: (&int:i)
+    control run int:0 int:MAX every: (&int:i)
     [
-        pi += -1.0r power &int:i / (2*i+1) * 4.
+        pi := pi + -1.0r power int:i / (2*i+1) * 4.
     ].
 
     console writeLine:pi.
@@ -145,18 +147,12 @@ When a method should return a result (other than $self) return statement is used
     [
         ...
     
-        ^ aRetVal / anArray length.
+        ^ aRetVal / anArray length
     ]
 
 If the code block contains only return statement the simplified syntax can be used:
 
     Number = convertor toReal:theValue.    
-
-or there is an alternative block expression
-
-    [ convertor toReal:theValue ]
-
-Note: it should not end with the terminator symbol
 
 It is possible to declare the block variable and assigns the value to it. The variable name must be unique within the code block scope.
 
@@ -192,45 +188,45 @@ Boolean symbols supports basic logical operations (AND, OR, XOR and NOT), so sev
 
     ((aChar >= 48) and:(aChar < 58))
     ? [
-        theToken += aChar.
+        theToken += aChar
     ]
     ! [
-       Exception new:"Invalid expression" raise.
+       Exception new:"Invalid expression"; raise
     ]
 
-**IF** code template could be used:
+**if** code template could be used:
 
     if ((aChar >= 48) and:(aChar < 58))
        [
-          theToken += aChar.
+          theToken append:aChar
        ];
        [
-         Exception new:"Invalid expression" raise.
+         Exception new:"Invalid expression"; raise
        ].
 
 Note that in this case both condition will be evaluated even if the first one is false. If we want to use short-circuit evaluation, lazy expression should be used:
 
-    if ((x >= 0)and:[ array@x != 0])
+    if ((x >= 0)and:$(array@x != 0))
     [
         ...
     ]
 
 A switch statement can be implemented using => operator
 
-    ^ aBulls =>
-         -1 [ console writeLine:"Not a valid guess.". ^ true. ];
+    aBulls =>
+         -1 [ console writeLine:"Not a valid guess.". ^ true ];
           4 [ 
                   console writeLine:"Congratulations! You have won!". 
-                  ^ false. 
+                  ^ false
               ];
             ! [
-                 theAttempt += 1.
+                 theAttempt append:1.
                  
                  console writeLine:
                       "Your Score is " : aBulls 
                       : " bulls and " : aCows : " cows".
                  
-                 ^ true.
+                 ^ true
             ].
 
 1.6. Hello world program
@@ -242,7 +238,7 @@ To write a simple console application, we have to declare the program main symbo
     {
         eval
         [
-            system'console writeLine:"Hello World" .
+            system'console writeLine:"Hello World"
         ] 
     }.
 
@@ -250,12 +246,12 @@ A nested class containing only one _eval_ method can be declared as a closure:
 
     program =
     [
-        system'console writeLine:"Hello World" .
+        system'console writeLine:"Hello World"
     ].
 
 Finally we may import system namespace:
 
-    #import system.
+    import system.
 
     program =
     [

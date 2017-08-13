@@ -14,13 +14,13 @@ To create a simple console program we have to declare the **program** symbol in 
     [
     ].
 
-Everything in ELENA is an object. To interact with it we have to send a message. The simplest (*generic*) message consists of *an action* and a *parameter list* (separated by colons). 
+Everything in ELENA is an object. To interact with it we have to send a message. The simplest (*generic*, i.e. without an explicit signature) message consists of *an action* and a *parameter list*. 
 
 The statement should be terminated by a dot (*ELENA is inspired by Smalltalk and uses its syntax notations*).
 
     program =
     [
-        console writeLine:"Hello!".
+        console writeLine("Hello!").
     ].
 
 In our example the action is **writeLine** and the parameter list consists of a single literal constant. The message target is **console** symbol (implementing input / output operations with a program console).
@@ -29,7 +29,7 @@ Several message operations can be done in a single statement separated by a semi
 
     program =
     [
-        console writeLine:"Hello!"; writeLine:"How are you?".
+        console writeLine("Hello!"); writeLine("How are you?").
     ].
 
 The result will be:
@@ -49,7 +49,7 @@ The assigning value can be an expression itself:
 
     program =
     [
-        console writeLine:"Hello!"; writeLine:"How are you?".
+        console writeLine("Hello!"); writeLine("How are you?").
         var s := console readLine.
     ].
 
@@ -70,47 +70,47 @@ Usually Boolean expression is a result of a comparison operation:
 
     program =
     [
-        console writeLine:"Hello!"; writeLine:"How are you?".
+        console writeLine("Hello!"); writeLine("How are you?").
         var s := console readLine.
         if(s == "good")
-           [ console writeLine:"Me too" ];
-           [ console writeLine:"What happends?" ]
+           [ console writeLine("Me too") ];
+           [ console writeLine("What happends?") ]
     ].   
 
 Several conditions can be checked:
 
     program =
     [
-        console writeLine:"Hello!"; writeLine:"How are you?".
+        console writeLine("Hello!"); writeLine("How are you?").
         var s := console readLine.
         if((s == "good") || (s == "fine"))
-           [ console writeLine:"Me too" ];
-           [ console writeLine:"What happens?" ]
+           [ console writeLine("Me too") ];
+           [ console writeLine("What happens?") ]
     ].   
 
 A switch statement can be implemented using => operator:
 
     program =
     [
-        console writeLine:"Hello!"; writeLine:"How are you?".
+        console writeLine("Hello!"); writeLine("How are you?").
         var s := console readLine.
         s =>
-          "good" [ console writeLine:"Me too" ];
-          "fine" [ console writeLine:"Glad to hear" ];
-          "bad"  [ console writeLine:"What's wrong?" ];
-          "so so" [ console writeLine:"It happens" ];
-          ! [ console writeLine:"What happens?" ].
+          "good" [ console writeLine("Me too") ];
+          "fine" [ console writeLine("Glad to hear") ];
+          "bad"  [ console writeLine("What's wrong?") ];
+          "so so" [ console writeLine("It happens") ];
+          ! [ console writeLine("What happens?") ].
     ].   
 
 We could declare *while* loop which will be repeated until the condition is true:
 
     program =
     [
-        console writeLine:"Hello!"; writeLine:"Guess what?". 
+        console writeLine("Hello!"); writeLine("Guess what?"). 
         var s := console readLine.
         while (s != "nothing")
         [
-            console writeLine:"Guess what?". 
+            console writeLine("Guess what?"). 
             s := console readLine
         ]
     ].   
@@ -119,11 +119,11 @@ Alternatively *until* loop is executed until the condition is met :
 
     program =
     [
-        console writeLine:"Hello!"; writeLine:"Guess what?". 
+        console writeLine("Hello!"); writeLine("Guess what?"). 
         var s := console readLine.
         until (s == "nothing")
         [
-            console writeLine:"Guess what?". 
+            console writeLine("Guess what?"). 
             s := console readLine
         ]
     ].   
@@ -141,12 +141,12 @@ ELENA supports basic arithmetic operations with integer and floating-point numbe
         var n3 := -3.
         var r1 := 2.3r.   // 64-bit floating-point number
      
-        console writeLine: n1 :" + ": n2 :" = ": (n1 + n2).
-        console writeLine: n1 :" - ": n2 :" = ": (n1 - n2).
-        console writeLine: n1 :" * ": n3 :" = ": (n1 * n3).
-        console writeLine: n1 :" / ": n2 :" = ": (n1 / n2). 
+        console printLine(n1, " + ", n2, " = ", n1 + n2).
+        console printLine(n1, " - ", n2, " = ", n1 - n2).
+        console printLine(n1, " * ", n3, " = ", n1 * n3).
+        console printLine(n1, " / ", n2, " = ", n1 / n2). 
 
-        console writeLine: n1 :" + ": n2 :" * ": r1 :" = " : (n1 + n2 * r1).
+        console printLine(n1, " + ", n2, " * ", r1 ," = ", n1 + n2 * r1).
     ].
 
 The result is:
@@ -157,4 +157,4 @@ The result is:
     12 / 5 = 2
     12 + 5 * 2.3 = 23.5
 
-*Note that implicit extension method - **extensions'outputOp.writeLine[]** - was used to simplify the output operations.*
+*Note that implicit extension method - **extensions'outputOp.printLine[]** - was used to simplify the output operations.*

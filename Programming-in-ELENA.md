@@ -29,6 +29,8 @@ The output will be:
 
     Hello World
 
+Let's review our program:
+
 ### Comments
 
 The first line is a comment. The characters __//__ convert the rest of the line to a comment. 

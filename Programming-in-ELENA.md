@@ -15,7 +15,7 @@ Before continue we have to save it: _File – Save All_ (IDE will ask if the new
 
 We're halfway there.
 
-Not type the following:
+Now type the following:
 
     // A Hello World! program in ELENA.
     program =

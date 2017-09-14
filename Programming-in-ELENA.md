@@ -37,4 +37,34 @@ The first line is a comment. The characters __//__ convert the rest of the line 
 
 _Note: ELENA uses C-style comments as well: /\*My comment block\*/_
 
+### Program entry point
 
+To define our program entry point we have to create a _code block_ with a name __program__ in the root namespace.
+
+_Note: square brackets define the code block (a closure without input parameters)_
+
+The program symbol will be executed on start up. 
+
+_Note: Any exception raised in it will be caught automatically_
+
+### Sending a message
+
+Everything in ELENA is an object. To interact with it we have to send _a message_. 
+The simplest (_generic_, i.e. without an explicit signature) message consists of _an action_ and _a parameter list_.
+
+The statement should be terminated by _a dot_.
+
+In our example _the action_ is __writeLine__ and _the parameter list_ consists of __a single literal constant__. 
+The message target is __system'console__ symbol (implementing input / output operations with a program console).
+
+### Namespace
+
+Any ELENA program or library consists of modules ( files with .NL extension ) containing classes and symbols. Every member of the module is referred by its fully qualified name which consists of namespace and a proper name separated by an apostrophe. The namespace itself may contain sub elements separated by apostrophes.
+
+All source files (files with .L extension) located in the same folder are compiled into the corresponding module. A project file ( a file with .PRJ extension ) defines the root namespace and the output type (stand-alone executable, VM executable or a library). The project may produce several modules if it contains the files located in sub folders (the new module namespace consists of the root one and the folder relative path is split by apostrophes).
+
+### Literal constant
+
+A literal string consists of zero or more characters enclosed in double quotes. 
+
+_Note: ELENA supports both UTF8 and UTF16 literal constants_

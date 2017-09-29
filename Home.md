@@ -14,7 +14,7 @@ ELENA is a general-purpose, object-oriented, polymorphic language with late bind
 
   - Pure polymorphic object oriented language
   - Mixins
-  - Message dispatching
+  - Message multiple dispatching
   - Virtual machine
   - Command line 32-bit compiler
   - GUI IDE & Debugger

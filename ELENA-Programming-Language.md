@@ -13,13 +13,16 @@ All source files (files  with .L extension) located in the same folder are compi
 ---
 
 The main way to interact with objects in ELENA is sending a message. The message 
-name  is structured and consists of a verb, a signature and a parameter counter. 
-The  verb  defines a message action, for example *eval[uate]*, *add*, *set*, *get*, *run*, 
-*seek*  and  so on. There are only limited set of possible verbs. The signature is 
-user defined and describes the message parameters. It can be used to define some 
-custom  action  as well (e.g. *writeLine*, which in fact is *eval&writeLine(1)*). If 
-the signature is not provided the message is considered to be generic and can be
-qualified (for example by dispatching).
+name  is structured and consists of a operation, parameter signature and a parameter counter. 
+
+   operation [parameter_attribute]* [parameter_counter]
+
+e.g.
+
+   writeLine[2] - generic one
+   writeLine&LiteralValue&LiteralValue[2] - strong one
+
+If the signature is omitted the message may be multi-dispatched.
 
 If the object wants to handle the message it has to contain the method with the same name. If no method mapping was found the flow is considered to be broken and the control goes to the next alternative flow (exception handler) or the program is stopped.
 
@@ -27,17 +30,25 @@ The simple code to send a message looks like this:
 
     console write:"Hello World".
 
-Note: *write* is a generic message; a literal constant is a parameter. A dot is a statement terminator.
+Note: *write* is a generic message; a literal constant is a parameter. A dot is a statement terminator. 
 
-Several messages can be send in one statement, the parameter itself may be result of object interactions as well:
+If the parameter is an expression itself it should be enclose in the round brackets:
 
-    console write "2 + 2 =" write:(2 add:2).
+    console write:("Hello " add:"World").
+
+In this case a colon may be dropped:
+
+    console write("Hello " add:"World").
+
+Several messages can be send in one statement separated by semicolon:
+
+    console write:"2 + 2 ="; write(2 add:2).
 
 We could use operators to have the shorter code:
 
-    console << "2+2=" << 2 + 2.
+    console write(2 + 2).
 
-Note: In most cases *"<<"* is a synonym to *write* and *"+"* to *add*.
+Note: In most cases *"+"* is a synonym to *add*.
 
 Several qualified parameters can be passed in the message:
 
@@ -47,16 +58,12 @@ The message name is *write&paddingLeft&with[2]*.
 
 The generic message can have several parameters as well:
 
-    console writeLine:"a+b=":(a + b).
-
-Several messages can be sent separated by semicolon:
-
-    console write:"Hello"; write:" World".
+    console writeLine("a+b=",a + b).
 
 1.3. Classes, Symbols, Nested classes and Closures
 ---
 
-ELENA is an object-oriented language. To create a program we have	 to declare new classes and symbols.
+ELENA is an object-oriented language. To create a program we have to declare new classes and symbols.
 
 A class encapsulates data (fields) with code (methods) to access it. In most cases it is not possible
 to get a direct access to the class content. Usually the field refers to another class and so on
@@ -69,8 +76,7 @@ ELENA does not support multiple inheritance, though it is possible to inherit th
 
 A class instance can be created with the help of the special methods - constructors. A constructor
 is used mostly to initialize the class fields. There are special types of classes which do not have constructors
-and can be used directly (nested classes, extensions, closures). A class itself is considered as a stateless
-object.
+and can be used directly (singletons, nested classes, extensions, closures). A class itself is considered as a stateless object.
 
     class BaseClass
     {
@@ -92,7 +98,7 @@ object.
       ]
     
       add field1:object1 field2:object2
-         = MyClass new &field1:(theField1 + object1) field2:(theField2 + object1).
+         = MyClass new field1(theField1 + object1) field2(theField2 + object1).
     }
     
 To create a class instance we have to send a message (usually new) to its class.
@@ -112,7 +118,7 @@ A static symbol is the named expression which state is preserved. There could be
 
 Nested classes can be declared in the code and used directly.
 
-    class ClassHelper =
+    var ClassHelper =
     {
        sumOf:object1:object2
           = anObject1 add field1:object1 field2:object2.
@@ -125,22 +131,24 @@ Nested classes can be declared in the code and used directly.
 Closure is a special case of the nested class and consists of the code enclosed into square brackets
 (with optional parameter declaration)
 
-    str run each:
-       (:ch) [ console write:ch. ].
+    str forEach:(:ch) [ console write:ch. ].
 
+Note: a colon may be dropped:
+
+    str forEach(:ch) [ console write:ch. ].
 
 1.4. Code blocks
 ---
 
 ELENA code block consists of one or more declarations and statements. The block is enclosed in square brackets and may contain nested sub code blocks. The statement terminator is a dot.
 
-    control run int:0 int:MAX every: (&int:i)
+    control run int:0 int:MAX every(:i)
     [
         pi := pi + -1.0r power int:i / (2*i+1) * 4.
     ].
 
     console writeLine:pi.
-    console writeLine:"Time elapsed in msec:":(aDiff milliseconds).
+    console writeLine("Time elapsed in msec:",aDiff milliseconds).
 
 When a method should return a result (other than $self) return statement is used. It should be the last statement in the block.
 
@@ -222,9 +230,9 @@ A switch statement can be implemented using => operator
             ! [
                  theAttempt append:1.
                  
-                 console writeLine:
-                      "Your Score is " : aBulls 
-                      : " bulls and " : aCows : " cows".
+                 console printLine(
+                      "Your Score is ", aBulls,
+                      " bulls and ", aCows, " cows").
                  
                  ^ true
             ].

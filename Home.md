@@ -35,6 +35,7 @@ Learn more about [programming in ELENA](https://github.com/ELENA-LANG/elena-lang
 
 ## Tutorials
 
+* [Dynamic programming in ELENA](https://github.com/ELENA-LANG/elena-lang/wiki/Dynamic-programming-in-ELENA)
 * [Hello World Sample](http://elenalang.blogspot.com/2013/08/elena-20-hello-world-tutorial.html)
 * [Sum of Two Numbers Tutorial ](http://elenalang.blogspot.com/2013/09/elena-20-sum-two-numbers-tutorial.html)
 * [Add a variable to a class instance at run-time](http://elenalang.blogspot.com/2013/10/elena-20-tutorial-add-variable-to-class.html)

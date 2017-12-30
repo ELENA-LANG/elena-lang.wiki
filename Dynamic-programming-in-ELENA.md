@@ -211,27 +211,16 @@ Output is:
 
     printing the content of the second object:member1 content
 
-Using ClosureTape or Tape we may dynamically build the code:
+Using ClosureTape we may dynamically build the code:
 
     import extensions.
     import system'dynamic.
-    import system'dynamic'expressions.
     
     program =
     [
-        var t1 := system'dynamic'Class::(
-                    %"printText[1]",
-                    system'dynamic'Tape::( 
-                        2, 
-                        %"tapeOp.tape_var[]", 
-                        system'console, 
-                        %"writeLine[1]")).
-
-        t1 printText("Hello!!").
-
-        var t2 := ClosureTape new(MessageClosure new(%"writeLine[1]")).
+        var t := ClosureTape new(MessageClosure new(%"writeLine[1]")).
     
-        t2(console,"Hello again").
+        t(console,"Hello again").
     ].
     
 The output is:
@@ -239,3 +228,53 @@ The output is:
     Hello!!
     Hello again
 
+The code may be simplified if we will build an expression tree:
+
+    import system'dynamic'expressions.
+    
+    program =
+    [
+        var c := Expression MessageCall(
+                                %"writeLine[1]", 
+                                Expression Constant(console), 
+                                Expression Constant("Hello")).
+        
+        var t1 := c compiled.
+        
+        t1().   
+    ].
+    
+The output is:
+
+   Hello
+
+Or we may use TapeAssembly class to create a class in run-time:
+
+    import system'dynamic.
+    import extensions'dynamic.
+     
+    program =
+    [
+        var a1 := ClosureTape::(
+            openSingletonClosure,
+            openMethodClosure,
+            newMessageClosure new:"eval",
+            newParamTokenClosure new:"n",
+            newParamTokenClosure new:"self",
+            openCodeClosure,        
+            openExpressionClosure,
+            newReferenceClosure new:"system'console",
+            newMessageClosure new:"writeLine",
+            newIdentifierClosure new:"n",
+            closeClosure,        
+            closeClosure,
+            closeClosure,
+            closeClosure).
+      
+        var o := TapeAssembly new(a1); eval.
+        o eval("Hello again").
+    ].
+
+Output is :
+
+    Hello  again

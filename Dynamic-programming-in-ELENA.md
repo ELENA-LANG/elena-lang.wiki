@@ -243,10 +243,10 @@ The code may be simplified if we will build an expression tree:
         
         t1().   
     ].
-    
+
 The output is:
 
-   Hello
+    Hello
 
 Or we may use TapeAssembly class to create a class in run-time:
 

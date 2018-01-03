@@ -278,3 +278,55 @@ Or we may use TapeAssembly class to create a class in run-time:
 Output is :
 
     Hello  again
+
+We may use TapeExpression to simplify the code. Let's create a simple class with a single method which counts down the parameter and prints the values:
+
+    import extensions'dynamic'expressions.
+    
+    program =
+    [
+        // singleton Class
+        var c := TapeExpression Singleton(
+        // method eval(object m)
+                    TapeExpression Method(
+                       "eval",
+                       TapeExpression Code(
+       // var m := n.
+                          TapeExpression Declaring("m"),
+                          TapeExpression Assigning(
+                            "m",
+                            TapeExpression Variable("n")
+                          ),
+       // while (m > 0)
+                          TapeExpression Loop(
+                              TapeExpression MessageCall(
+                                 TapeExpression Variable("m"), 
+                                 "greater",
+                                 TapeExpression Constant(0)),
+                              TapeExpression Code(
+       // console writeLine(m)
+                                  TapeExpression MessageCall(
+                                     TapeExpression Constant(console), 
+                                     "writeLine",
+                                     TapeExpression Variable("m")),
+       // m := m - 1
+                                  TapeExpression Assigning(
+                                    "m",
+                                    TapeExpression MessageCall(
+                                        TapeExpression Variable("m"),
+                                        "subtract",
+                                        TapeExpression Constant(1)))))),
+                          TapeExpression Parameter("n"))).
+    
+        var o := (c compiled)().   
+        
+        o eval(5).
+    ].
+
+The output is:
+
+    5
+    4
+    3
+    2
+    1

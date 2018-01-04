@@ -330,3 +330,46 @@ The output is:
     3
     2
     1
+
+Let's implement the following code dynamically:
+
+    { test : n = if(n == 2)[^ 2]. ^ 0 }
+
+To implement the condition we will use TapeExpression.If(condition, truePart) method :
+
+    import extensions.
+    import extensions'dynamic'expressions.
+    
+    program =
+    [
+        var c := TapeExpression Singleton(
+                    TapeExpression Method(
+                       "test",
+                       TapeExpression Code(
+                          TapeExpression If(
+                            TapeExpression MessageCall(
+                                TapeExpression Variable("n"),
+                                "equal",
+                                TapeExpression Constant(2)
+                            ),
+                            TapeExpression Code(
+                                TapeExpression Returning(
+                                    TapeExpression Variable("n")
+                                ))),
+                          TapeExpression Returning(
+                            TapeExpression Constant(0)
+                          )),
+                          TapeExpression Parameter("n"))).
+    
+        var t1 := c compiled.
+    
+        var o := t1().   
+    
+        console printLine("test(2)=",o test(2)).
+        console printLine("test(3)=",o test(3)).
+    ].
+
+The output is :
+
+    test(2)=2
+    test(3)=0     

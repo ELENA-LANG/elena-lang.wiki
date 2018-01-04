@@ -373,3 +373,27 @@ The output is :
 
     test(2)=2
     test(3)=0     
+
+Now let's evaluate the code in run-time using ELENA Script Engine :
+
+    import extensions.
+    import extensions'scripting.
+    
+    program =
+    [
+        escript eval("system'console writeLine(""Hello World"").").
+        
+        var o := escript eval(
+           "^ { eval(x) [ ^extensions'math'mathControl power(x, 2 ) ]}").
+    
+        console printLine(o eval(2)).
+    ].
+
+The output is :
+
+    ELENA VM 3.3.1 (C)2005-2017 by Alex Rakov
+    Initializing...
+    Debug mode...
+    Done...
+    Hello World
+    4

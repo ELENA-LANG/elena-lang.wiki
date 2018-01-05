@@ -397,3 +397,36 @@ The output is :
     Done...
     Hello World
     4
+
+Now we will invoke our code from IDE.
+
+Let's write a simple class :
+
+    import extensions.
+    
+    singleton MyClassToTest
+    {
+        foo
+        [
+            console printLine("foo fired!").
+        ]
+    }
+    
+    program =
+    [
+    ].
+
+Now let's compile the code : Project - Compile and open Interactive window : View - ELENA Interactive and type in the window (presuming _test_ is the project root namespace):
+
+    >test'MyClassToTest foo.
+
+The output is :
+
+    ELENA command line VM terminal 3.3.2 (C)2011-2018 by Alexei Rakov
+    ELENA VM 3.3.1 (C)2005-2017 by Alex Rakov
+    Initializing...
+    Debug mode...
+    Done...
+    
+    >test'MyClassToTest foo.
+    foo fired!

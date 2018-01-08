@@ -126,7 +126,7 @@ Nested classes can be declared in the code and used directly.
     
     ...
     
-    var aSum := ClassHelper sumOf:anObject1:anObject2.
+    var aSum := ClassHelper sumOf(anObject1,anObject2).
 
 Closure is a special case of the nested class and consists of the code enclosed into square brackets
 (with optional parameter declaration)
@@ -173,13 +173,13 @@ Conditional branching is implemented with a help of special Boolean symbols (sys
 
 There are three branching methods : _if[1]_ , _if[2]_, _ifnot[1]_
 
-    (m == 0) if:
+    (m == 0) if(
     [
        r append:(n + 1).
     ]
-    : [
+    , [
        r append:(m + n).
-    ].
+    ]).
 
 This expression can be written using special operators
 

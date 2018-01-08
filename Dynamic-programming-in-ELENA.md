@@ -225,7 +225,6 @@ Using ClosureTape we may dynamically build the code:
     
 The output is:
 
-    Hello!!
     Hello again
 
 The code may be simplified if we will build an expression tree:

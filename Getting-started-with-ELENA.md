@@ -23,7 +23,7 @@ The statement should be terminated by a dot (*ELENA is inspired by Smalltalk and
         console writeLine("Hello!").
     ].
 
-In our example the action is **writeLine** and the parameter list consists of a single literal constant. The message target is **console** symbol (implementing input / output operations with a program console).
+In our example the action is **writeLine** and the parameter list consists of a single literal constant. The message target is **console** object (implementing input / output operations with a program console).
 
 Several message operations can be done in a single statement separated by a semicolon:
 

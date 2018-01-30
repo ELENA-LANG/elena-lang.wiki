@@ -233,8 +233,8 @@ We may use another class representing UTF-16 text (**WideLiteralValue**) to solv
 
 The output will be correct this time:
 
-The first character of Привет is П
-The last character of Привет is т
+    The first character of Привет is П
+    The last character of Привет is т
 
 But this code will not work with Chinese text or any other requiring more than 2 bytes per symbol. So instead we may use enumerators:
 

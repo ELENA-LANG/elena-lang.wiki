@@ -3,6 +3,7 @@ Content
 
 + [The simplest program](#the-simplest-program)
 + [Declaring a variable](#declaring-a-variable)
++ [Basic Types](#basic-types)
 + [Conditions, Multi-select, Loops](#conditions-multi-select-loops)
 + [Basic arithmetic operations](#basic-arithmetic-operations)
 
@@ -123,6 +124,8 @@ The output will be:
     system'#inline1BF.start[1]:win32_app.l(37)
     system'startUp(5)
    
+## Basic Types
+
 ## Conditions, Multi-select, Loops
 
 Conditional statement in ELENA are defined as follows:

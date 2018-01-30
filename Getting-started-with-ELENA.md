@@ -598,8 +598,7 @@ The output is :
     I/O error - Cannot open the file
     Call stack:
     system'Exception#class.new$system'LiteralValue[1]:exceptions.l(125)
-    system'io'IOException#class.new$system'LiteralValue[1]:io\ioexceptions.l(10)
-system'io'FileStream#class.new$system'WideLiteralValue$system'IntNumber$system'IntNumber$system'IntNumber$system'IntNumber[5]:io\win32_files.l(52)
+    system'io'IOException#class.new$system'LiteralValue[1]:io\ioexceptions.l(10)system'io'FileStream#class.new$system'WideLiteralValue$system'IntNumber$system'IntNumber$system'IntNumber$system'IntNmber[5]:io\win32_files.l(52)
     system'io'FileStream#class.openForRead[1]:io\win32_files.l(29)
     system'io'StreamReader#class.new[1]:io\win32_files.l(207)
     system'io'fileControl.reader[1]:io\win32_files.l(269)

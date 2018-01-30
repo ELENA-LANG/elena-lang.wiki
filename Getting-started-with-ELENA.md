@@ -67,6 +67,22 @@ The assigning value can be an expression itself:
         var s := console readLine.
     ].
 
+ELENA is a dynamic language and in normal case we may not specify the variable type:
+
+    program =
+    [
+        var s := "Hello".
+        console writeLine(s).
+
+        s := 2. 
+        console writeLine(s).
+    ].
+
+The output will be:
+
+    Hello
+    2
+
 ## Conditions, Multi-select, Loops
 
 Conditional statement in ELENA are defined as follows:

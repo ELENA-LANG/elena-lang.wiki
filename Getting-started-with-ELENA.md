@@ -37,6 +37,20 @@ The result will be:
      Hello!
      How are you?
 
+We may read a user input by sending **readLine** message without parameters:
+
+    program =
+    [
+        console write("What is your name:"); writeLine("Hello " + console readLine).
+    ].
+
+The result will be:
+
+    What is your name:Alex
+    Hello Alex
+
+**Console::write** method is similar to **writeLine** except that it writes to the output screen without a new line character.
+
 ## Declaring a variable
 
 A variable can be declared in an assignment statement starting with **var** attribute:

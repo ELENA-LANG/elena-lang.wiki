@@ -175,6 +175,85 @@ The output is:
     Long integer number - 1235456765
     Real number - 2.3456
 
+### The string Type
+
+**LiteralValue** is used to store the text encoded in UTF-8. LiteralValus is read-only collection of **CharValue** classes each representing UTF-32 symbol. *Note that one character may be encoded with more than one byte!*.
+
+    import extensions.
+    
+    program =
+    [
+        var s := "Hello".
+        
+        console printLine("The first character of ",s," is ", s[0]).
+        console printLine("The last character of ",s," is ", s[s length - 1]).
+    ].
+
+The output is:
+
+    The first character of Hello is H
+    The last character of Hello is o
+
+The same code for example with a Russian text will not work. Because every character is encoded with a two bytes and this should be taken into account.
+
+    import extensions.
+
+    program =
+    [
+        var s := "Привет".
+        
+        console printLine("The first character of ",s," is ", s[0]).
+        console printLine("The last character of ",s," is ", s[s length - 1]).
+    ].
+
+The output is:
+
+    The first character of Привет is П
+    An index is out of range
+    Call stack:
+    system'Exception#class.new$system'LiteralValue[1]:exceptions.l(125)
+    system'OutOfRangeException#class.new[0]:exceptions.l(149)
+    system'LiteralValue.getAt$system'IntNumber[1]:memory.l(1191)
+    mytest'program.#invoke[0]:test.l(8)
+    system'BaseFunction.eval[0]:control.l(172)
+    system'#inline1BF.start[1]:win32_app.l(37)
+    system'startUp(5)
+
+We may use another class representing UTF-16 text (**WideLiteralValue**) to solve this problem:
+
+    import extensions.
+    
+    program =
+    [
+        var s := "Привет"w. // UTF-16 string
+        
+        console printLine("The first character of ",s," is ", s[0]).
+        console printLine("The last character of ",s," is ", s[s length - 1]).
+    ].
+
+The output will be correct this time:
+
+The first character of Привет is П
+The last character of Привет is т
+
+But this code will not work with Chinese text or any other requiring more than 2 bytes per symbol. So instead we may use enumerators:
+
+    import system'routines.
+    import extensions.
+    
+    program =
+    [
+        var s := "Привет".
+        
+        console printLine("The first character of ",s," is ", s enumerator; firstMember).
+        console printLine("The last character of ",s," is ", s enumerator; lastMember).
+    ].
+
+The output will be correct for any UTF-8 text:
+
+    The first character of Привет is П
+    The last character of Привет is т
+
 ## Conditions, Multi-select, Loops
 
 Conditional statement in ELENA are defined as follows:
@@ -278,4 +357,5 @@ The result is:
     12 * -3 = -36
     12 / 5 = 2
     12 + 5 * 2.3 = 23.5
+
 

@@ -6,6 +6,7 @@ Content
 + [Basic Types](#basic-types)
 + [Basic arithmetic operations](#basic-arithmetic-operations)
 + [Conditions, Multi-select, Loops](#conditions-multi-select-loops)
++ [Classes, Fields Methods, Constructors](#classes-fields-methods-constructors)
 
 ## The simplest program
 
@@ -381,3 +382,190 @@ Alternatively *until* loop is executed until the condition is met :
         ]
     ].   
 
+## Classes, Fields Methods, Constructors
+
+Everything in ELENA is a class. So to implement some tasks we will have to declare our own classes. 
+
+### Declaring a simple class
+
+Let's create a simple class : 
+
+    import extensions.
+    
+    class MyClass
+    {
+        // a field
+        literal myString.
+    
+        // a constructor
+        constructor new(literal s)
+        [
+            myString := s.
+        ]
+        
+        // a method
+        printString
+        [
+            console printLine(myString).
+        ]
+    }
+    
+    program =
+    [
+        // creating a class instance by sending new message to the class
+        var myClass := MyClass new("This is printed by my class.").
+        
+        myClass printString.
+    ].
+ 
+The output will be:
+
+    This is printed by my class.
+
+*Note that in ELENA a class is an object itself and can be used by like any other object*
+
+### Class Inheritance
+
+We may inherit our class. When the parent is not explicitly declared - the class inherits *system'Object* super class
+
+    import extensions.
+    
+    class MyParent
+    {
+        constructor new
+        [
+            console printLine("Parent Constructor.")
+        ]
+    
+        print
+        [
+            console printLine("I'm a Parent Class.")
+        ]    
+    }
+    
+    class MyChild :: MyParent
+    {
+        
+        constructor new
+            <= new; // calling the parent constructor
+        [
+            console printLine("Child Constructor.")
+        ]
+        
+        print
+        [
+            // calling the parent method
+            $super print.
+            
+            console printLine("I'm a Child Class.")
+        ]
+    }
+    
+    program =
+    [
+        var myClass := MyChild new.
+        
+        myClass print.
+    ].
+
+The output is:
+
+    Parent Constructor.
+    Child Constructor.
+    I'm a Parent Class.
+    I'm a Child Class.
+
+### Private methods
+
+It is possible to declare the private methods which cannot be called outside the class.
+
+    import extensions.
+    
+    class MyClass
+    {
+        sealed $printPrivate
+        [
+            console printLine("private print.")
+        ]
+        
+        printPublic
+        [
+            console print("Calling from public print - ").
+
+            // $self is a reference to the current object
+            $self $printPrivate.
+        ]
+    }
+    
+    program =
+    [
+        // Note that if the constructor explicitly is not declared 
+        // the system'Object one (without input parameters) is inherited
+        var myClass := MyClass new.
+        
+        myClass printPublic.
+        myClass $printPrivate.
+    ].
+ 
+ The output is:
+
+    Calling from public print - private print.
+    mytest'MyClass : Method mytest#printPrivate not found
+    Call stack:
+    system'Exception#class.new$system'LiteralValue[1]:exceptions.l(125)
+    system'MethodNotFoundException#class.new$system'Object$system'Message[2]:exceptions.l(213)
+    system'#inline1BF.start[1]:win32_app.l(252)
+    mytest'program.#invoke[0]:test.l(24)
+    system'BaseFunction.eval[0]:control.l(172)
+    system'#inline1BF.start[1]:win32_app.l(37)
+    system'startUp(5)
+
+### Properties
+
+In normal case the class fields cannot be accessed outside the class. That's why we may declare a special method to access it:
+
+    import extensions.
+    
+    class MyClass
+    {
+        int _x.
+    
+        int x = _x.  // get accessor
+    
+        set x(int o) // set accessor 
+        [
+           _x := o.
+        ]
+    }
+    
+    program =
+    [
+        var myClass := MyClass new.
+    
+        myClass x := 2.
+    
+        console printLine("MyClass.x=", myClass x).    
+    ].
+ 
+The output is:
+
+    MyClass.x=2
+
+We may simplify our code if we will use **prop** attribute:
+
+    import extensions.
+    
+    class MyClass
+    {
+        int prop x :: _x.
+    }
+    
+    program =
+    [
+        var myClass := MyClass new.
+    
+        myClass x := 2.
+    
+        console printLine("MyClass.x=", myClass x).    
+    ].
+ 

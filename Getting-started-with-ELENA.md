@@ -4,8 +4,8 @@ Content
 + [The simplest program](#the-simplest-program)
 + [Declaring a variable](#declaring-a-variable)
 + [Basic Types](#basic-types)
-+ [Conditions, Multi-select, Loops](#conditions-multi-select-loops)
 + [Basic arithmetic operations](#basic-arithmetic-operations)
++ [Conditions, Multi-select, Loops](#conditions-multi-select-loops)
 
 ## The simplest program
 
@@ -277,6 +277,35 @@ The output is:
     static array 1,2,3
     dynamic array 1,b,2.3
 
+## Basic arithmetic operations
+
+ELENA supports basic arithmetic operations with integer and floating-point numbers:
+
+    import extensions.
+
+    program =
+    [
+        var n1 := 12.
+        var n2 := 5.
+        var n3 := -3.
+        var r1 := 2.3r.
+     
+        console printLine(n1, " + ", n2, " = ", n1 + n2).
+        console printLine(n1, " - ", n2, " = ", n1 - n2).
+        console printLine(n1, " * ", n3, " = ", n1 * n3).
+        console printLine(n1, " / ", n2, " = ", n1 / n2). 
+
+        console printLine(n1, " + ", n2, " * ", r1 ," = ", n1 + n2 * r1).
+    ].
+
+The result is:
+
+    12 + 5 = 17
+    12 - 5 = 7
+    12 * -3 = -36
+    12 / 5 = 2
+    12 + 5 * 2.3 = 23.5
+
 ## Conditions, Multi-select, Loops
 
 Conditional statement in ELENA are defined as follows:
@@ -351,34 +380,4 @@ Alternatively *until* loop is executed until the condition is met :
             s := console readLine
         ]
     ].   
-
-## Basic arithmetic operations
-
-ELENA supports basic arithmetic operations with integer and floating-point numbers:
-
-    import extensions.
-
-    program =
-    [
-        var n1 := 12.     // 32 bit integer number
-        var n2 := 5.
-        var n3 := -3.
-        var r1 := 2.3r.   // 64-bit floating-point number
-     
-        console printLine(n1, " + ", n2, " = ", n1 + n2).
-        console printLine(n1, " - ", n2, " = ", n1 - n2).
-        console printLine(n1, " * ", n3, " = ", n1 * n3).
-        console printLine(n1, " / ", n2, " = ", n1 / n2). 
-
-        console printLine(n1, " + ", n2, " * ", r1 ," = ", n1 + n2 * r1).
-    ].
-
-The result is:
-
-    12 + 5 = 17
-    12 - 5 = 7
-    12 * -3 = -36
-    12 / 5 = 2
-    12 + 5 * 2.3 = 23.5
-
 

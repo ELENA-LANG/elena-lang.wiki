@@ -126,6 +126,55 @@ The output will be:
    
 ## Basic Types
 
+### The Boolean Type
+
+Boolean type is used in conditional operations and may accept only two Boolean literals - **true** and **false**.
+
+    import extensions.
+    
+    program =
+    [
+        bool b1 := true.
+        bool b2 := false.
+        
+        console printLine(b1,"==",b1," is ",b1==b1).
+        console printLine(b2,"==",b2," is ",b2==b2).
+        console printLine(b1,"==",b2," is ",b1==b2).
+        console printLine(b2,"==",b1," is ",b1==b2).
+    ].
+
+*Note that implicit extension method - **extensions'outputOp.printLine[]** - was used to simplify the output operations.*
+
+The output is:
+
+    true==true is true
+    false==false is true
+    true==false is false
+    false==true is false
+
+### The Numeric types
+
+The most used numeric types in ELENA are 32-bit signed integer number (represented by **IntNumber**), 64-bit signed integer number (represented by **LongNumber**) and 64-bit floating-point number (represented by **RealNumber**):
+
+    import extensions.
+    
+    program =
+    [
+        int  n := -234.
+        long l := 1235456765l.
+        real r := 2.3456r.
+        
+        console printLine("Integer number - ",n).
+        console printLine("Long integer number - ",l).
+        console printLine("Real number - ",r).
+    ].
+
+The output is:
+
+    Integer number - -234
+    Long integer number - 1235456765
+    Real number - 2.3456
+
 ## Conditions, Multi-select, Loops
 
 Conditional statement in ELENA are defined as follows:
@@ -230,4 +279,3 @@ The result is:
     12 / 5 = 2
     12 + 5 * 2.3 = 23.5
 
-*Note that implicit extension method - **extensions'outputOp.printLine[]** - was used to simplify the output operations.*

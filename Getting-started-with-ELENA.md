@@ -83,6 +83,31 @@ The output will be:
     Hello
     2
 
+But it is still possible to specify the variable expected type:
+
+    type<LiteralValue> s := "Hello".
+    console writeLine(s).
+
+*where system'LiteralValue is a class representing text as a sequence of UTF-8 characters.*
+
+We may use a class alias to simplify the code:
+
+    literal s := "Hello".  // literal is a LiteralValue alias
+    console writeLine(s).
+
+Note that despite it we may still assign the objects of different types without a compile-time error:
+
+    literal s := "Hello".
+    s := 2. 
+
+Why? ELENA is a dynamic language and in most cases resolves the types in run-time. So our code will be actually
+compiled as follow:
+
+    literal s := "Hello".  
+    s := 2 literal. 
+
+It is guaranteed that the result of **literal** message is an instance of LiteralValue, so if the object supports the message the conversion will be done quietly. In fact this code will work because **IntNumber** supports this conversion.
+
 ## Conditions, Multi-select, Loops
 
 Conditional statement in ELENA are defined as follows:

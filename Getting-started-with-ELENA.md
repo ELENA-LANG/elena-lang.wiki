@@ -106,8 +106,23 @@ compiled as follow:
     literal s := "Hello".  
     s := 2 literal. 
 
-It is guaranteed that the result of **literal** message is an instance of LiteralValue, so if the object supports the message the conversion will be done quietly. In fact this code will work because **IntNumber** supports this conversion.
+It is guaranteed that the result of **literal** message is an instance of LiteralValue, so if the object supports the message the conversion will be done quietly. In fact this code will work because **IntNumber** supports this conversion. But the following code will be broken in run-time:
 
+    int n := 3.
+    n := 3.4r.
+
+The output will be:
+
+    system'RealNumber : Method $system'IntNumber not found
+    Call stack:
+    system'Exception#class.new$system'LiteralValue[1]:exceptions.l(125)
+    system'MethodNotFoundException#class.new$system'Object$system'Message[2]:exceptions.l(213)
+    system'#inline1BF.start[1]:win32_app.l(252)
+    mytest'program.#invoke[0]:test.l(5)
+    system'BaseFunction.eval[0]:control.l(172)
+    system'#inline1BF.start[1]:win32_app.l(37)
+    system'startUp(5)
+   
 ## Conditions, Multi-select, Loops
 
 Conditional statement in ELENA are defined as follows:

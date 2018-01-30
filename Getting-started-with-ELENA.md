@@ -254,6 +254,29 @@ The output will be correct for any UTF-8 text:
     The first character of Привет is П
     The last character of Привет is т
 
+### Array type
+
+It is possible to declare a dynamic or static array.
+
+    import extensions.
+    
+    program =
+    [
+        var staticArray := (1,2,3).
+        var dynamicArray := Array new(3).
+        dynamicArray[0] := 1.
+        dynamicArray[1] := "b".
+        dynamicArray[2] := 2.3r.
+        
+        console printLine("static array ",staticArray).
+        console printLine("dynamic array ",dynamicArray).
+    ].
+
+The output is:
+
+    static array 1,2,3
+    dynamic array 1,b,2.3
+
 ## Conditions, Multi-select, Loops
 
 Conditional statement in ELENA are defined as follows:

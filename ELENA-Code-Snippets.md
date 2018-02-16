@@ -29,9 +29,9 @@
     //************************************************************************
     //* Booleans:                                                            *
     //************************************************************************
-    var x := 1.
+    x := 1.
     var y := 2.
-    var b := (x == y).                 // equals
+    b := (x == y).                 // equals
     b := (x != y).                     // not equals
     b := (x equal reference: y).      // identical
     b := (x > y).                      // greater than
@@ -41,14 +41,14 @@
     b := b not.                        // boolean not
     b := (x < 5) and: (y > 1).         // boolean and
     b := (x < 5) or: (y > 1).          // boolean or
-    b := (x < 5) and: $(y > 1).         // boolean and (short-circuit)
-    b := (x < 5) or: $(y > 1).          // boolean or (short-circuit)
+    b := (x < 5) && (y > 1).           // boolean and (short-circuit)
+    b := (x < 5) || (y > 1).           // boolean or (short-circuit)
     b := (x < 5) xor: (y > 1).         // test if one true and other false
     
     //************************************************************************
     //* Arithmetic expressions:                                              *
     //************************************************************************
-    var x := 0.
+    x := 0.
     x := 6 + 3.                        // addition
     x := 6 - 3.                        // subtraction
     x := 6 * 3.                        // multiplication
@@ -59,12 +59,12 @@
     x := 5 negative.                   // negate receiver
     x := 6 * 3.1r.                     // auto convert to float
     x := 5 power:2.                    // power function
-
+    
     //************************************************************************
     //* Bitwise Manipulation:                                                *
     //************************************************************************
-    var b := false.
-    var x := 0.
+    b := false.
+    x := 0.
     x := 0FFh and: 0Fh.                // and bits
     x := 0F0h or: 0Fh.                 // or bits
     x := 0FFh xor: 0Fh.                // xor bits

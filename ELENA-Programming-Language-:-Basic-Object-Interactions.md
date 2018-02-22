@@ -79,7 +79,7 @@ And the result is:
 In this case our actual method name is __foo:bar__.
 
 If our method should return a value we may use a special operator(similar to Smalltalk): __^__ operator is used to 
-terminates execution of the method and returns the following expression result to the calling method or symbol.
+terminate execution of the method and returns the following expression result to the calling method or symbol.
 
     import extensions.
     

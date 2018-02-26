@@ -97,7 +97,7 @@ We may combine several extension methods in a row. For example _filterBy_ is use
         Range from:1 till:10; filterBy(:i)(i mod:2 == 0); forEach:printingLn.
     ].
 
-_filterBy_ will return only odd number. The output will be:
+_filterBy_ will return only even number. The output will be:
 
     2
     4
@@ -118,7 +118,7 @@ _summarize_ extension is used to summarize all the members of the collection:
         console printLine(Range from:1 till:10; filterBy(:i)(i mod:2 == 0); summarize).
     ].
 
-The result will be a sum of first 10 odd natural numbers:
+The result will be a sum of first 10 even natural numbers:
 
     20
 
@@ -131,9 +131,9 @@ Using _toArray_ extension we may save our enumeration as an array:
     
     program =
     [
-        var odds := Range from:1 till:10; filterBy(:i)(i mod:2 == 0); toArray.
+        var evens := Range from:1 till:10; filterBy(:i)(i mod:2 == 0); toArray.
 
-        console printLine("sum(",odds,")=", odds summarize).
+        console printLine("sum(",evens,")=", evens summarize).
     ].
 
 _toArray_ will collect the enumeration member into the array. And the output is:
@@ -152,7 +152,7 @@ We may limit our output using _top_ extension:
         Range from:1 till:100; filterBy(:i)(i mod:2 == 0); top:10; forEach:printingLn.
     ].
 
-The result will be first 10 odd numbers:
+The result will be first 10 even numbers:
 
     2
     4

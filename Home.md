@@ -32,6 +32,7 @@ Learn more about [programming in ELENA](https://github.com/ELENA-LANG/elena-lang
 
 * [Getting started with ELENA](https://github.com/ELENA-LANG/elena-lang/wiki/Getting-started-with-ELENA)
 * [Basic Object Interactions](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Programming-Language-:-Basic-Object-Interactions)
+* [Working with enumerable objects](https://github.com/ELENA-LANG/elena-lang/wiki/Working-with-enumerable-objects)
 * [Basic Code Snippets](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Code-Snippets)
 
 ## Tutorials

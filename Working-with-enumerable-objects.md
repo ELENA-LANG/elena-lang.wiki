@@ -97,7 +97,7 @@ We may combine several extension methods in a row. For example _filterBy_ is use
         Range from:1 till:10; filterBy(:i)(i mod:2 == 0); forEach:printingLn.
     ].
 
-_filterBy_ will return only even number. The output will be:
+_filterBy_ will return only even numbers. The output will be:
 
     2
     4

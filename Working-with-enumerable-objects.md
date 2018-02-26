@@ -27,7 +27,7 @@ In the output every member of collection will be printed:
     3
 
 In this code we declare a static array - _list_. We send _enumerator_ message to it and assign the returned
-enumerator to the variable _it_. Then we repeat the loop until _next_ message returns false value. _get_ message
+enumerator to the variable _it_. Then we repeat the code until _next_ message returns false value. _get_ message
 returns a current enumeration member.
 
 The same pattern can be applied for any enumerable object:

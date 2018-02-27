@@ -60,7 +60,7 @@ Here we generate and print a range of natural numbers from 1 till 10. The result
 
 Similar to C# there are a lot of extension methods which can be used for searching, counting, filtering and so on.
 
-Let's start with a simple one - _forEach_ - which execute a code for each enumeration member. The code above can be rewritten using _forEach_ extension method (declared in system'routines module) and a closure:
+Let's start with a simple one - _forEach_ - executes a code for each enumeration member. The code above can be rewritten using _forEach_ extension method (declared in system'routines module) and a closure:
 
     import extensions.
     import system'routines.

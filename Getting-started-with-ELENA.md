@@ -11,17 +11,17 @@ Content
 
 ## The simplest program
 
-To create a simple console program we have to declare the **program** symbol in the project root namespace:
+To create a simple console program we have to declare the public **program** symbol in the project root namespace:
 
-    program =
+    public program =
     [
     ].
 
-Everything in ELENA is an object. To interact with it we have to send a message. The simplest (*generic*, i.e. without an explicit signature) message consists of *an action* and a *parameter list*. 
+Everything in ELENA is an object. To interact with it we have to send a message. The simplest (*weak*, i.e. without an explicit signature) message consists of *an action* and a *parameter list*. 
 
 The statement should be terminated by a dot (*ELENA is inspired by Smalltalk and uses its syntax notations*).
 
-    program =
+    public program =
     [
         console writeLine("Hello!").
     ].
@@ -30,7 +30,7 @@ In our example the action is **writeLine** and the parameter list consists of a 
 
 Several message operations can be done in a single statement separated by a semicolon:
 
-    program =
+    public program =
     [
         console writeLine("Hello!"); writeLine("How are you?").
     ].
@@ -42,7 +42,7 @@ The result will be:
 
 We may read a user input by sending **readLine** message without parameters:
 
-    program =
+    public program =
     [
         console write("What is your name:"); writeLine("Hello " + console readLine).
     ].
@@ -64,7 +64,7 @@ where we declare a variable **myVariable** and initialize it with a literal cons
 
 The assigning value can be an expression itself:
 
-    program =
+    public program =
     [
         console writeLine("Hello!"); writeLine("How are you?").
         var s := console readLine.
@@ -72,7 +72,7 @@ The assigning value can be an expression itself:
 
 ELENA is a dynamic language and in normal case we may not specify the variable type:
 
-    program =
+    public program =
     [
         var s := "Hello".
         console writeLine(s).
@@ -88,7 +88,7 @@ The output will be:
 
 But it is still possible to specify the variable expected type:
 
-    type<LiteralValue> s := "Hello".
+    T<LiteralValue> s := "Hello".
     console writeLine(s).
 
 *where system'LiteralValue is a class representing text as a sequence of UTF-8 characters.*
@@ -97,34 +97,6 @@ We may use a class alias to simplify the code:
 
     literal s := "Hello".  // literal is a LiteralValue alias
     console writeLine(s).
-
-Note that despite it we may still assign the objects of different types without a compile-time error:
-
-    literal s := "Hello".
-    s := 2. 
-
-Why? ELENA is a dynamic language and in most cases resolves the types in run-time. So our code will be actually
-compiled as follow:
-
-    literal s := "Hello".  
-    s := 2 literal. 
-
-It is guaranteed that the result of **literal** message is an instance of LiteralValue, so if the object supports the message the conversion will be done quietly. In fact this code will work because **IntNumber** supports this conversion. But the following code will be broken in run-time:
-
-    int n := 3.
-    n := 3.4r.
-
-The output will be:
-
-    system'RealNumber : Method $system'IntNumber not found
-    Call stack:
-    system'Exception#class.new$system'LiteralValue[1]:exceptions.l(125)
-    system'MethodNotFoundException#class.new$system'Object$system'Message[2]:exceptions.l(213)
-    system'#inline1BF.start[1]:win32_app.l(252)
-    mytest'program.#invoke[0]:test.l(5)
-    system'BaseFunction.eval[0]:control.l(172)
-    system'#inline1BF.start[1]:win32_app.l(37)
-    system'startUp(5)
    
 ## Basic Types
 
@@ -134,7 +106,7 @@ Boolean type is used in conditional operations and may accept only two Boolean l
 
     import extensions.
     
-    program =
+    public program =
     [
         bool b1 := true.
         bool b2 := false.
@@ -160,7 +132,7 @@ The most used numeric types in ELENA are 32-bit signed integer number (represent
 
     import extensions.
     
-    program =
+    public program =
     [
         int  n := -234.
         long l := 1235456765l.
@@ -183,7 +155,7 @@ The output is:
 
     import extensions.
     
-    program =
+    public program =
     [
         var s := "Hello".
         
@@ -200,7 +172,7 @@ The same code for example with a Russian text will not work. Because every chara
 
     import extensions.
 
-    program =
+    public program =
     [
         var s := "Привет".
         
@@ -225,7 +197,7 @@ We may use another class representing UTF-16 text (**WideLiteralValue**) to solv
 
     import extensions.
     
-    program =
+    public program =
     [
         var s := "Привет"w. // UTF-16 string
         
@@ -243,7 +215,7 @@ But this code will not work with Chinese text or any other requiring more than 2
     import system'routines.
     import extensions.
     
-    program =
+    public program =
     [
         var s := "Привет".
         
@@ -262,7 +234,7 @@ It is possible to declare a dynamic or static array.
 
     import extensions.
     
-    program =
+    public program =
     [
         var staticArray := (1,2,3).
         var dynamicArray := Array new(3).
@@ -285,7 +257,7 @@ ELENA supports basic arithmetic operations with integer and floating-point numbe
 
     import extensions.
 
-    program =
+    public program =
     [
         var n1 := 12.
         var n2 := 5.
@@ -323,7 +295,7 @@ We could omit else part
 
 Usually Boolean expression is a result of a comparison operation:
 
-    program =
+    public program =
     [
         console writeLine("Hello!"); writeLine("How are you?").
         var s := console readLine.
@@ -334,7 +306,7 @@ Usually Boolean expression is a result of a comparison operation:
 
 Several conditions can be checked:
 
-    program =
+    public program =
     [
         console writeLine("Hello!"); writeLine("How are you?").
         var s := console readLine.
@@ -345,7 +317,7 @@ Several conditions can be checked:
 
 A switch statement can be implemented using => operator:
 
-    program =
+    public program =
     [
         console writeLine("Hello!"); writeLine("How are you?").
         var s := console readLine.
@@ -359,7 +331,7 @@ A switch statement can be implemented using => operator:
 
 We could declare *while* loop which will be repeated until the condition is true:
 
-    program =
+    public program =
     [
         console writeLine("Hello!"); writeLine("Guess what?"). 
         var s := console readLine.
@@ -372,7 +344,7 @@ We could declare *while* loop which will be repeated until the condition is true
 
 Alternatively *until* loop is executed until the condition is met :
 
-    program =
+    public program =
     [
         console writeLine("Hello!"); writeLine("Guess what?"). 
         var s := console readLine.
@@ -411,7 +383,7 @@ Let's create a simple class :
         ]
     }
     
-    program =
+    public program =
     [
         // creating a class instance by sending new message to the class
         var myClass := MyClass new("This is printed by my class.").
@@ -456,13 +428,13 @@ We may inherit our class. When the parent is not explicitly declared - the class
         print
         [
             // calling the parent method
-            $super print.
+            super print.
             
             console printLine("I'm a Child Class.")
         ]
     }
     
-    program =
+    public program =
     [
         var myClass := MyChild new.
         
@@ -484,7 +456,7 @@ It is possible to declare the private methods which cannot be called outside the
     
     class MyClass
     {
-        sealed $printPrivate
+        private printPrivate
         [
             console printLine("private print.")
         ]
@@ -494,18 +466,18 @@ It is possible to declare the private methods which cannot be called outside the
             console print("Calling from public print - ").
 
             // $self is a reference to the current object
-            $self $printPrivate.
+            self printPrivate.
         ]
     }
     
-    program =
+    public program =
     [
         // Note that if the constructor explicitly is not declared 
         // the system'Object one (without input parameters) is inherited
         var myClass := MyClass new.
         
         myClass printPublic.
-        myClass $printPrivate.
+        myClass printPrivate.
     ].
  
  The output is:
@@ -539,7 +511,7 @@ In normal case the class fields cannot be accessed outside the class. That's why
         ]
     }
     
-    program =
+    public program =
     [
         var myClass := MyClass new.
     
@@ -552,7 +524,7 @@ The output is:
 
     MyClass.x=2
 
-We may simplify our code if we will use **prop** attribute:
+We may simplify our code if we will use **prop** field template:
 
     import extensions.
     
@@ -561,7 +533,7 @@ We may simplify our code if we will use **prop** attribute:
         int prop x :: _x.
     }
     
-    program =
+    public program =
     [
         var myClass := MyClass new.
     
@@ -577,7 +549,7 @@ We may use try-catch statement to handle the possible exceptions:
     import extensions.
     import system'io.
     
-    program =
+    public program =
     [
         try(console printLine(File new("notexistingfile.txt"); content))
         {

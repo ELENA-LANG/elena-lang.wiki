@@ -18,7 +18,7 @@ We're halfway there.
 Now type the following:
 
     // A Hello World! program in ELENA.
-    program =
+    public program =
     [
         system'console writeLine("Hello World").
     ].
@@ -39,7 +39,7 @@ _Note: ELENA uses C-style comments as well: /\*My comment block\*/_
 
 ### Program entry point
 
-To define our program entry point we have to create a _code block_ with a name __program__ in the root namespace.
+To define our program entry point we have to create a _code block_ with a public name __program__ in the root namespace.
 
 _Note: square brackets define the code block (a closure without input parameters)_
 
@@ -50,7 +50,7 @@ _Note: Any exception raised in it will be caught automatically_
 ### Sending a message
 
 Everything in ELENA is an object. To interact with it we have to send _a message_. 
-The simplest (_generic_, i.e. without an explicit signature) message consists of _an action_ and _a parameter list_.
+The simplest (_weak_, i.e. without an explicit signature) message consists of _an action_ and _a parameter list_.
 
 The statement should be terminated by _a dot_.
 

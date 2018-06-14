@@ -13,7 +13,7 @@ All source files (files  with .L extension) located in the same folder are compi
 ---
 
 The main way to interact with objects in ELENA is sending a message. The message 
-name  is structured and consists of a operation, parameter signature and a parameter counter. 
+name is structured and consists of a operation and parameter signature and a parameter counter. 
 
     operation [parameter_attribute]* [parameter_counter]
 
@@ -21,6 +21,8 @@ e.g.
 
     writeLine[2] - weak one
     writeLine<LiteralValue,LiteralValue>[2] - strong one
+
+The week message is used when the parameter signature cannot be resolved in compile-time, for example when the types of parameters are unknown.
 
 If the object wants to handle the message it has to contain the method with the same name. If no method mapping was found the flow is considered to be broken and the control goes to the next alternative flow (exception handler) or the program is stopped.
 
@@ -48,13 +50,13 @@ We could use operators to have the shorter code:
 
 Note: In most cases *"+"* is a synonym to *add*.
 
-Several qualified parameters can be passed in the message:
+The message name can be composite:
 
     console write:"Hello World" paddingLeft:10 with:$32
 
-The message name is *write&paddingLeft&with[2]*.
+where the message name is *write:paddingLeft:with[3]*.
 
-The generic message can have several parameters as well:
+The simple message can have several parameters as well:
 
     console writeLine("a+b=",a + b).
 
@@ -89,37 +91,37 @@ and can be used directly (singletons, nested classes, extensions, closures). A c
     
     class DerivedClass :: BaseClass
     {
-      constructor new field1:object1 field2:object2
+      constructor new:object1 and:object2
       [  
          theField1 := object1.
          theField2 := object2.
       ]
     
-      add field1:object1 field2:object2
-         = MyClass new field1(theField1 + object1) field2(theField2 + object1).
+      add:object1 and:object2
+         = MyClass new(theField1 + object1) and(theField2 + object1).
     }
     
 To create a class instance we have to send a message (usually new) to its class.
 
-    var anObject := DerivedClass new field1:1 field2:1.
+    var anObject := DerivedClass new:1 and:1.
 
 A symbol is a named expression and can be used to declare initialized objects, constants, reusable expressions
 and so on.
 
     const N = 1. 
  
-    symbol TheClass = DerivedClass new field1:N field2:N.
+    symbol TheClass = DerivedClass new:N and:N.
 
 A static symbol is the named expression which state is preserved. There could be only one instance of static symbol.
 
-    static SingletonClass = DerivedClass new field1:0 field2:0.
+    static SingletonClass = DerivedClass new:0 and:0.
 
 Nested classes can be declared in the code and used directly.
 
     var ClassHelper =
     {
-       sumOf:object1:object2
-          = anObject1 add field1:object1 field2:object2.
+       sumOf(object object1, object object2)
+          = anObject1 add:object1 and:object2.
     }.
     
     ...
@@ -135,12 +137,21 @@ Note: a colon may be dropped:
 
     str forEach(:ch) [ console write:ch. ].
 
+The closure may be strong typed as well:
+
+    (:i)<int>[ ^ console print("Enter array[",i,"]:"); readLineTo(Integer new); value ]
+
+When the closure contains only single return statement the code may be simplified:
+
+    (:i)<int>( console print("Enter array[",i,"]:"); readLineTo(Integer new); value )
+
+
 1.4. Code blocks
 ---
 
 ELENA code block consists of one or more declarations and statements. The block is enclosed in square brackets and may contain nested sub code blocks. The statement terminator is a dot.
 
-    control run int:0 int:MAX every(:i)
+    0 to:MAX do(:i)<int>
     [
         pi := pi + -1.0r power int:i / (2*i+1) * 4.
     ].
@@ -148,7 +159,7 @@ ELENA code block consists of one or more declarations and statements. The block 
     console writeLine:pi.
     console writeLine("Time elapsed in msec:",aDiff milliseconds).
 
-When a method should return a result (other than $self) return statement is used. It should be the last statement in the block.
+When a method should return a result (other than self) return statement is used. It should be the last statement in the block.
 
     [
         ...
@@ -169,21 +180,21 @@ It is possible to declare the block variable and assigns the value to it. The va
 --
 Conditional branching is implemented with a help of special Boolean symbols (system’true and system’false). All conditional operations should return these symbols as a result.
 
-There are three branching methods : _if[1]_ , _if[2]_, _ifnot[1]_
+There are three branching methods : _if[1]_ , _if:else[2]_, _ifnot[1]_
 
-    (m == 0) if(
+    (m == 0) if:
     [
        r append:(n + 1).
     ]
-    , [
+    else:[
        r append:(m + n).
     ]).
 
 This expression can be written using special operators
 
     (m == 0) 
-      ? [ r append:(n + 1). ]
-      ! [ r append:(m + n). ].
+      ? [ r append(n + 1) ]
+      ! [ r append:(m + n) ].
 
 We could omit true or else part
 
@@ -212,7 +223,14 @@ Boolean symbols supports basic logical operations (AND, OR, XOR and NOT), so sev
 
 Note that in this case both condition will be evaluated even if the first one is false. If we want to use short-circuit evaluation, lazy expression should be used:
 
-    if ((x >= 0)and:$(array@x != 0))
+    if ((x >= 0)and:$(array[x] != 0))
+    [
+        ...
+    ]
+
+Alternatively we may use primitive Boolean operators:
+
+    if ((x >= 0) && (array[x] != 0))
     [
         ...
     ]
@@ -238,17 +256,17 @@ A switch statement can be implemented using => operator
 1.6. Hello world program
 ---
 
-To write a simple console application, we have to declare the program main symbol - an object handling _eval[0]_ message. The simplest way is to declare a nested class:
+To write a simple console application, we have to declare the program main symbol - an object handling _#closure[0]_ message. The simplest way is to declare a nested class:
 
-    program =
+    public program =
     {
-        eval
+        closure eval
         [
             system'console writeLine:"Hello World"
         ] 
     }.
 
-A nested class containing only one _eval_ method can be declared as a closure:
+A nested class containing only one _#closure_ method can be declared as a closure:
 
     program =
     [

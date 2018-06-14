@@ -15,14 +15,12 @@ All source files (files  with .L extension) located in the same folder are compi
 The main way to interact with objects in ELENA is sending a message. The message 
 name  is structured and consists of a operation, parameter signature and a parameter counter. 
 
-   operation [parameter_attribute]* [parameter_counter]
+    operation [parameter_attribute]* [parameter_counter]
 
 e.g.
 
-   writeLine[2] - generic one
-   writeLine&LiteralValue&LiteralValue[2] - strong one
-
-If the signature is omitted the message may be multi-dispatched.
+    writeLine[2] - weak one
+    writeLine<LiteralValue,LiteralValue>[2] - strong one
 
 If the object wants to handle the message it has to contain the method with the same name. If no method mapping was found the flow is considered to be broken and the control goes to the next alternative flow (exception handler) or the program is stopped.
 
@@ -30,7 +28,7 @@ The simple code to send a message looks like this:
 
     console write:"Hello World".
 
-Note: *write* is a generic message; a literal constant is a parameter. A dot is a statement terminator. 
+Note: *write* is a weak message; a literal constant is a parameter. A dot is a statement terminator. 
 
 If the parameter is an expression itself it should be enclose in the round brackets:
 

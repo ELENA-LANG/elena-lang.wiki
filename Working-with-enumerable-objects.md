@@ -76,7 +76,7 @@ We may further simplify our code using existing closure _extensions'routines'pri
 
     import extensions.
     import system'routines.
-    import extensions'routine.
+    import extensions'routines.
     
     public program =
     [

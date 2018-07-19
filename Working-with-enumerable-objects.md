@@ -8,7 +8,7 @@ Let's consider a simple example:
 
     import extensions.
     
-    program =
+    public program =
     [
         var list := (1,2.3r,"String",3l).
         
@@ -35,7 +35,7 @@ The same pattern can be applied for any enumerable object:
     import extensions.
     import system'routines.
     
-    program =
+    public program =
     [
         var range := Range from:1 till:10.
         
@@ -65,7 +65,7 @@ Let's start with a simple one - _forEach_ - executes a code for each enumeration
     import extensions.
     import system'routines.
     
-    program =
+    public program =
     [
        Range from:1 till:10; forEach(:item)[ console printLine(item) ].
     ].
@@ -78,7 +78,7 @@ We may further simplify our code using existing closure _extensions'routines'pri
     import system'routines.
     import extensions'routine.
     
-    program =
+    public program =
     [
         (1,2.3r,"String",3l) forEach:printingLn.
     ].
@@ -92,7 +92,7 @@ We may combine several extension methods in a row. For example _filterBy_ is use
     import extensions'routines.
     import system'math.
     
-    program =
+    public program =
     [
         Range from:1 till:10; filterBy(:i)(i mod:2 == 0); forEach:printingLn.
     ].
@@ -113,7 +113,7 @@ _summarize_ extension is used to summarize all the members of the collection:
     import extensions'routines.
     import system'math.
     
-    program =
+    public program =
     [
         console printLine(Range from:1 till:10; filterBy(:i)(i mod:2 == 0); summarize).
     ].
@@ -129,7 +129,7 @@ Using _toArray_ extension we may save our enumeration as an array:
     import extensions'routines.
     import system'math.
     
-    program =
+    public program =
     [
         var evens := Range from:1 till:10; filterBy(:i)(i mod:2 == 0); toArray.
 
@@ -147,7 +147,7 @@ We may limit our output using _top_ extension:
     import extensions'routines.
     import system'math.
     
-    program =
+    public program =
     [
         Range from:1 till:100; filterBy(:i)(i mod:2 == 0); top:10; forEach:printingLn.
     ].
@@ -173,7 +173,7 @@ We may combine several enumerable objects into a single collection using _zip:by
     
     symbol list = ("a","b","c","d").
     
-    program =
+    public program =
     [
         list zip:(Range from:1 to(list length)) 
             by(:ch:i)(i literal + " - " + ch literal); forEach:printingLn.
@@ -194,7 +194,7 @@ _selectBy_ extension can be used generate a new collection based on previous one
     import system'routines.
     import extensions'routines.
     
-    program =
+    public program =
     [
         var list := Range from:1 to:5; selectBy(:n)(randomGenerator nextInt(100)); toArray.
         
@@ -211,7 +211,7 @@ _groupBy_ may be used to group the enumeration members into a sub collections:
     import system'routines.                              
     import extensions'routines.
     
-    program =
+    public program =
     [
         var list := Range from:1 to:20; selectBy(:n)(randomGenerator nextInt(10)); toArray.
         

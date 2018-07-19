@@ -45,20 +45,20 @@ In some cases opposite can be done as well, we may declare generic handlers whic
      
     class Example
     {
-        generic
+        generic eval
         [
-            // $subject is an built-in variable containing the incoming message name
-            console printLine($subject," was invoked").
+            // received is an built-in variable containing the incoming message name
+            console printLine(received," was invoked").
         ]
      
-        generic : x
+        generic eval : x
         [
-            console printLine($subject,"(",x,") was invoked").
+            console printLine(received,"(",x,") was invoked").
         ]
      
-        generic : x : y
+        generic eval(object x, object y)
         [
-            console printLine($subject,"(",x,",",y,") was invoked").
+            console printLine(received,"(",x,",",y,") was invoked").
         ]
     }
      

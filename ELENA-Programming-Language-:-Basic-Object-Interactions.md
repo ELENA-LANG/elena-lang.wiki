@@ -12,7 +12,7 @@ Let's start with a simple example:
         ]
     }
     
-    program =
+    public program =
     [
         MyClass new; foo("Hello").
     ].
@@ -43,7 +43,7 @@ General methods may have several parameters or none:
         ]
     }
     
-    program =
+    public program =
     [
         MyClass new; foo; foo("Hello","World").
     ].
@@ -67,7 +67,7 @@ It is possible to declare multi-parameter general methods a la Smalltalk as well
         ]
     }
     
-    program =
+    public program =
     [
         MyClass new; foo:"Hello" bar:"World".
     ].
@@ -90,7 +90,7 @@ terminate execution of the method and returns the following expression result to
             console printLine("calling foo(",param,")").
         ]
             
-        sum : n : m
+        sum(object n, object m)
         [
             console printLine("calling sum(",n,",",m,")").
         
@@ -98,7 +98,7 @@ terminate execution of the method and returns the following expression result to
         ]
     }
     
-    program =
+    public program =
     [
         var o := MyClass new.
         o foo(o sum(1,2)).
@@ -127,7 +127,7 @@ If our method contains only returning operator, we may simplify the code using _
     {
         // <...>
 
-        sum : n : m
+        sum(object n, object m)
             = n + m.
     }
 
@@ -145,7 +145,7 @@ can be used:
         ]
     }
     
-    program =
+    public program =
     [
         MyClass new; foo("Hello").
     ].
@@ -179,30 +179,7 @@ will raise the following exception:
     system'#inline1BF.start[1]:win32_app.l(37)
     system'startUp(5)
 
-Note that we may explicitly typecast the message parameters:
-
-    program =
-    [
-        var o := MyClass new.
-        o foo literal:"Hello".
-        o foo literal:2.
-    ].
-
-The same method __foo__ will be called. Surprisingly the second call will work as well:
-
-    calling foo(literal:Hello)
-    calling foo(literal:2)
-
-Why? Because in this case the compiler will attempt to resolve the parameter type in run-time by sending __literal__ message to the parameter. So our code will be actually compiled as follow:
-
-       o foo literal:"Hello".   
-       o foo literal(2 literal). 
-
-_The first parameter will be not typecasted - the parameter is already a literal string. In the second case 
-the compiler ask the parameter to return the instance of LiteralValue, the method exists and the string 
-representing the numeric value will be returned_.
-
-This an example of the implicit parameter conversion, but we may always declare the method handler for supported parameter types:
+We may always declare the method handler for supported parameter types:
 
     import extensions.
     
@@ -219,7 +196,7 @@ This an example of the implicit parameter conversion, but we may always declare 
         ]
     }
     
-    program =
+    public program =
     [
         var o := MyClass new.
         o foo("Hello").
@@ -231,7 +208,7 @@ The result will be:
     calling foo(literal:Hello)
     calling foo(int:2)
 
-Of course it is not practical to declare handlers for all possible parameter types. So instead a default handler may be declared. It should start with __multi__ prefix:
+Of course it is not practical to declare handlers for all possible parameter types. So instead a default handler may be declared:
 
     import extensions.
     
@@ -247,13 +224,13 @@ Of course it is not practical to declare handlers for all possible parameter typ
             console printLine("calling foo(int:",n,")").
         ]
         
-        multi foo:o
+        foo:o
         [
             console printLine("foo : unsupported parameter:",o).
         ]
     }
     
-    program =
+    public program =
     [
         var o := MyClass new.
         o foo("Hello").
@@ -283,11 +260,11 @@ Using default multi-method handler is more efficient than handling an exception.
             console printLine("calling foo(int:",n,")").
         ]
         
-        multi foo:o
+        foo:o
             <= foo(o literal).
     }
     
-    program =
+    public program =
     [
         var o := MyClass new.
         o foo("Hello").
@@ -307,7 +284,7 @@ Note that for __multi__ method a redirect shortcut code was used:
 
 is equivalent to:
 
-            = $self foo(o literal).
+            = self foo(o literal).
 
 In normal case the method may return any object _(alternatively we may say that it returns an instance of the super class - system'Object)_. But is is possible to explicitly specify the type of returning value:
 
@@ -315,7 +292,7 @@ In normal case the method may return any object _(alternatively we may say that 
 
     class MyClass
     {
-        type<LiteralValue> toString
+        T<LiteralValue> toString
             = "instance MyClass".
             
         foo(literal s)
@@ -328,11 +305,11 @@ In normal case the method may return any object _(alternatively we may say that 
             console printLine("calling foo(int:",n,")").
         ]
         
-        multi foo:o
+        foo:o
             <= foo(o literal).
     }
     
-    program =
+    public program =
     [
         var o := MyClass new.
         o foo(o toString).
@@ -355,7 +332,7 @@ The method declaration can be simplified if the type alias is used:
 
 Of course the method with parameters may have type prefix as well:
 
-        type<MyClass> foo(literal s)
+        T<MyClass> foo(literal s)
         [
             console printLine("calling foo(literal:",s,")").
         ]
@@ -379,16 +356,16 @@ And finally let's see how we may declare a variadic _(i.e. method accepting any 
         multi foo:o
             <= foo(o literal).
             
-        generic foo(object<> args)
+        generic foo(V<object> args)
         [
             0 till(args length) do(:i)
             [
-                $self foo(args[i]).
+                self foo(args[i]).
             ]
         ]
     }
     
-    program =
+    public program =
     [
         var o := MyClass new.
         o foo("Hello",2,3l).

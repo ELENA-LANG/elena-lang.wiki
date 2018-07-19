@@ -198,9 +198,10 @@ Now let's create a mixin object:
     {
         eval
         [
+            // NOTE : target is built-in variable referring to the mixin
             console printLine(
                "printing the content of the second object:",
-               self field).
+               target field).
         ]
     }
     

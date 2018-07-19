@@ -18,13 +18,13 @@ also possible to declare an explicit multi-method dispatcher.
         ]
     
         // default dispatcher
-        multi test:n
+        test:n
         [
             console writeLine:"Unsupported parameter".
         ]
     }
     
-    program =
+    public program =
     [
         object o := MyClass new.
     
@@ -62,7 +62,7 @@ In some cases opposite can be done as well, we may declare generic handlers whic
         ]
     }
      
-    program =
+    public program =
     [
         var o := Example new.
      
@@ -99,7 +99,7 @@ it (some kind of dynamic mutation / code injection).
         dispatch => theObject.
     }
     
-    symbol program =
+    public program =
     [
         var anObject := 234.
       
@@ -131,7 +131,7 @@ The message may be dynamically dispatched.
         ]
     }  
 
-    symbol program =
+    public program =
     [
        var o := MyClass new.
   
@@ -166,7 +166,7 @@ Though ELENA does not support multiple inheritance, using custom dispatcher we m
         dispatch => CameraFeature.
     }
      
-    program =
+    public program =
     [
        var cp := CameraPhone new.
      
@@ -201,7 +201,7 @@ Now let's create a mixin object:
         ]
     }
     
-    program =
+    public program =
     [ 
         var g := Group::(Member1 new, Member2 new).
         g eval.
@@ -216,7 +216,7 @@ Using ClosureTape we may dynamically build the code:
     import extensions.
     import system'dynamic.
     
-    program =
+    public program =
     [
         var t := ClosureTape new(MessageClosure new(%"writeLine[1]")).
     
@@ -231,7 +231,7 @@ The code may be simplified if we will build an expression tree:
 
     import system'dynamic'expressions.
     
-    program =
+    public program =
     [
         var c := Expression MessageCall(
                                 %"writeLine[1]", 
@@ -252,7 +252,7 @@ Or we may use TapeAssembly class to create a class in run-time:
     import system'dynamic.
     import extensions'dynamic.
      
-    program =
+    public program =
     [
         var a1 := ClosureTape::(
             openSingletonClosure,
@@ -282,7 +282,7 @@ We may use TapeExpression to simplify the code. Let's create a simple class with
 
     import extensions'dynamic'expressions.
     
-    program =
+    public program =
     [
         // singleton Class
         var c := TapeExpression Singleton(
@@ -339,7 +339,7 @@ To implement the condition we will use TapeExpression.If(condition, truePart) me
     import extensions.
     import extensions'dynamic'expressions.
     
-    program =
+    public program =
     [
         var c := TapeExpression Singleton(
                     TapeExpression Method(
@@ -378,7 +378,7 @@ Now let's evaluate the code in run-time using ELENA Script Engine :
     import extensions.
     import extensions'scripting.
     
-    program =
+    public program =
     [
         escript eval("system'console writeLine(""Hello World"").").
         
@@ -411,7 +411,7 @@ Let's write a simple class :
         ]
     }
     
-    program =
+    public program =
     [
     ].
 

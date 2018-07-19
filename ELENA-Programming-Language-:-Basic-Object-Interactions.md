@@ -37,7 +37,7 @@ General methods may have several parameters or none:
             console printLine("calling foo()").
         ]
 
-        foo : param1 : param2
+        foo(object param1, object param2)
         [
             console printLine("calling foo(",param1,",",param2,")").
         ]

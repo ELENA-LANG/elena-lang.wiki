@@ -95,6 +95,9 @@ it (some kind of dynamic mutation / code injection).
             theObject := anObject.
         ]
         
+        // redirect Object.literal method to theObject one
+        T<literal> literal => theObject.
+
         // custom dispatcher
         dispatch => theObject.
     }

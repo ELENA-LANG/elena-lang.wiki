@@ -116,10 +116,10 @@ an instance of called object. E.g.:
         [
             console printLine("calling foo(",param,")").
 
-            ^ $self // auto-compiled
+            ^ self // auto-compiled
         ]
 
-where built-in variable $self refers to the instance of the method class.
+where built-in variable self refers to the instance of the method class.
 
 If our method contains only returning operator, we may simplify the code using __=__ operator:
 

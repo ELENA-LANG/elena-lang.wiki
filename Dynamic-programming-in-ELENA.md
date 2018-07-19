@@ -407,7 +407,7 @@ Let's write a simple class :
 
     import extensions.
     
-    singleton MyClassToTest
+    public singleton MyClassToTest
     {
         foo
         [

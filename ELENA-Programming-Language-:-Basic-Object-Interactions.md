@@ -37,7 +37,7 @@ General methods may have several parameters or none:
             console printLine("calling foo()").
         ]
 
-        foo(object param1, object param2)
+        foo(param1, param2)
         [
             console printLine("calling foo(",param1,",",param2,")").
         ]
@@ -90,7 +90,7 @@ terminate execution of the method and returns the following expression result to
             console printLine("calling foo(",param,")").
         ]
             
-        sum(object n, object m)
+        sum(n, m)
         [
             console printLine("calling sum(",n,",",m,")").
         
@@ -127,7 +127,7 @@ If our method contains only returning operator, we may simplify the code using _
     {
         // <...>
 
-        sum(object n, object m)
+        sum(n, m)
             = n + m.
     }
 

@@ -11,29 +11,29 @@ Content
 
 ## The simplest program
 
-To create a simple console program we have to declare the public **program** symbol in the project root namespace:
+To create a simple console program we have to declare the public **program** closure in the project root namespace:
 
-    public program =
+    public program
     [
-    ].
+    ]
 
 Everything in ELENA is an object. To interact with it we have to send a message. The simplest (*weak*, i.e. without an explicit signature) message consists of *an action* and a *parameter list*. 
 
 The statement should be terminated by a dot (*ELENA is inspired by Smalltalk and uses its syntax notations*).
 
-    public program =
+    public program
     [
         console writeLine("Hello!").
-    ].
+    ]
 
 In our example the action is **writeLine** and the parameter list consists of a single literal constant. The message target is **console** object (implementing input / output operations with a program console).
 
 Several message operations can be done in a single statement separated by a semicolon:
 
-    public program =
+    public program
     [
         console writeLine("Hello!"); writeLine("How are you?").
-    ].
+    ]
 
 The result will be:
 
@@ -42,10 +42,10 @@ The result will be:
 
 We may read a user input by sending **readLine** message without parameters:
 
-    public program =
+    public program
     [
         console write("What is your name:"); writeLine("Hello " + console readLine).
-    ].
+    ]
 
 The result will be:
 
@@ -64,22 +64,22 @@ where we declare a variable **myVariable** and initialize it with a literal cons
 
 The assigning value can be an expression itself:
 
-    public program =
+    public program
     [
         console writeLine("Hello!"); writeLine("How are you?").
         var s := console readLine.
-    ].
+    ]
 
 ELENA is a dynamic language and in normal case we may not specify the variable type:
 
-    public program =
+    public program
     [
         var s := "Hello".
         console writeLine(s).
 
         s := 2. 
         console writeLine(s).
-    ].
+    ]
 
 The output will be:
 
@@ -106,7 +106,7 @@ Boolean type is used in conditional operations and may accept only two Boolean l
 
     import extensions.
     
-    public program =
+    public program
     [
         bool b1 := true.
         bool b2 := false.
@@ -115,7 +115,7 @@ Boolean type is used in conditional operations and may accept only two Boolean l
         console printLine(b2,"==",b2," is ",b2==b2).
         console printLine(b1,"==",b2," is ",b1==b2).
         console printLine(b2,"==",b1," is ",b1==b2).
-    ].
+    ]
 
 *Note that implicit extension method - **extensions'outputOp.printLine[]** - was used to simplify the output operations.*
 
@@ -132,7 +132,7 @@ The most used numeric types in ELENA are 32-bit signed integer number (represent
 
     import extensions.
     
-    public program =
+    public program
     [
         int  n := -234.
         long l := 1235456765l.
@@ -141,7 +141,7 @@ The most used numeric types in ELENA are 32-bit signed integer number (represent
         console printLine("Integer number - ",n).
         console printLine("Long integer number - ",l).
         console printLine("Real number - ",r).
-    ].
+    ]
 
 The output is:
 
@@ -155,13 +155,13 @@ The output is:
 
     import extensions.
     
-    public program =
+    public program
     [
         var s := "Hello".
         
         console printLine("The first character of ",s," is ", s[0]).
         console printLine("The last character of ",s," is ", s[s length - 1]).
-    ].
+    ]
 
 The output is:
 
@@ -172,13 +172,13 @@ The same code for example with a Russian text will not work. Because every chara
 
     import extensions.
 
-    public program =
+    public program
     [
         var s := "Привет".
         
         console printLine("The first character of ",s," is ", s[0]).
         console printLine("The last character of ",s," is ", s[s length - 1]).
-    ].
+    ]
 
 The output is:
 
@@ -197,13 +197,13 @@ We may use another class representing UTF-16 text (**WideLiteralValue**) to solv
 
     import extensions.
     
-    public program =
+    public program
     [
         var s := "Привет"w. // UTF-16 string
         
         console printLine("The first character of ",s," is ", s[0]).
         console printLine("The last character of ",s," is ", s[s length - 1]).
-    ].
+    ]
 
 The output will be correct this time:
 
@@ -215,13 +215,13 @@ But this code will not work with Chinese text or any other requiring more than 2
     import system'routines.
     import extensions.
     
-    public program =
+    public program
     [
         var s := "Привет".
         
         console printLine("The first character of ",s," is ", s enumerator; firstMember).
         console printLine("The last character of ",s," is ", s enumerator; lastMember).
-    ].
+    ]
 
 The output will be correct for any UTF-8 text:
 
@@ -234,7 +234,7 @@ It is possible to declare a dynamic or static array.
 
     import extensions.
     
-    public program =
+    public program
     [
         var staticArray := (1,2,3).
         var dynamicArray := Array new(3).
@@ -244,7 +244,7 @@ It is possible to declare a dynamic or static array.
         
         console printLine("static array ",staticArray).
         console printLine("dynamic array ",dynamicArray).
-    ].
+    ]
 
 The output is:
 
@@ -257,7 +257,7 @@ ELENA supports basic arithmetic operations with integer and floating-point numbe
 
     import extensions.
 
-    public program =
+    public program
     [
         var n1 := 12.
         var n2 := 5.
@@ -270,7 +270,7 @@ ELENA supports basic arithmetic operations with integer and floating-point numbe
         console printLine(n1, " / ", n2, " = ", n1 / n2). 
 
         console printLine(n1, " + ", n2, " * ", r1 ," = ", n1 + n2 * r1).
-    ].
+    ]
 
 The result is:
 
@@ -295,29 +295,29 @@ We could omit else part
 
 Usually Boolean expression is a result of a comparison operation:
 
-    public program =
+    public program
     [
         console writeLine("Hello!"); writeLine("How are you?").
         var s := console readLine.
         if(s == "good")
            [ console writeLine("Me too") ];
            [ console writeLine("What happends?") ]
-    ].   
+    ]
 
 Several conditions can be checked:
 
-    public program =
+    public program
     [
         console writeLine("Hello!"); writeLine("How are you?").
         var s := console readLine.
         if((s == "good") || (s == "fine"))
            [ console writeLine("Me too") ];
            [ console writeLine("What happens?") ]
-    ].   
+    ]
 
 A switch statement can be implemented using => operator:
 
-    public program =
+    public program
     [
         console writeLine("Hello!"); writeLine("How are you?").
         var s := console readLine.
@@ -327,11 +327,11 @@ A switch statement can be implemented using => operator:
           "bad"  [ console writeLine("What's wrong?") ];
           "so so" [ console writeLine("It happens") ];
           ! [ console writeLine("What happens?") ].
-    ].   
+    ]
 
 We could declare *while* loop which will be repeated until the condition is true:
 
-    public program =
+    public program
     [
         console writeLine("Hello!"); writeLine("Guess what?"). 
         var s := console readLine.
@@ -340,11 +340,11 @@ We could declare *while* loop which will be repeated until the condition is true
             console writeLine("Guess what?"). 
             s := console readLine
         ]
-    ].   
+    ]
 
 Alternatively *until* loop is executed until the condition is met :
 
-    public program =
+    public program
     [
         console writeLine("Hello!"); writeLine("Guess what?"). 
         var s := console readLine.
@@ -353,7 +353,7 @@ Alternatively *until* loop is executed until the condition is met :
             console writeLine("Guess what?"). 
             s := console readLine
         ]
-    ].   
+    ]
 
 ## Classes, Fields Methods, Constructors
 
@@ -383,13 +383,13 @@ Let's create a simple class :
         ]
     }
     
-    public program =
+    public program
     [
         // creating a class instance by sending new message to the class
         var myClass := MyClass new("This is printed by my class.").
         
         myClass printString.
-    ].
+    ]
  
 The output will be:
 
@@ -434,12 +434,12 @@ We may inherit our class. When the parent is not explicitly declared - the class
         ]
     }
     
-    public program =
+    public program
     [
         var myClass := MyChild new.
         
         myClass print.
-    ].
+    ]
 
 The output is:
 
@@ -465,12 +465,12 @@ It is possible to declare the private methods which cannot be called outside the
         [
             console print("Calling from public print - ").
 
-            // $self is a reference to the current object
+            // self is a reference to the current object
             self printPrivate.
         ]
     }
     
-    public program =
+    public program
     [
         // Note that if the constructor explicitly is not declared 
         // the system'Object one (without input parameters) is inherited
@@ -478,7 +478,7 @@ It is possible to declare the private methods which cannot be called outside the
         
         myClass printPublic.
         myClass printPrivate.
-    ].
+    ]
  
  The output is:
 
@@ -511,14 +511,14 @@ In normal case the class fields cannot be accessed outside the class. That's why
         ]
     }
     
-    public program =
+    public program
     [
         var myClass := MyClass new.
     
         myClass x := 2.
     
         console printLine("MyClass.x=", myClass x).    
-    ].
+    ]
  
 The output is:
 
@@ -533,14 +533,14 @@ We may simplify our code if we will use **prop** field template:
         int prop x :: _x.
     }
     
-    public program =
+    public program
     [
         var myClass := MyClass new.
     
         myClass x := 2.
     
         console printLine("MyClass.x=", myClass x).    
-    ].
+    ]
  
 ## Exception Handling
 
@@ -549,7 +549,7 @@ We may use try-catch statement to handle the possible exceptions:
     import extensions.
     import system'io.
     
-    public program =
+    public program
     [
         try(console printLine(File new("notexistingfile.txt"); content))
         {
@@ -563,7 +563,7 @@ We may use try-catch statement to handle the possible exceptions:
                 console printLine("I/O error - ",ex).
             ]            
         }
-    ].
+    ]
  
 The output is :
 

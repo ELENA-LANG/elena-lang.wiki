@@ -12,10 +12,10 @@ Let's start with a simple example:
         ]
     }
     
-    public program =
+    public program
     [
         MyClass new; foo("Hello").
-    ].
+    ]
 
 The output will be:
 
@@ -43,10 +43,10 @@ General methods may have several parameters or none:
         ]
     }
     
-    public program =
+    public program
     [
         MyClass new; foo; foo("Hello","World").
-    ].
+    ]
 
 _When a message contains no parameters brackets has to be omitted_
 
@@ -67,10 +67,10 @@ It is possible to declare multi-parameter general methods a la Smalltalk as well
         ]
     }
     
-    public program =
+    public program
     [
         MyClass new; foo:"Hello" bar:"World".
-    ].
+    ]
 
 And the result is:
 
@@ -98,11 +98,11 @@ terminate execution of the method and returns the following expression result to
         ]
     }
     
-    public program =
+    public program
     [
         var o := MyClass new.
         o foo(o sum(1,2)).
-    ].
+    ]
 
 The output is:
 
@@ -145,10 +145,10 @@ can be used:
         ]
     }
     
-    public program =
+    public program
     [
         MyClass new; foo("Hello").
-    ].
+    ]
 
 The output:
 
@@ -196,12 +196,12 @@ We may always declare the method handler for supported parameter types:
         ]
     }
     
-    public program =
+    public program
     [
         var o := MyClass new.
         o foo("Hello").
         o foo(2).
-    ].
+    ]
 
 The result will be:
 
@@ -230,13 +230,13 @@ Of course it is not practical to declare handlers for all possible parameter typ
         ]
     }
     
-    public program =
+    public program
     [
         var o := MyClass new.
         o foo("Hello").
         o foo(2).
         o foo(3l).
-    ].
+    ]
 
 The output:
 
@@ -264,13 +264,13 @@ Using default multi-method handler is more efficient than handling an exception.
             <= foo(o literal).
     }
     
-    public program =
+    public program
     [
         var o := MyClass new.
         o foo("Hello").
         o foo(2).
         o foo(3l).
-    ].
+    ]
 
 The output will be:
 
@@ -309,14 +309,14 @@ In normal case the method may return any object _(alternatively we may say that 
             <= foo(o literal).
     }
     
-    public program =
+    public program
     [
         var o := MyClass new.
         o foo(o toString).
         o foo("Hello").
         o foo(2).
         o foo(3l).
-    ].
+    ]
 
 The output:
 
@@ -353,7 +353,7 @@ And finally let's see how we may declare a variadic _(i.e. method accepting any 
             console printLine("calling foo(int:",n,")").
         ]
         
-        multi foo:o
+        foo:o
             <= foo(o literal).
             
         generic foo(V<object> args)
@@ -365,11 +365,11 @@ And finally let's see how we may declare a variadic _(i.e. method accepting any 
         ]
     }
     
-    public program =
+    public program
     [
         var o := MyClass new.
         o foo("Hello",2,3l).
-    ].
+    ]
 
 The output will be:
 

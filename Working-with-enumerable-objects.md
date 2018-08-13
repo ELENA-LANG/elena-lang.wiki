@@ -8,7 +8,7 @@ Let's consider a simple example:
 
     import extensions.
     
-    public program =
+    public program
     [
         var list := (1,2.3r,"String",3l).
         
@@ -17,7 +17,7 @@ Let's consider a simple example:
         [
             console printLine(it get).
         ]
-    ].
+    ]
 
 In the output every member of collection will be printed:
 
@@ -35,7 +35,7 @@ The same pattern can be applied for any enumerable object:
     import extensions.
     import system'routines.
     
-    public program =
+    public program
     [
         var range := Range from:1 till:10.
         
@@ -44,7 +44,7 @@ The same pattern can be applied for any enumerable object:
         [
             console printLine(it get).
         ]
-    ].
+    ]
 
 Here we generate and print a range of natural numbers from 1 till 10. The result is:
 
@@ -65,10 +65,10 @@ Let's start with a simple one - _forEach_ - executes a code for each enumeration
     import extensions.
     import system'routines.
     
-    public program =
+    public program
     [
        Range from:1 till:10; forEach(:item)[ console printLine(item) ].
-    ].
+    ]
 
 where _(:item)[ <...> ]_ is a general closure with a single parameter.
 
@@ -78,10 +78,10 @@ We may further simplify our code using existing closure _extensions'routines'pri
     import system'routines.
     import extensions'routines.
     
-    public program =
+    public program
     [
         (1,2.3r,"String",3l) forEach:printingLn.
-    ].
+    ]
 
 In both cases the output will be similar to our first two examples.
 
@@ -92,10 +92,10 @@ We may combine several extension methods in a row. For example _filterBy_ is use
     import extensions'routines.
     import system'math.
     
-    public program =
+    public program
     [
         Range from:1 till:10; filterBy(:i)(i mod:2 == 0); forEach:printingLn.
-    ].
+    ]
 
 _filterBy_ will return only even numbers. The output will be:
 
@@ -113,10 +113,10 @@ _summarize_ extension is used to summarize all the members of the collection:
     import extensions'routines.
     import system'math.
     
-    public program =
+    public program
     [
         console printLine(Range from:1 till:10; filterBy(:i)(i mod:2 == 0); summarize).
-    ].
+    ]
 
 The result will be a sum of first 10 even natural numbers:
 
@@ -129,12 +129,12 @@ Using _toArray_ extension we may save our enumeration as an array:
     import extensions'routines.
     import system'math.
     
-    public program =
+    public program
     [
         var evens := Range from:1 till:10; filterBy(:i)(i mod:2 == 0); toArray.
 
         console printLine("sum(",evens,")=", evens summarize).
-    ].
+    ]
 
 _toArray_ will collect the enumeration member into the array. And the output is:
 
@@ -147,10 +147,10 @@ We may limit our output using _top_ extension:
     import extensions'routines.
     import system'math.
     
-    public program =
+    public program
     [
         Range from:1 till:100; filterBy(:i)(i mod:2 == 0); top:10; forEach:printingLn.
-    ].
+    ]
 
 The result will be first 10 even numbers:
 
@@ -173,11 +173,11 @@ We may combine several enumerable objects into a single collection using _zip:by
     
     symbol list = ("a","b","c","d").
     
-    public program =
+    public program
     [
         list zip:(Range from:1 to(list length)) 
             by(:ch:i)(i literal + " - " + ch literal); forEach:printingLn.
-    ].
+    ]
 	
 And the output is:
 
@@ -194,12 +194,12 @@ _selectBy_ extension can be used generate a new collection based on previous one
     import system'routines.
     import extensions'routines.
     
-    public program =
+    public program
     [
         var list := Range from:1 to:5; selectBy(:n)(randomGenerator nextInt(100)); toArray.
         
         console printLine("sort(",list,")=",list orderBy(:p:n)(p < n)).
-    ].
+    ]
 
 The result will be a randomly generated list of numbers, ordered in assenting order:
 
@@ -211,7 +211,7 @@ _groupBy_ may be used to group the enumeration members into a sub collections:
     import system'routines.                              
     import extensions'routines.
     
-    public program =
+    public program
     [
         var list := Range from:1 to:20; selectBy(:n)(randomGenerator nextInt(10)); toArray.
         
@@ -219,7 +219,7 @@ _groupBy_ may be used to group the enumeration members into a sub collections:
         selectBy(:sub_list)(sub_list key; literal + ":" + sub_list countMembers; literal + " times");
         orderBy:ifOrdered;
         forEach:printingLn.
-    ].
+    ]
     
 The code will count how many times a random number is encountered:
 

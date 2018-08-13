@@ -8,7 +8,7 @@ Content
 + [Conditions, Multi-select, Loops](#conditions-multi-select-loops)
 + [Classes, Fields Methods, Constructors](#classes-fields-methods-constructors)
 + [Exception Handling](#exception-handling)
-+ [Basic Object Interactions](#basic-object-interfactions)
++ [Basic Object Interactions](#basic-object-interactions)
 + [Working with enumerable objects](#working-with-enumerable-objects)
 + [Working with dynamic code](#working-with-dynamic-code)
 

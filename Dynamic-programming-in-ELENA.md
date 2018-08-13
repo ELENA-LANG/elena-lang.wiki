@@ -24,14 +24,14 @@ also possible to declare an explicit multi-method dispatcher.
         ]
     }
     
-    public program =
+    public program
     [
         object o := MyClass new.
     
         o test(2).
         o test("s").
         o test(3l).
-    ].
+    ]
 
 The output is:
 
@@ -45,31 +45,31 @@ In some cases opposite can be done as well, we may declare generic handlers whic
      
     class Example
     {
-        generic eval
+        generic
         [
             // received is an built-in variable containing the incoming message name
             console printLine(received," was invoked").
         ]
      
-        generic eval : x
+        generic(x)
         [
             console printLine(received,"(",x,") was invoked").
         ]
      
-        generic eval(object x, object y)
+        generic(x,y)
         [
             console printLine(received,"(",x,",",y,") was invoked").
         ]
     }
      
-    public program =
+    public program
     [
         var o := Example new.
      
         o foo.
         o bar(1).
         o someMethod(1,2).
-    ].
+    ]
 
 Output:
 
@@ -102,7 +102,7 @@ it (some kind of dynamic mutation / code injection).
         dispatch => theObject.
     }
     
-    public program =
+    public program
     [
         var anObject := 234.
       
@@ -113,7 +113,7 @@ it (some kind of dynamic mutation / code injection).
         anObject foo := "bar".
     
         console printLine(anObject,".foo=",anObject foo).
-    ].
+    ]
 
 The output is:
 
@@ -134,7 +134,7 @@ The message may be dynamically dispatched.
         ]
     }  
 
-    public program =
+    public program
     [
        var o := MyClass new.
   
@@ -143,7 +143,7 @@ The message may be dynamically dispatched.
        o eval.              
   
        o~subj eval           // dynamically dispatching the message
-    ].
+    ]
 
 The output is:
         
@@ -169,13 +169,13 @@ Though ELENA does not support multiple inheritance, using custom dispatcher we m
         dispatch => CameraFeature.
     }
      
-    public program =
+    public program
     [
        var cp := CameraPhone new.
      
        console writeLine(cp cameraMsg).
        console writeLine(cp mobileMsg).
-    ].
+    ]
 
 The output is:
 
@@ -205,11 +205,11 @@ Now let's create a mixin object:
         ]
     }
     
-    public program =
+    public program
     [ 
         var g := Group::(Member1 new, Member2 new).
         g eval.
-    ].
+    ]
  
 Output is:
 
@@ -220,12 +220,12 @@ Using ClosureTape we may dynamically build the code:
     import extensions.
     import system'dynamic.
     
-    public program =
+    public program
     [
         var t := ClosureTape new(MessageClosure new(%"writeLine[1]")).
     
         t(console,"Hello again").
-    ].
+    ]
     
 The output is:
 
@@ -235,7 +235,7 @@ The code may be simplified if we will build an expression tree:
 
     import system'dynamic'expressions.
     
-    public program =
+    public program
     [
         var c := Expression MessageCall(
                                 %"writeLine[1]", 
@@ -245,7 +245,7 @@ The code may be simplified if we will build an expression tree:
         var t1 := c compiled.
         
         t1().   
-    ].
+    ]
 
 The output is:
 
@@ -256,7 +256,7 @@ Or we may use TapeAssembly class to create a class in run-time:
     import system'dynamic.
     import extensions'dynamic.
      
-    public program =
+    public program
     [
         var a1 := ClosureTape::(
             openSingletonClosure,
@@ -276,7 +276,7 @@ Or we may use TapeAssembly class to create a class in run-time:
       
         var o := TapeAssembly new(a1); eval.
         o eval("Hello again").
-    ].
+    ]
 
 Output is :
 
@@ -286,7 +286,7 @@ We may use TapeExpression to simplify the code. Let's create a simple class with
 
     import extensions'dynamic'expressions.
     
-    public program =
+    public program
     [
         // singleton Class
         var c := TapeExpression Singleton(
@@ -324,7 +324,7 @@ We may use TapeExpression to simplify the code. Let's create a simple class with
         var o := (c compiled)().   
         
         o eval(5).
-    ].
+    ]
 
 The output is:
 
@@ -343,7 +343,7 @@ To implement the condition we will use TapeExpression.If(condition, truePart) me
     import extensions.
     import extensions'dynamic'expressions.
     
-    public program =
+    public program
     [
         var c := TapeExpression Singleton(
                     TapeExpression Method(
@@ -370,7 +370,7 @@ To implement the condition we will use TapeExpression.If(condition, truePart) me
     
         console printLine("test(2)=",o test(2)).
         console printLine("test(3)=",o test(3)).
-    ].
+    ]
 
 The output is :
 
@@ -382,7 +382,7 @@ Now let's evaluate the code in run-time using ELENA Script Engine :
     import extensions.
     import extensions'scripting.
     
-    public program =
+    public program
     [
         escript eval("system'console writeLine(""Hello World"").").
         
@@ -390,7 +390,7 @@ Now let's evaluate the code in run-time using ELENA Script Engine :
            "^ { eval(x) [ ^extensions'math'mathControl power(x, 2 ) ]}").
     
         console printLine(o eval(2)).
-    ].
+    ]
 
 The output is :
 
@@ -415,9 +415,9 @@ Let's write a simple class :
         ]
     }
     
-    public program =
+    public program
     [
-    ].
+    ]
 
 Now let's compile the code : Project - Compile and open Interactive window : View - ELENA Interactive and type in the window (presuming _test_ is the project root namespace):
 

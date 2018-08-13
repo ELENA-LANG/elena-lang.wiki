@@ -149,9 +149,9 @@ The output is:
     Long integer number - 1235456765
     Real number - 2.3456
 
-### The string Type
+### The String Type
 
-**LiteralValue** is used to store the text encoded in UTF-8. LiteralValus is read-only collection of **CharValue** classes each representing UTF-32 symbol. *Note that one character may be encoded with more than one byte!*.
+**LiteralValue** is used to store the text encoded in UTF-8. LiteralValue is read-only collection of **CharValue** classes each representing UTF-32 symbol. *Note that one character may be encoded with more than one byte!*.
 
     import extensions.
     

@@ -20,7 +20,7 @@ To create a simple console program we have to declare the public **program** clo
     [
     ]
 
-Everything in ELENA is an object. To interact with it we have to send a message. The simplest (*weak*, i.e. without an explicit signature) message consists of *an action* and a *parameter list*. 
+Everything in ELENA is an object. To interact with it we have to send a message. The message consists of *an action* and a *parameter list*. 
 
 The statement should be terminated by a dot (*ELENA is inspired by Smalltalk and uses its syntax notations*).
 

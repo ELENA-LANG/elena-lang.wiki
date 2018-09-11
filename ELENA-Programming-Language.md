@@ -1285,18 +1285,18 @@ In some cases opposite can be done as well, we may declare generic handlers whic
     {
         generic
         [
-            // received is an built-in variable containing the incoming message name
-            console printLine(received," was invoked").
+            // __received is an built-in variable containing the incoming message name
+            console printLine(__received," was invoked").
         ]
      
         generic(x)
         [
-            console printLine(received,"(",x,") was invoked").
+            console printLine(__received,"(",x,") was invoked").
         ]
      
         generic(x,y)
         [
-            console printLine(received,"(",x,",",y,") was invoked").
+            console printLine(__received,"(",x,",",y,") was invoked").
         ]
     }
      

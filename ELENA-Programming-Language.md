@@ -73,7 +73,7 @@ The assigning value can be an expression itself:
         var s := console readLine.
     ]
 
-ELENA is a dynamic language and in normal case we may not specify the variable type:
+ELENA is a dynamic language and in most cases we may not specify the variable type:
 
     public program
     [
@@ -100,7 +100,40 @@ We may use a class alias to simplify the code:
 
     literal s := "Hello".  // literal is a LiteralValue alias
     console writeLine(s).
+
+ELENA does not enforce types in compilation-time, so it is still possible to write the following code:
+
+    literal s := "Hello".
+    s := 2.
+
+But this code will raise an exception in the run-time:
+
+    system'IntNumber : Method #cast not found
+    Call stack:
+    system'Exception#class.new[1]:exceptions.l(120)
+    system'MethodNotFoundException#class.new[2]:exceptions.l(208)
+    system'$inline329.start[1]:win32_app.l(261)
+    mytest'program.#invoke[0]:test.l(30)
+    system'$inline329.start[1]:win32_app.l(37)
+    system'#startUp:win32_app.l(47)
+
+As you may see, the compiler injected the typecasting code, so the actual code looks like this:
+
+    literal s := "Hello".
+    s := T<literal>(2).
+
+As a result if the object supports casting method the operation will work. For example, system'IntNumber can be implicitly converted into system'RealNumber so the following code will work:
+
+    public program
+    [
+        real r := 2.
+        console writeLine(r).
+    ]
    
+The result is:
+
+    2.0
+
 ## Basic Types
 
 ### The Boolean Type

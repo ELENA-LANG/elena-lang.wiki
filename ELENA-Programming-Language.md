@@ -89,7 +89,7 @@ The output will be:
     Hello
     2
 
-But it is still possible to specify the variable expected type:
+But it is possible to specify the variable expected type:
 
     T<LiteralValue> s := "Hello".
     console writeLine(s).
@@ -101,12 +101,12 @@ We may use a class alias to simplify the code:
     literal s := "Hello".  // literal is a LiteralValue alias
     console writeLine(s).
 
-ELENA does not enforce types in compilation-time, so it is still possible to write the following code:
+ELENA does not enforce types in compilation-time, so the following code will be successfully compiled:
 
     literal s := "Hello".
     s := 2.
 
-But this code will raise an exception in the run-time:
+But it will raise an exception in the run-time:
 
     system'IntNumber : Method #cast not found
     Call stack:
@@ -117,7 +117,7 @@ But this code will raise an exception in the run-time:
     system'$inline329.start[1]:win32_app.l(37)
     system'#startUp:win32_app.l(47)
 
-As you may see, the compiler injected the typecasting code, so the actual code looks like this:
+As you may see, the compiler injects the typecasting code, so the actual code looks like this:
 
     literal s := "Hello".
     s := T<literal>(2).

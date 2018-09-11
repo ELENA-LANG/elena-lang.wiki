@@ -122,7 +122,7 @@ As you may see, the compiler injects the typecasting code, so the actual code lo
     literal s := "Hello".
     s := T<literal>(2).
 
-As a result if the object supports casting method the operation will work. For example, system'IntNumber can be implicitly converted into system'RealNumber so the following code will work:
+As a result if the object supports casting method the operation will work. For example, system'IntNumber can be implicitly converted into system'RealNumber so the following code:
 
     public program
     [
@@ -130,7 +130,7 @@ As a result if the object supports casting method the operation will work. For e
         console writeLine(r).
     ]
    
-The result is:
+will be successfully executed with the result:
 
     2.0
 

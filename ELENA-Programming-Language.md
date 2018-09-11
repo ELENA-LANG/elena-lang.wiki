@@ -998,7 +998,7 @@ The output will be:
     calling foo(int:2)
     calling foo(literal:3)
 
-V<object> specifies the parameter accepting an array of object and the prefix __generic__ is used to create a handler which implicitly accepts any number of parameters
+__V&lt;object&gt;__ specifies the parameter accepting an array of object and the prefix __generic__ is used to create a handler which implicitly accepts any number of parameters
 
 ## Working with enumerable objects
 

@@ -5,6 +5,7 @@ Content
 + [Declaring a variable](#declaring-a-variable)
 + [Basic Types](#basic-types)
 + [Basic arithmetic operations](#basic-arithmetic-operations)
++ [?? operator](#basic-arithmetic-operations)
 + [Conditions, Multi-select, Loops](#conditions-multi-select-loops)
 + [Classes, Fields Methods, Constructors](#classes-fields-methods-constructors)
 + [Exception Handling](#exception-handling)
@@ -315,6 +316,54 @@ The result is:
     12 * -3 = -36
     12 / 5 = 2
     12 + 5 * 2.3 = 23.5
+
+## ?? operator
+
+Operator ?? is used to deal with nil. 
+
+_a ?? b_ - will return _a_ if _a_ is not _nil_ or _b_
+
+See the following code:
+
+    import extensions.
+    
+    public program
+    [
+        var a := nil.
+        var b := a ?? 0 + 2.
+        console printLine(a ?? "nil", " ?? 0 + 2 = ", b).    
+                
+        a := 1.
+        b := a ?? 0 + 2.
+        console printLine(a ?? "nil", " ?? 0 + 2 = ", b).
+    ]
+
+The output is:
+
+    nil ?? 0 + 2 = 2
+    1 ?? 0 + 2 = 3
+
+The operator can be used for typecasting operations as well:
+
+_T<type>(a) ?? b_ - will typecast _a_ to _type_ or return _b_ if it is not possible. 
+
+See the code:
+
+    import extensions.
+    
+    public program
+    [
+        literal s := "a".
+        var n := 2.
+        
+        console printLine("T<int>(",s,") ?? 0 = ", T<int>(s) ?? 0).
+        console printLine("T<int>(",n,") ?? 0 = ", T<int>(n) ?? 0).
+    ]
+
+The output is:
+
+    T<int>(a) ?? 0 = 0
+    T<int>(2) ?? 0 = 2
 
 ## Conditions, Multi-select, Loops
 

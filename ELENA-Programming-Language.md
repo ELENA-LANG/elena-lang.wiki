@@ -5,7 +5,7 @@ Content
 + [Declaring a variable](#declaring-a-variable)
 + [Basic Types](#basic-types)
 + [Basic arithmetic operations](#basic-arithmetic-operations)
-+ [?? operator](#basic-arithmetic-operations)
++ [?? operator](#-operator)
 + [Conditions, Multi-select, Loops](#conditions-multi-select-loops)
 + [Classes, Fields Methods, Constructors](#classes-fields-methods-constructors)
 + [Exception Handling](#exception-handling)

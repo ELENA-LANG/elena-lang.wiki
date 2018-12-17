@@ -17,27 +17,27 @@ Content
 
 To create a simple console program we have to declare the public **program** closure in the project root namespace:
 
-    public program
-    [
-    ]
+    public program()
+    {
+    }
 
 Everything in ELENA is an object. To interact with it we have to send a message. The message consists of *an action* and a *parameter list*. 
 
-The statement should be terminated by a dot (*ELENA is inspired by Smalltalk and uses its syntax notations*).
+The statement should be terminated by a semicolon.
 
-    public program
-    [
-        console writeLine("Hello!").
-    ]
+    public program()
+    {
+        console.writeLine("Hello!");
+    }
 
 In our example the action is **writeLine** and the parameter list consists of a single literal constant. The message target is **console** object (implementing input / output operations with a program console).
 
-Several message operations can be done in a single statement separated by a semicolon:
+Several message operations can be done in a single statement:
 
-    public program
-    [
-        console writeLine("Hello!"); writeLine("How are you?").
-    ]
+    public program()
+    {
+        console.writeLine("Hello!").writeLine("How are you?");
+    }
 
 The result will be:
 
@@ -46,10 +46,10 @@ The result will be:
 
 We may read a user input by sending **readLine** message without parameters:
 
-    public program
-    [
-        console write("What is your name:"); writeLine("Hello " + console readLine).
-    ]
+    public program()
+    {
+        console.write("What is your name:").writeLine("Hello " + console.readLine())
+    }
 
 The result will be:
 

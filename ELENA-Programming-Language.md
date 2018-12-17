@@ -62,28 +62,28 @@ The result will be:
 
 A variable can be declared in an assignment statement starting with **var** attribute:
 
-    var myVariable := "A text".
+    var myVariable := "A text";
 
 where we declare a variable **myVariable** and initialize it with a literal constant value.
 
 The assigning value can be an expression itself:
 
-    public program
-    [
-        console writeLine("Hello!"); writeLine("How are you?").
-        var s := console readLine.
-    ]
+    public program()
+    {
+        console.writeLine("Hello!").writeLine("How are you?");
+        var s := console.readLine()
+    }
 
 ELENA is a dynamic language and in most cases we may not specify the variable type:
 
-    public program
-    [
-        var s := "Hello".
-        console writeLine(s).
+    public program()
+    {
+        var s := "Hello";
+        console.writeLine(s);
 
-        s := 2. 
-        console writeLine(s).
-    ]
+        s := 2;
+        console.writeLine(s);
+    }
 
 The output will be:
 
@@ -92,19 +92,19 @@ The output will be:
 
 But it is possible to specify the variable expected type:
 
-    T<LiteralValue> s := "Hello".
-    console writeLine(s).
+    String s := "Hello";
+    console.writeLine(s);
 
-*where system'LiteralValue is a class representing text as a sequence of UTF-8 characters.*
+*where system'String is a class representing text as a sequence of UTF-8 characters.*
 
 We may use a class alias to simplify the code:
 
-    literal s := "Hello".  // literal is a LiteralValue alias
-    console writeLine(s).
+    string s := "Hello";  // string is a String class alias
+    console.writeLine(s);
 
 ELENA does not enforce types in compilation-time, so the following code will be successfully compiled:
 
-    literal s := "Hello".
+    string s := "Hello";
     s := 2.
 
 But it will raise an exception in the run-time:

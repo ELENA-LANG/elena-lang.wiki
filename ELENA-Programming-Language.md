@@ -30,7 +30,7 @@ The statement should be terminated by a semicolon.
         console.writeLine("Hello!");
     }
 
-In our example the action is **writeLine** and the parameter list consists of a single literal constant. The message target is **console** object (implementing input / output operations with a program console).
+In our example the action is **writeLine** and the parameter list consists of a single string constant. The message target is **console** object (implementing input / output operations with a program console).
 
 Several message operations can be done in a single statement:
 
@@ -64,7 +64,7 @@ A variable can be declared in an assignment statement starting with **var** attr
 
     var myVariable := "A text";
 
-where we declare a variable **myVariable** and initialize it with a literal constant value.
+where we declare a variable **myVariable** and initialize it with a string constant value.
 
 The assigning value can be an expression itself:
 
@@ -120,16 +120,18 @@ But it will raise an exception in the run-time:
 
 As you may see, the compiler injects the typecasting code, so the actual code looks like this:
 
-    literal s := "Hello".
-    s := T<literal>(2).
+    string s := "Hello";
+    s := cast string(2).
+
+*where* **cast string(2)** *is a construction to typecast the target expression* - **a numeric constant** - *to the expected type* - **System'String**
 
 As a result if the object supports casting method the operation will work. For example, system'IntNumber can be implicitly converted into system'RealNumber so the following code:
 
-    public program
-    [
-        real r := 2.
-        console writeLine(r).
-    ]
+    public program()
+    {
+        real r := 2;
+        console.writeLine(r)
+    }
    
 will be successfully executed with the result:
 
@@ -143,16 +145,16 @@ Boolean type is used in conditional operations and may accept only two Boolean l
 
     import extensions.
     
-    public program
-    [
-        bool b1 := true.
-        bool b2 := false.
+    public program()
+    {
+        bool b1 := true;
+        bool b2 := false;
         
-        console printLine(b1,"==",b1," is ",b1==b1).
-        console printLine(b2,"==",b2," is ",b2==b2).
-        console printLine(b1,"==",b2," is ",b1==b2).
-        console printLine(b2,"==",b1," is ",b1==b2).
-    ]
+        console.printLine(b1,"==",b1," is ",b1==b1);
+        console.printLine(b2,"==",b2," is ",b2==b2);
+        console.printLine(b1,"==",b2," is ",b1==b2);
+        console.printLine(b2,"==",b1," is ",b1==b2);
+    }
 
 *Note that implicit extension method - **extensions'outputOp.printLine[]** - was used to simplify the output operations.*
 
@@ -167,18 +169,18 @@ The output is:
 
 The most used numeric types in ELENA are 32-bit signed integer number (represented by **IntNumber**), 64-bit signed integer number (represented by **LongNumber**) and 64-bit floating-point number (represented by **RealNumber**):
 
-    import extensions.
+    import extensions;
     
-    public program
-    [
-        int  n := -234.
-        long l := 1235456765l.
-        real r := 2.3456r.
+    public program()
+    {
+        int  n := -234;
+        long l := 1235456765l;
+        real r := 2.3456r;
         
-        console printLine("Integer number - ",n).
-        console printLine("Long integer number - ",l).
-        console printLine("Real number - ",r).
-    ]
+        console.printLine("Integer number - ",n);
+        console.printLine("Long integer number - ",l);
+        console.printLine("Real number - ",r)
+    }
 
 The output is:
 
@@ -190,15 +192,15 @@ The output is:
 
 **LiteralValue** is used to store the text encoded in UTF-8. LiteralValue is read-only collection of **CharValue** classes each representing UTF-32 symbol. *Note that one character may be encoded with more than one byte!*.
 
-    import extensions.
+    import extensions;
     
-    public program
-    [
-        var s := "Hello".
+    public program()
+    {
+        var s := "Hello";
         
-        console printLine("The first character of ",s," is ", s[0]).
-        console printLine("The last character of ",s," is ", s[s length - 1]).
-    ]
+        console.printLine("The first character of ",s," is ", s[0]);
+        console.printLine("The last character of ",s," is ", s[s.Length - 1])
+    }
 
 The output is:
 
@@ -207,15 +209,15 @@ The output is:
 
 The same code for example with a Russian text will not work. Because every character is encoded with a two bytes and this should be taken into account.
 
-    import extensions.
+    import extensions;
 
-    public program
-    [
-        var s := "Привет".
+    public program()
+    {
+        var s := "Привет";
         
-        console printLine("The first character of ",s," is ", s[0]).
-        console printLine("The last character of ",s," is ", s[s length - 1]).
-    ]
+        console.printLine("The first character of ",s," is ", s[0]);
+        console.printLine("The last character of ",s," is ", s[s.Length - 1])
+    }
 
 The output is:
 
@@ -232,15 +234,15 @@ The output is:
 
 We may use another class representing UTF-16 text (**WideLiteralValue**) to solve this problem:
 
-    import extensions.
+    import extensions;
     
-    public program
-    [
+    public program()
+    {
         var s := "Привет"w. // UTF-16 string
         
-        console printLine("The first character of ",s," is ", s[0]).
-        console printLine("The last character of ",s," is ", s[s length - 1]).
-    ]
+        console.printLine("The first character of ",s," is ", s[0]);
+        console.printLine("The last character of ",s," is ", s[s.Length - 1]);
+    }
 
 The output will be correct this time:
 

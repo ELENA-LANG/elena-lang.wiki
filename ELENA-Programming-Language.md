@@ -190,7 +190,7 @@ The output is:
 
 ### The String Type
 
-**LiteralValue** is used to store the text encoded in UTF-8. LiteralValue is read-only collection of **CharValue** classes each representing UTF-32 symbol. *Note that one character may be encoded with more than one byte!*.
+**String** is used to store the text encoded in UTF-8. String is a read-only collection of **CharValue** classes each representing UTF-32 symbol. *Note that one character may be encoded with more than one byte!*.
 
     import extensions;
     
@@ -224,7 +224,7 @@ The output is:
     The first character of Привет is П
     An index is out of range
     Call stack:
-    system'Exception#class.new$system'LiteralValue[1]:exceptions.l(125)
+    system'Exception#class.new$system'String[1]:exceptions.l(125)
     system'OutOfRangeException#class.new[0]:exceptions.l(149)
     system'LiteralValue.getAt$system'IntNumber[1]:memory.l(1191)
     mytest'program.#invoke[0]:test.l(8)
@@ -232,7 +232,7 @@ The output is:
     system'#inline1BF.start[1]:win32_app.l(37)
     system'startUp(5)
 
-We may use another class representing UTF-16 text (**WideLiteralValue**) to solve this problem:
+We may use another class representing UTF-16 text (**WideString**) to solve this problem:
 
     import extensions;
     

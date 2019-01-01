@@ -143,7 +143,7 @@ will be successfully executed with the result:
 
 Boolean type is used in conditional operations and may accept only two Boolean literals - **true** and **false**.
 
-    import extensions.
+    import extensions;
     
     public program()
     {

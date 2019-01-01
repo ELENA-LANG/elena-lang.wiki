@@ -224,13 +224,13 @@ The output is:
     The first character of Привет is П
     An index is out of range
     Call stack:
-    system'Exception#class.new$system'String[1]:exceptions.l(125)
-    system'OutOfRangeException#class.new[0]:exceptions.l(149)
-    system'LiteralValue.getAt$system'IntNumber[1]:memory.l(1191)
+    system'Exception#class.new[1]:exceptions.l(125)
+    system'OutOfRangeException#class.new[1]:exceptions.l(156)
+    system'OutOfRangeException#class.new[0]:exceptions.l(156)
+    system'String.at[1]:memory.l(1243)
     mytest'program.#invoke[0]:test.l(8)
-    system'BaseFunction.eval[0]:control.l(172)
-    system'#inline1BF.start[1]:win32_app.l(37)
-    system'startUp(5)
+    system'$inlineC.start[0]:win32_app.l(39)
+    system'#startUp:win32_app.l(52)
 
 We may use another class representing UTF-16 text (**WideString**) to solve this problem:
 

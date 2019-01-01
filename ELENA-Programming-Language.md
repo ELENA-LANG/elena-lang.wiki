@@ -105,23 +105,23 @@ We may use a class alias to simplify the code:
 ELENA does not enforce types in compilation-time, so the following code will be successfully compiled:
 
     string s := "Hello";
-    s := 2.
+    s := 2;
 
 But it will raise an exception in the run-time:
 
-    system'IntNumber : Method #cast not found
+    system'IntNumber : Method #cast[0] not found
     Call stack:
-    system'Exception#class.new[1]:exceptions.l(120)
-    system'MethodNotFoundException#class.new[2]:exceptions.l(208)
-    system'$inline329.start[1]:win32_app.l(261)
-    mytest'program.#invoke[0]:test.l(30)
-    system'$inline329.start[1]:win32_app.l(37)
-    system'#startUp:win32_app.l(47)
+    system'Exception#class.new[1]:exceptions.l(125)
+    system'MethodNotFoundException#class.new[2]:exceptions.l(236)
+    system'$inlineC.start[0]:win32_app.l(313)
+    mytest'program.#invoke[0]:test.l(5)
+    system'$inlineC.start[0]:win32_app.l(39)
+    system'#startUp:win32_app.l(52)
 
 As you may see, the compiler injects the typecasting code, so the actual code looks like this:
 
     string s := "Hello";
-    s := cast string(2).
+    s := cast string(2);
 
 *where* **cast string(2)** *is a construction to typecast the target expression* - **a numeric constant** - *to the expected type* - **System'String**
 

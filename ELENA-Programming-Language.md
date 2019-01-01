@@ -251,16 +251,16 @@ The output will be correct this time:
 
 But this code will not work with Chinese text or any other requiring more than 2 bytes per symbol. So instead we may use enumerators:
 
-    import system'routines.
-    import extensions.
+    import system'routines;
+    import extensions;
     
-    public program
-    [
-        var s := "Привет".
+    public program()
+    {
+        var s := "Привет";
         
-        console printLine("The first character of ",s," is ", s enumerator; firstMember).
-        console printLine("The last character of ",s," is ", s enumerator; lastMember).
-    ]
+        console.printLine("The first character of ",s," is ", s.FirstMember);
+        console.printLine("The last character of ",s," is ", s.LastMember)
+    }
 
 The output will be correct for any UTF-8 text:
 

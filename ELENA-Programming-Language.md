@@ -267,9 +267,9 @@ The output will be correct for any UTF-8 text:
     The first character of Привет is П
     The last character of Привет is т
 
-### Array type
+### Array types
 
-It is possible to declare a dynamic or static array.
+It is possible to declare a generic (_system'Array_) or strong-typed template-based (_system'Array#1_) array.
 
     import extensions;
     
@@ -295,22 +295,22 @@ The output is:
 
 ELENA supports basic arithmetic operations with integer and floating-point numbers:
 
-    import extensions.
-
-    public program
-    [
-        var n1 := 12.
-        var n2 := 5.
-        var n3 := -3.
-        var r1 := 2.3r.
+    import extensions;
+    
+    public program()
+    {
+        var n1 := 12;
+        var n2 := 5;
+        var n3 := -3;
+        var r1 := 2.3r;
      
-        console printLine(n1, " + ", n2, " = ", n1 + n2).
-        console printLine(n1, " - ", n2, " = ", n1 - n2).
-        console printLine(n1, " * ", n3, " = ", n1 * n3).
-        console printLine(n1, " / ", n2, " = ", n1 / n2). 
+        console.printLine(n1, " + ", n2, " = ", n1 + n2);
+        console.printLine(n1, " - ", n2, " = ", n1 - n2);
+        console.printLine(n1, " * ", n3, " = ", n1 * n3);
+        console.printLine(n1, " / ", n2, " = ", n1 / n2);
 
-        console printLine(n1, " + ", n2, " * ", r1 ," = ", n1 + n2 * r1).
-    ]
+        console.printLine(n1, " + ", n2, " * ", r1 ," = ", n1 + n2 * r1)
+    }
 
 The result is:
 

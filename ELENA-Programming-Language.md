@@ -352,21 +352,21 @@ _cast type(a) ?? b_ - will typecast _a_ to _type_ or return _b_ if it is not pos
 
 See the code:
 
-    import extensions.
+    import extensions;
     
-    public program
-    [
-        literal s := "a".
-        var n := 2.
+    public program()
+    {
+        string s := "a";
+        var n := 2;
         
-        console printLine("T<int>(",s,") ?? 0 = ", T<int>(s) ?? 0).
-        console printLine("T<int>(",n,") ?? 0 = ", T<int>(n) ?? 0).
-    ]
+        console.printLine("cast int(",s,") ?? 0 = ", cast int(s) ?? 0);
+        console.printLine("cast int(",n,") ?? 0 = ", cast int(n) ?? 0);
+    }
 
 The output is:
 
-    T<int>(a) ?? 0 = 0
-    T<int>(2) ?? 0 = 2
+    cast int(a) ?? 0 = 0
+    cast int(2) ?? 0 = 2
 
 ## Conditions, Multi-select, Loops
 

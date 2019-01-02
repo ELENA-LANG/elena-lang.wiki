@@ -373,75 +373,114 @@ The output is:
 Conditional statement in ELENA are defined as follows:
 
     if(<Boolean expression>)
-       [ /* doSomething if TRUE*/ ];
-       [ /*doSomehting if ELSE*/ ].
+    { 
+       /* doSomething if TRUE*/ 
+    }
+    else
+    {
+       /*doSomehting if ELSE*/
+    };
 
 We could omit else part
 
     if(<Boolean expression>)
-       [ /*doSomehting if TRUE*/ ].
+       { /*doSomehting if TRUE*/ };
 
 Usually Boolean expression is a result of a comparison operation:
 
-    public program
-    [
-        console writeLine("Hello!"); writeLine("How are you?").
-        var s := console readLine.
+    public program()
+    {
+        console.writeLine("Hello!").writeLine("How are you?");
+        var s := console.readLine();
         if(s == "good")
-           [ console writeLine("Me too") ];
-           [ console writeLine("What happends?") ]
-    ]
+        { 
+            console.writeLine("Me too") 
+        }
+        else
+        {
+            console.writeLine("What happends?")
+        }
+    }
 
 Several conditions can be checked:
 
-    public program
-    [
-        console writeLine("Hello!"); writeLine("How are you?").
-        var s := console readLine.
+    public program()
+    {
+        console.writeLine("Hello!").writeLine("How are you?");
+        var s := console.readLine();
         if((s == "good") || (s == "fine"))
-           [ console writeLine("Me too") ];
-           [ console writeLine("What happens?") ]
-    ]
+        { 
+            console.writeLine("Me too") 
+        }
+        else
+        {
+            console.writeLine("What happends?")
+        }
+    }
 
 A switch statement can be implemented using => operator:
 
-    public program
-    [
-        console writeLine("Hello!"); writeLine("How are you?").
-        var s := console readLine.
+    public program()
+    {
+        console.writeLine("Hello!").writeLine("How are you?");
+        var s := console.readLine();
         s =>
-          "good" [ console writeLine("Me too") ];
-          "fine" [ console writeLine("Glad to hear") ];
-          "bad"  [ console writeLine("What's wrong?") ];
-          "so so" [ console writeLine("It happens") ];
-          ! [ console writeLine("What happens?") ].
-    ]
+          "good"  { console.writeLine("Me too") }
+          "fine"  { console.writeLine("Glad to hear") }
+          "bad"   { console.writeLine("What's wrong?") }
+          "so so" { console.writeLine("It happens") }
+          :       { console.writeLine("What happens?") };
+    }
 
 We could declare *while* loop which will be repeated until the condition is true:
 
-    public program
-    [
-        console writeLine("Hello!"); writeLine("Guess what?"). 
-        var s := console readLine.
+    public program()
+    {
+        console.writeLine("Hello!").writeLine("Guess what?");
+        var s := console.readLine();
         while (s != "nothing")
-        [
-            console writeLine("Guess what?"). 
-            s := console readLine
-        ]
-    ]
+        {
+            console.writeLine("Guess what?");
+            s := console.readLine();
+        }
+    }
 
 Alternatively *until* loop is executed until the condition is met :
 
-    public program
-    [
-        console writeLine("Hello!"); writeLine("Guess what?"). 
-        var s := console readLine.
+    public program()
+    {
+        console.writeLine("Hello!").writeLine("Guess what?");
+        var s := console.readLine();
         until (s == "nothing")
-        [
-            console writeLine("Guess what?"). 
-            s := console readLine
-        ]
-    ]
+        {
+            console.writeLine("Guess what?");
+            s := console.readLine();
+        }
+    }
+
+ELENA supports C-styled *for* loop as well:
+
+    public program()
+    {
+        for(int n := 0, n < 5, n += 1)
+        {
+            console.write("*")
+        }            
+    }
+
+The output is:
+
+    *****
+
+_Note that comma is used instead of semicolon!_
+
+*doUntil* loop is similar to *for*, but the loop is executed at least once:
+
+    var text := new StringWriter();
+    doUntil(string line, line.isEmpty(), line := console.readLine())
+    {
+        text.writeLine(line)
+    };
 
 ## Classes, Fields Methods, Constructors
 

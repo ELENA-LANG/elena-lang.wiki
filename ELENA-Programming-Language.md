@@ -328,18 +328,18 @@ _a ?? b_ - will return _a_ if _a_ is not _nil_ or _b_
 
 See the following code:
 
-    import extensions.
+    import extensions;
     
-    public program
-    [
-        var a := nil.
-        var b := a ?? 0 + 2.
-        console printLine(a ?? "nil", " ?? 0 + 2 = ", b).    
+    public program()
+    {
+        var a := nil;
+        var b := a ?? 0 + 2;
+        console.printLine(a ?? "nil", " ?? 0 + 2 = ", b);
                 
-        a := 1.
-        b := a ?? 0 + 2.
-        console printLine(a ?? "nil", " ?? 0 + 2 = ", b).
-    ]
+        a := 1;
+        b := a ?? 0 + 2;
+        console.printLine(a ?? "nil", " ?? 0 + 2 = ", b);
+    }
 
 The output is:
 
@@ -348,7 +348,7 @@ The output is:
 
 The operator can be used for typecasting operations as well:
 
-_T<type>(a) ?? b_ - will typecast _a_ to _type_ or return _b_ if it is not possible. 
+_cast type(a) ?? b_ - will typecast _a_ to _type_ or return _b_ if it is not possible. 
 
 See the code:
 

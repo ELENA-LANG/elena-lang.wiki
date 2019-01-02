@@ -585,46 +585,45 @@ The output is:
 
 It is possible to declare the private methods which cannot be called outside the class.
 
-    import extensions.
+    import extensions;
     
     class MyClass
     {
-        private printPrivate
-        [
-            console printLine("private print.")
-        ]
+        private printPrivate()
+        {
+            console.printLine("private print.")
+        }
         
-        printPublic
-        [
-            console print("Calling from public print - ").
-
+        printPublic()
+        {
+            console.print("Calling from public print - ");
+    
             // self is a reference to the current object
-            self printPrivate.
-        ]
+            self.printPrivate()
+        }
     }
     
-    public program
-    [
+    public program()
+    {
         // Note that if the constructor explicitly is not declared 
         // the system'Object one (without input parameters) is inherited
-        var myClass := MyClass new.
+        var myClass := new MyClass();
         
-        myClass printPublic.
-        myClass printPrivate.
-    ]
+        myClass.printPublic();
+        myClass.printPrivate()
+    }
  
  The output is:
 
     Calling from public print - private print.
-    mytest'MyClass : Method mytest#printPrivate not found
+    mytest'$private'MyClass : Method printPrivate[0] not found
     Call stack:
-    system'Exception#class.new$system'LiteralValue[1]:exceptions.l(125)
-    system'MethodNotFoundException#class.new$system'Object$system'Message[2]:exceptions.l(213)
-    system'#inline1BF.start[1]:win32_app.l(252)
-    mytest'program.#invoke[0]:test.l(24)
-    system'BaseFunction.eval[0]:control.l(172)
-    system'#inline1BF.start[1]:win32_app.l(37)
-    system'startUp(5)
+    system'Exception#class.new[1]:exceptions.l(125)
+    system'MethodNotFoundException#class.new[2]:exceptions.l(236)
+    system'$inline16.start[0]:win32_app.l(313)
+    mytest'program.#invoke[0]:test.l(26)
+    system'$inline16.start[0]:win32_app.l(39)
+    system'#startUp:win32_app.l(52)
 
 ### Properties
 

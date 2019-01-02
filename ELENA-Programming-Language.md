@@ -627,30 +627,30 @@ It is possible to declare the private methods which cannot be called outside the
 
 ### Properties
 
-In normal case the class fields cannot be accessed outside the class. That's why we may declare a special method to access it:
+In normal case the class fields cannot be accessed outside the class. That's why we may declare special methods to access it:
 
-    import extensions.
-    
+    import extensions;
+
     class MyClass
     {
-        int _x.
+        int _x;
     
-        int x = _x.  // get accessor
+        get int x() = _x;  // get accessor
     
-        set x(int o) // set accessor 
-        [
-           _x := o.
-        ]
+        set x(int o)       // set accessor 
+        {
+           _x := o
+        }
     }
     
-    public program
-    [
-        var myClass := MyClass new.
+    public program()
+    {
+        var myClass := new MyClass();
     
-        myClass x := 2.
+        myClass.x := 2;
     
-        console printLine("MyClass.x=", myClass x).    
-    ]
+        console.printLine("MyClass.x=", myClass.x)
+    }
  
 The output is:
 
@@ -658,22 +658,50 @@ The output is:
 
 We may simplify our code if we will use **prop** field template:
 
-    import extensions.
+    import extensions;
     
     class MyClass
     {
-        int prop x :: _x.
+        int _x;
+        
+        prop int x
+        {
+            get() = _x;
+            
+            set(int val)
+            {
+                _x := val;
+            }
+        }
     }
     
-    public program
-    [
-        var myClass := MyClass new.
+    public program()
+    {
+        var myClass := new MyClass();
     
-        myClass x := 2.
+        myClass.x := 2;
     
-        console printLine("MyClass.x=", myClass x).    
-    ]
- 
+        console.printLine("MyClass.x=", myClass.x)
+    } 
+
+Simple accessors can be omitted:
+
+    import extensions;
+    
+    class MyClass
+    {
+        prop int x;
+    }
+    
+    public program()
+    {
+        var myClass := new MyClass();
+    
+        myClass.x := 2;
+    
+        console.printLine("MyClass.x=", myClass.x)
+    }
+
 ## Exception Handling
 
 We may use try-catch statement to handle the possible exceptions:

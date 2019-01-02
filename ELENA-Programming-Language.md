@@ -271,24 +271,25 @@ The output will be correct for any UTF-8 text:
 
 It is possible to declare a dynamic or static array.
 
-    import extensions.
+    import extensions;
     
-    public program
-    [
-        var staticArray := (1,2,3).
-        var dynamicArray := Array new(3).
-        dynamicArray[0] := 1.
-        dynamicArray[1] := "b".
-        dynamicArray[2] := 2.3r.
+    public program()
+    {
+        var strongTypedArray := new int[] {1,2,3};
         
-        console printLine("static array ",staticArray).
-        console printLine("dynamic array ",dynamicArray).
-    ]
+        var genericArray := Array.allocate(3);
+        genericArray[0] := 1;
+        genericArray[1] := "b";
+        genericArray[2] := 2.3r;
+    
+        console.printLine("strong-typed array ",strongTypedArray.asEnumerable());
+        console.printLine("dynamic-typed array ",genericArray.asEnumerable());
+    }
 
 The output is:
 
-    static array 1,2,3
-    dynamic array 1,b,2.3
+    strong-typed array 1,2,3
+    dynamic-typed array 1,b,2.3
 
 ## Basic arithmetic operations
 

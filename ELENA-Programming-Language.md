@@ -1042,45 +1042,43 @@ Of course the method with parameters may have type prefix as well:
 
 And finally let's see how we may declare a variadic _(i.e. method accepting any number of parameters)_ method:
 
-    import extensions.
+    import extensions;
     
-    class MyClass
+    sealed class MyClass
     {
-        foo(literal s)
-        [
-            console printLine("calling foo(literal:",s,")").
-        ]
+        foo(string s)
+        {
+            console.printLine("calling foo(string:",s,")")
+        }
         
         foo(int n)
-        [
-            console printLine("calling foo(int:",n,")").
-        ]
+        {
+            console.printLine("calling foo(int:",n,")")
+        }
         
-        foo:o
-            <= foo(o literal).
+        foo(o)
+            <= foo(o.Printable);
             
-        generic foo(V<object> args)
-        [
-            0 till(args length) do(:i)
-            [
-                self foo(args[i]).
-            ]
-        ]
+        foo(params object[] args)
+        {
+            for(int i := 0, i < args.Length, i += 1)
+            {
+                self.foo(args[i])
+            }
+        }
     }
     
-    public program
-    [
-        var o := MyClass new.
-        o foo("Hello",2,3l).
-    ]
+    public program()
+    {
+        var o := new MyClass();
+        o.foo("Hello",2,3l)
+    }
 
 The output will be:
 
-    calling foo(literal:Hello)
+    calling foo(string:Hello)
     calling foo(int:2)
-    calling foo(literal:3)
-
-__V&lt;object&gt;__ specifies the parameter accepting an array of object and the prefix __generic__ is used to create a handler which implicitly accepts any number of parameters
+    calling foo(string:3)
 
 ## Working with enumerable objects
 

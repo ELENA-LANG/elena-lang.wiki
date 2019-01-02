@@ -706,40 +706,27 @@ Simple accessors can be omitted:
 
 We may use try-catch statement to handle the possible exceptions:
 
-    import extensions.
-    import system'io.
+    import extensions;
     
-    public program
-    [
-        try(console printLine(File new("notexistingfile.txt"); content))
+    public program()
+    {
+        try
         {
-            on(Exception ex)
-            [
-                console printLine("Unknown error - ",ex).
-            ]
-            
-            on(IOException ex)
-            [
-                console printLine("I/O error - ",ex).
-            ]            
+            new Object().nonExistingMethod();
         }
-    ]
+        catch(MethodNotFoundException e)
+        {
+            console.printLine("Method not found")
+        }
+        catch(Exception e)
+        {
+            console.printLine("Unknown error")
+        }
+    }
  
 The output is :
 
-    I/O error - Cannot open the file
-    Call stack:
-    system'Exception#class.new$system'LiteralValue[1]:exceptions.l(125)
-    system'io'IOException#class.new$system'LiteralValue[1]:io\ioexceptions.l(10)system'io'FileStream#class.new$system'WideLiteralValue$system'IntNumber$system'IntNumber$system'IntNumber$system'IntNmber[5]:io\win32_files.l(52)
-    system'io'FileStream#class.openForRead[1]:io\win32_files.l(29)
-    system'io'StreamReader#class.new[1]:io\win32_files.l(207)
-    system'io'fileControl.reader[1]:io\win32_files.l(269)
-    system'io'File.read$system'text'TextBuilder[1]:io\files.l(59)
-    system'io'File.content[0]:io\files.l(33)
-    mytest'program.#invoke[0]:test.l(6)
-    system'BaseFunction.eval[0]:control.l(172)
-    system'#inline1BF.start[1]:win32_app.l(37)
-    system'startUp(5)
+    Method not found
 
 ## Basic Object Interactions
 

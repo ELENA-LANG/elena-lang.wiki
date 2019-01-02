@@ -1044,7 +1044,7 @@ And finally let's see how we may declare a variadic _(i.e. method accepting any 
 
     import extensions;
     
-    sealed class MyClass
+    class MyClass
     {
         foo(string s)
         {

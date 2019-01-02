@@ -490,33 +490,39 @@ Everything in ELENA is a class. So to implement some tasks we will have to decla
 
 Let's create a simple class : 
 
-    import extensions.
+    import extensions;
     
     class MyClass
     {
         // a field
-        literal myString.
+        string myString;
     
-        // a constructor
-        constructor new(literal s)
-        [
-            myString := s.
-        ]
+        // an implicit constructor
+        constructor(string s)
+        {
+            myString := s
+        }
+        
+        // an explicit constructor
+        constructor fromNuber(int n)
+        {
+            myString := n.toString();
+        }
         
         // a method
-        printString
-        [
-            console printLine(myString).
-        ]
+        printString()
+        {
+            console.printLine(myString)
+        }
     }
     
-    public program
-    [
+    public program()
+    {
         // creating a class instance by sending new message to the class
-        var myClass := MyClass new("This is printed by my class.").
+        var myClass := new MyClass("This is printed by my class.");
         
-        myClass printString.
-    ]
+        myClass.printString()
+    }
  
 The output will be:
 
@@ -528,45 +534,45 @@ The output will be:
 
 We may inherit our class. When the parent is not explicitly declared - the class inherits *system'Object* super class
 
-    import extensions.
+    import extensions;
     
     class MyParent
     {
-        constructor new
-        [
-            console printLine("Parent Constructor.")
-        ]
+        constructor new()
+        {
+            console.printLine("Parent Constructor.")
+        }
     
-        print
-        [
-            console printLine("I'm a Parent Class.")
-        ]    
+        printMe()
+        {
+            console.printLine("I'm a Parent Class.")
+        }    
     }
     
-    class MyChild :: MyParent
+    class MyChild : MyParent
     {
         
-        constructor new
-            <= new; // calling the parent constructor
-        [
-            console printLine("Child Constructor.")
-        ]
+        constructor new()
+            <= new() // calling the parent constructor
+        {
+            console.printLine("Child Constructor.")
+        }
         
-        print
-        [
+        printMe()
+        {
             // calling the parent method
-            super print.
+            super.printMe();
             
-            console printLine("I'm a Child Class.")
-        ]
+            console.printLine("I'm a Child Class.")
+        }
     }
     
-    public program
-    [
-        var myClass := MyChild new.
+    public program()
+    {
+        var myClass := MyChild.new();
         
-        myClass print.
-    ]
+        myClass.printMe()
+    }
 
 The output is:
 

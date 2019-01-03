@@ -1209,33 +1209,32 @@ The result will be a sum of first 10 even natural numbers:
 
 Using _toArray_ extension we may save our enumeration as an array:
 
-    import extensions.
-    import system'routines.
-    import extensions'routines.
-    import system'math.
+    import extensions;
+    import system'routines;
+    import extensions'routines;
+    import system'math;
     
-    public program
-    [
-        var evens := Range from:1 till:10; filterBy(:i)(i mod:2 == 0); toArray.
+    public program()
+    {
+        var evens := new Range(1, 10).filterBy:(i => i.mod:2 == 0).toArray();
 
-        console printLine("sum(",evens,")=", evens summarize).
-    ]
+        console.printLine("sum(",evens,")=", evens.summarize())
+    }
 
 _toArray_ will collect the enumeration member into the array. And the output is:
 
-   sum(2,4,6,8)=20                                          
+   sum(2,4,6,8,10)=30
 
 We may limit our output using _top_ extension:
 
-    import extensions.
-    import system'routines.
-    import extensions'routines.
-    import system'math.
+    import system'routines;
+    import extensions'routines;
+    import system'math;
     
-    public program
-    [
-        Range from:1 till:100; filterBy(:i)(i mod:2 == 0); top:10; forEach:printingLn.
-    ]
+    public program()
+    {
+        new Range(1,100).filterBy:(i => i.mod:2 == 0).top:10.forEach:printingLn
+    }
 
 The result will be first 10 even numbers:
 

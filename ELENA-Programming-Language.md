@@ -1172,15 +1172,14 @@ In both cases the output will be similar to our first two examples.
 
 We may combine several extension methods in a row. For example _filterBy_ is used to filter an enumeration based on the parameter output. Only the members for which filter function returns true will be passed further. It may be used in combination with other extension methods like _forEach_.
 
-    import extensions.
-    import system'routines.
-    import extensions'routines.
-    import system'math.
+    import system'routines;
+    import extensions'routines;
+    import system'math;
     
-    public program
-    [
-        Range from:1 till:10; filterBy(:i)(i mod:2 == 0); forEach:printingLn.
-    ]
+    public program()
+    {
+        new Range(1, 10).filterBy:(i => i.mod:2 == 0).forEach:printingLn
+    }
 
 _filterBy_ will return only even numbers. The output will be:
 
@@ -1188,24 +1187,25 @@ _filterBy_ will return only even numbers. The output will be:
     4
     6
     8
+    10
 
-Note that _(:item)( <...> )_ is a lambda closure which is shortcut form of _(:item)[ ^<...> ]_
+Note that _(i => <...> )_ is a lambda closure which is shortcut form of _(i)[ ^<...> ]_
 
 _summarize_ extension is used to summarize all the members of the collection:
 
-    import extensions.
-    import system'routines.
-    import extensions'routines.
-    import system'math.
+    import extensions;
+    import system'routines;
+    import extensions'routines;
+    import system'math;
     
-    public program
-    [
-        console printLine(Range from:1 till:10; filterBy(:i)(i mod:2 == 0); summarize).
-    ]
+    public program()
+    {
+        console.printLine(new Range(1, 10).filterBy:(i => i.mod:2 == 0).summarize())
+    }
 
 The result will be a sum of first 10 even natural numbers:
 
-    20
+    30
 
 Using _toArray_ extension we may save our enumeration as an array:
 

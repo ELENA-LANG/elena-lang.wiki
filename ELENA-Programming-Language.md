@@ -1249,19 +1249,18 @@ The result will be first 10 even numbers:
     18
     20
 
-We may combine several enumerable objects into a single collection using _zip:by_ extension:
+We may combine several enumerable objects into a single collection using _zipBy_ extension:
 
-    import extensions.
-    import system'routines.
-    import extensions'routines.
+    import extensions;
+    import system'routines;
+    import extensions'routines;
     
-    symbol list = ("a","b","c","d").
+    symbol list = new string[] {"a","b","c","d"};
     
-    public program
-    [
-        list zip:(Range from:1 to(list length)) 
-            by(:ch:i)(i literal + " - " + ch literal); forEach:printingLn.
-    ]
+    public program()
+    {
+        list.zipBy(new Range(1, list.Length),(ch,i => i.Printable + " - " + ch.Printable)).forEach:printingLn
+    }
 	
 And the output is:
 
@@ -1270,20 +1269,20 @@ And the output is:
     3 - c
     4 - d
 
-where _(:ch:i)(<...>)_ is a lambda closure with two parameters
+where _(ch,i=><...>)_ is a lambda closure with two parameters
 
 _selectBy_ extension can be used generate a new collection based on previous one. _orderBy_ extension will sort a collection:
 
-    import extensions.
-    import system'routines.
-    import extensions'routines.
+    import extensions;
+    import system'routines;
+    import extensions'routines;
     
-    public program
-    [
-        var list := Range from:1 to:5; selectBy(:n)(randomGenerator nextInt(100)); toArray.
+    public program()
+    {
+        var list := new Range(1,5).selectBy:(n => randomGenerator.nextInt(100)).toArray();
         
-        console printLine("sort(",list,")=",list orderBy(:p:n)(p < n)).
-    ]
+        console.printLine("sort(",list,")=",list.orderBy:(p,n => p < n))
+    }
 
 The result will be a randomly generated list of numbers, ordered in assenting order:
 

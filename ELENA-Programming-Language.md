@@ -1088,18 +1088,18 @@ To be used as enumerable one, object should handle enumerator message.
 
 Let's consider a simple example:
 
-    import extensions.
+    import extensions;
     
-    public program
-    [
-        var list := (1,2.3r,"String",3l).
+    public program()
+    {
+        var list := new object[]{1,2.3r,"String",3l};
         
-        var it := list enumerator.
-        while (it next)
-        [
-            console printLine(it get).
-        ]
-    ]
+        var it := list.enumerator();
+        while (it.next())
+        {
+            console.printLine(it.get())
+        }
+    }
 
 In the output every member of collection will be printed:
 
@@ -1108,25 +1108,25 @@ In the output every member of collection will be printed:
     String
     3
 
-In this code we declare a static array - _list_. We send _enumerator_ message to it and assign the returned
+In this code we declare an array - _list_. We send _enumerator_ message to it and assign the returned
 enumerator to the variable _it_. Then we repeat the code until _next_ message returns false value. _get_ message
 returns a current enumeration member.
 
 The same pattern can be applied for any enumerable object:
 
-    import extensions.
-    import system'routines.
+    import extensions;
+    import system'routines;
     
-    public program
-    [
-        var range := Range from:1 till:10.
+    public program()
+    {
+        var range := new Range(1, 10);
         
-        var it := range enumerator.
-        while (it next)
-        [
-            console printLine(it get).
-        ]
-    ]
+        var it := range.enumerator();
+        while (it.next())
+        {
+            console.printLine(it.get())
+        }
+    }
 
 Here we generate and print a range of natural numbers from 1 till 10. The result is:
 
@@ -1139,31 +1139,34 @@ Here we generate and print a range of natural numbers from 1 till 10. The result
     7
     8
     9
+    10
 
 Similar to C# there are a lot of extension methods which can be used for searching, counting, filtering and so on.
 
 Let's start with a simple one - _forEach_ - executes a code for each enumeration member. The code above can be rewritten using _forEach_ extension method (declared in system'routines module) and a closure:
 
-    import extensions.
-    import system'routines.
+    import extensions;
+    import system'routines;
     
-    public program
-    [
-       Range from:1 till:10; forEach(:item)[ console printLine(item) ].
-    ]
+    public program()
+    {
+       new Range(1, 10).forEach:(item){ console.printLine(item) }
+    }
 
-where _(:item)[ <...> ]_ is a general closure with a single parameter.
+where _(item){ <...> }_ is a general closure with a single parameter.
+
+*Note : if the message has only one single parameter, we may use a colon instead of brackets to pass it*
 
 We may further simplify our code using existing closure _extensions'routines'printingLn_
 
-    import extensions.
-    import system'routines.
-    import extensions'routines.
+    import extensions;
+    import system'routines;
+    import extensions'routines;
     
-    public program
-    [
-        (1,2.3r,"String",3l) forEach:printingLn.
-    ]
+    public program()
+    {        
+        new object[]{1,2.3r,"String",3l}.forEach:printingLn
+    }
 
 In both cases the output will be similar to our first two examples.
 

@@ -1290,19 +1290,20 @@ The result will be a randomly generated list of numbers, ordered in assenting or
 
 _groupBy_ may be used to group the enumeration members into a sub collections:
 
-    import extensions.
-    import system'routines.                              
-    import extensions'routines.
+    import extensions;
+    import system'routines;
+    import extensions'routines;
     
-    public program
-    [
-        var list := Range from:1 to:20; selectBy(:n)(randomGenerator nextInt(10)); toArray.
+    public program()
+    {
+        var list := new Range(1,20).selectBy:(n => randomGenerator.nextInt(10)).toArray();
         
-        list groupBy(:x)(x); 
-        selectBy(:sub_list)(sub_list key; literal + ":" + sub_list countMembers; literal + " times");
-        orderBy:ifOrdered;
-        forEach:printingLn.
-    ]
+        list
+            .groupBy:(x => x)
+            .selectBy:(sub_list => sub_list.Key.Printable + ":" + sub_list.countMembers().Printable + " times")
+            .orderBy:ifOrdered
+            .forEach:printingLn
+    }
     
 The code will count how many times a random number is encountered:
 

@@ -1446,27 +1446,27 @@ The message may be dynamically dispatched.
 
     class MyClass
     {
-        eval
-        [
-           console writeLine:"eval method"
-        ]                                                    
-
-        state0
-        [
-           console writeLine:"state0 method"
-        ]
+        eval()
+        {
+           console.writeLine:"eval method"
+        }                                                    
+    
+        state0()
+        {
+           console.writeLine:"state0 method"
+        }
     }  
-
-    public program
-    [
-       var o := MyClass new.
-  
-       var subj := %state0.  // a message name constant
-  
-       o eval.              
-  
-       o~subj eval           // dynamically dispatching the message
-    ]
+    
+    public program()
+    {
+       var o := new MyClass();
+    
+       var subj := __subj state0;  // a message name constant
+    
+       o.eval();
+    
+       mixin subj(o).eval()        // dynamically dispatching the message
+    }
 
 The output is:
         
@@ -1475,30 +1475,30 @@ The output is:
 
 Though ELENA does not support multiple inheritance, using custom dispatcher we may simulate it:
 
-    class CameraFeature =
+    singleton CameraFeature
     {
         cameraMsg
-            = "camera".
-    }.
+            = "camera";
+    }
      
     class MobilePhone
     {
         mobileMsg
-            = "phone".
+            = "phone";
     }
      
-    class CameraPhone :: MobilePhone
+    class CameraPhone : MobilePhone
     {
-        dispatch => CameraFeature.
+        dispatch() => CameraFeature;
     }
      
-    public program
-    [
-       var cp := CameraPhone new.
+    public program()
+    {
+       var cp := new CameraPhone();
      
-       console writeLine(cp cameraMsg).
-       console writeLine(cp mobileMsg).
-    ]
+       console.writeLine(cp.cameraMsg);
+       console.writeLine(cp.mobileMsg)
+    }
 
 The output is:
 

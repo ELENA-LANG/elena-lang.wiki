@@ -1365,35 +1365,35 @@ The output is:
 
 In some cases opposite can be done as well, we may declare generic handlers which will accept any incoming messages:
 
-    import extensions.
+    import extensions;
      
     class Example
     {
-        generic
-        [
+        generic()
+        {
             // __received is an built-in variable containing the incoming message name
-            console printLine(__received," was invoked").
-        ]
+            console.printLine(__received," was invoked")
+        }
      
         generic(x)
-        [
-            console printLine(__received,"(",x,") was invoked").
-        ]
+        {
+            console.printLine(__received,"(",x,") was invoked")
+        }
      
         generic(x,y)
-        [
-            console printLine(__received,"(",x,",",y,") was invoked").
-        ]
+        {
+            console.printLine(__received,"(",x,",",y,") was invoked")
+        }
     }
      
-    public program
-    [
-        var o := Example new.
+    public program()
+    {
+        var o := new Example();
      
-        o foo.
-        o bar(1).
-        o someMethod(1,2).
-    ]
+        o.foo();
+        o.bar(1);
+        o.someMethod(1,2)
+    }
 
 Output:
 
@@ -1404,40 +1404,39 @@ Output:
 We may declare a custom dispatcher which will redirect all unmapped incoming messages to another object effectively overriding
 it (some kind of dynamic mutation / code injection).
 
-    import extensions.
+    import extensions;
     
     class Extender
     {
-        // our object to extend
-        object theObject.
+        object theObject;
         
         // the injected property
-        object prop foo :: theField.
+        prop object Foo;
         
-        constructor new : anObject
-        [
-            theObject := anObject.
-        ]
+        constructor extend(o)
+        {
+            theObject := o
+        }
         
-        // redirect Object.literal method to theObject one
-        T<literal> literal => theObject.
+        // redirect Object.Printable method to foo one
+        get string Printable() => theObject;
 
         // custom dispatcher
-        dispatch => theObject.
+        dispatch() => theObject;
     }
     
-    public program
-    [
-        var anObject := 234.
+    public program()
+    {
+        var o := 234;
       
         // adding a field
-        anObject := Extender new:anObject.
+        o := Extender.extend(o);
     
         // setting a field value
-        anObject foo := "bar".
+        o.Foo := "bar";
     
-        console printLine(anObject,".foo=",anObject foo).
-    ]
+        console.printLine(o,".foo=",o.Foo)
+    }
 
 The output is:
 

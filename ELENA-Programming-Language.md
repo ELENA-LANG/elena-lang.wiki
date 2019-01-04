@@ -1259,7 +1259,9 @@ We may combine several enumerable objects into a single collection using _zipBy_
     
     public program()
     {
-        list.zipBy(new Range(1, list.Length),(ch,i => i.Printable + " - " + ch.Printable)).forEach:printingLn
+        list.zipBy(new Range(1, list.Length),(ch,i => i.Printable 
+                                                          + " - " + ch.Printable)
+                  ).forEach:printingLn
     }
 	
 And the output is:
@@ -1300,7 +1302,9 @@ _groupBy_ may be used to group the enumeration members into a sub collections:
         
         list
             .groupBy:(x => x)
-            .selectBy:(sub_list => sub_list.Key.Printable + ":" + sub_list.countMembers().Printable + " times")
+            .selectBy:(sub_list => 
+                          sub_list.Key.Printable + ":" 
+                          + sub_list.countMembers().Printable + " times")
             .orderBy:ifOrdered
             .forEach:printingLn
     }

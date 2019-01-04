@@ -1330,37 +1330,37 @@ also possible to declare an explicit multi-method dispatcher.
     class MyClass
     {
         // accepts the integer
-        test(IntNumber n)
-        [
-                console writeLine:"It is a number".
-        ]
+        testMe(int n)
+        {
+            console.writeLine:"It is a number"
+        }
     
         // accepts the string
-        test(LiteralValue n)
-        [
-            console writeLine:"It is a literal".
-        ]
+        testMe(string s)
+        {
+            console.writeLine:"It is a string"
+        }
     
-        // default dispatcher
-        test:n
-        [
-            console writeLine:"Unsupported parameter".
-        ]
+        // default handler
+        testMe(o)
+        {
+            console.writeLine:"Unsupported parameter"
+        }
     }
     
-    public program
-    [
-        object o := MyClass new.
+    public program()
+    {
+        object o := new MyClass();
     
-        o test(2).
-        o test("s").
-        o test(3l).
-    ]
+        o.testMe(2);
+        o.testMe("s");
+        o.testMe(3l)
+    }
 
 The output is:
 
     It is a number
-    It is a literal
+    It is a string
     Unsupported parameter
 
 In some cases opposite can be done as well, we may declare generic handlers which will accept any incoming messages:

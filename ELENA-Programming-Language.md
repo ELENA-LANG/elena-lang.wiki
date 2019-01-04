@@ -1259,9 +1259,9 @@ We may combine several enumerable objects into a single collection using _zipBy_
     
     public program()
     {
-        list.zipBy(new Range(1, list.Length),(ch,i => i.Printable 
-                                                          + " - " + ch.Printable)
-                  ).forEach:printingLn
+        list
+           .zipBy(new Range(1, list.Length), (ch,i => i.Printable + " - " + ch.Printable))
+           .forEach:printingLn
     }
 	
 And the output is:

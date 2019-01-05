@@ -1507,36 +1507,36 @@ The output is:
 
 Now let's create a mixin object:
 
-    import system'dynamic.
-    import extensions.
+    import system'dynamic;
+    import extensions;
      
     class Member1
     {
-        literal theField := "member1 content".
+        string theField := "member1 content";
     
-        field = theField.
+        field = theField;
     }
     
     class Member2
     {
-        eval
-        [
+        eval()
+        {
             // NOTE : target is built-in variable referring to the mixin
-            console printLine(
-               "printing the content of the second object:",
-               target field).
-        ]
+            console.printLine(
+               "printing the content of the group object:",
+               __target.field)
+        }
     }
     
-    public program
-    [ 
-        var g := Group::(Member1 new, Member2 new).
-        g eval.
-    ]
+    public program()
+    {
+        var g := Group.load(new Member1(), new Member2());
+        g.eval();
+    }
  
 Output is:
 
-    printing the content of the second object:member1 content
+    printing the content of the group object:member1 content
 
 Using ClosureTape we may dynamically build the code:
 

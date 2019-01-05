@@ -26,13 +26,9 @@ ELENA is a general-purpose, object-oriented, polymorphic language with late bind
 The project includes ELENA documentation, standard library source code, 
 samples, command-line compiler, IDE.
 
-Learn more about [programming in ELENA](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Programming-Language)
-
 ## Getting started
 
-* [Getting started with ELENA](https://github.com/ELENA-LANG/elena-lang/wiki/Getting-started-with-ELENA)
-* [Basic Object Interactions](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Programming-Language-:-Basic-Object-Interactions)
-* [Working with enumerable objects](https://github.com/ELENA-LANG/elena-lang/wiki/Working-with-enumerable-objects)
+* [Getting started with ELENA](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Programming-Language)
 * [Basic Code Snippets](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Code-Snippets)
 
 ## Tutorials

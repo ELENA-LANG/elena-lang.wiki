@@ -1540,15 +1540,15 @@ Output is:
 
 Using ClosureTape we may dynamically build the code:
 
-    import extensions.
-    import system'dynamic.
+    import extensions;
+    import system'dynamic;
     
-    public program
-    [
-        var t := ClosureTape new(MessageClosure new(%"writeLine[1]")).
+    public program()
+    {
+        var t := ClosureTape.new(new MessageClosure(__mssg writeLine[1]));
     
-        t(console,"Hello again").
-    ]
+        t(console,"Hello again")
+    }
     
 The output is:
 

@@ -32,7 +32,7 @@ samples, command-line compiler, IDE.
 * [Basic Code Snippets](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Code-Snippets)
 
 ## Tutorials
-
+*obsolete:*
 * [Dynamic programming in ELENA](https://github.com/ELENA-LANG/elena-lang/wiki/Dynamic-programming-in-ELENA)
 * [Hello World Sample](http://elenalang.blogspot.com/2013/08/elena-20-hello-world-tutorial.html)
 * [Sum of Two Numbers Tutorial ](http://elenalang.blogspot.com/2013/09/elena-20-sum-two-numbers-tutorial.html)

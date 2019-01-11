@@ -1545,7 +1545,7 @@ Using ClosureTape we may dynamically build the code:
     
     public program()
     {
-        var t := ClosureTape.new(new MessageClosure(__mssg writeLine[1]));
+        var t := ClosureTape.new(new MessageClosure(mssgconst writeLine[1]));
     
         t(console,"Hello again")
     }

@@ -1553,3 +1553,24 @@ Using ClosureTape we may dynamically build the code:
 The output is:
 
     Hello again
+
+The code may be simplified if we will build an expression tree:
+
+    import system'dynamic'expressions;
+    
+    public program()
+    {
+        var c := Expression.MessageCall(
+                                mssgconst writeLine[1], 
+                                Expression.Constant(console), 
+                                Expression.Constant("Hello"));
+        
+        var t1 := c.compiled();
+        
+        t1()
+    }
+
+
+The output is:
+
+    Hello

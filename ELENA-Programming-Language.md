@@ -1574,3 +1574,35 @@ The code may be simplified if we will build an expression tree:
 The output is:
 
     Hello
+
+Or we may use TapeAssembly class to create a class in run-time:
+
+    import system'dynamic;
+    import extensions'dynamic;
+
+     
+    public program()
+    {
+        var a1 := ClosureTape.new(
+            openSingletonClosure,
+            openMethodClosure,
+            new newMessageClosure("eval"),
+            new newParamTokenClosure("n"),
+            new newParamTokenClosure("self"),
+            openCodeClosure,        
+            openExpressionClosure,
+            new newReferenceClosure("system'console"),
+            new newMessageClosure("writeLine"),
+            new newIdentifierClosure("n"),
+            closeClosure,        
+            closeClosure,
+            closeClosure,
+            closeClosure);
+      
+        var o := TapeAssembly.load(a1).eval();
+        o.eval("Hello again")
+    }
+
+Output is :
+
+    Hello  again

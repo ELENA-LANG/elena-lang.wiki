@@ -32,16 +32,9 @@ samples, command-line compiler, IDE.
 * [Basic Code Snippets](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Code-Snippets)
 
 ## Tutorials
-*obsolete:*
-* [Dynamic programming in ELENA](https://github.com/ELENA-LANG/elena-lang/wiki/Dynamic-programming-in-ELENA)
-* [Hello World Sample](http://elenalang.blogspot.com/2013/08/elena-20-hello-world-tutorial.html)
-* [Sum of Two Numbers Tutorial ](http://elenalang.blogspot.com/2013/09/elena-20-sum-two-numbers-tutorial.html)
-* [Add a variable to a class instance at run-time](http://elenalang.blogspot.com/2013/10/elena-20-tutorial-add-variable-to-class.html)
-* [Literal as an array of characters ](http://elenalang.blogspot.com/2015/04/tutorial-literal-as-array-of-characters.html)
-* [ELENA 2.x: messages, types, dispatching...](http://elenalang.blogspot.com/2015/02/elena-2x-messages-types-dispatching.html)
-* [Stack allocated variables in ELENA](http://elenalang.blogspot.com/2015/08/stack-allocated-variables-in-elena.html)
-* [Dynamic code generation in ELENA](http://elenalang.blogspot.com/2016/06/tutorial-dynamic-code-generation-in.html)
-* [Mixins in ELENA : State machine](http://elenalang.blogspot.com/2017/02/mixins-in-elena-state-machine.html)
-* [Multi-methods in ELENA](http://elenalang.blogspot.com/2017/03/multi-methods-in-elena.html)
-* [Event handlers](http://elenalang.blogspot.com/2017/03/elena-30-event-handler.html)
 * [Introduction to ELENA Programming Language](https://www.codeproject.com/Articles/1127103/Introduction-to-ELENA-Programming-Language)
+* [Implicit and explicit conversion routines in ELENA Programming Language](https://www.reddit.com/r/elena_lang/comments/agmb6q/implicit_and_explicit_conversion_routines_in/)
+* [How to : for loop](https://www.reddit.com/r/elena_lang/comments/a7lyux/elena_40_for_template/)
+* [How to : exception handler](https://www.reddit.com/r/elena_lang/comments/a9o0o1/elena_40_exception_handler/)
+* [Telling apart a parameter and a field](https://www.reddit.com/r/elena_lang/comments/a9xqb4/elena_40_telling_apart_a_parameter_and_a_field/)
+* [Keywords](https://www.reddit.com/r/elena_lang/comments/ababdm/elena_40_keywords/)

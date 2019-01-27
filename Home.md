@@ -39,3 +39,4 @@ samples, command-line compiler, IDE.
 * [Telling apart a parameter and a field](https://www.reddit.com/r/elena_lang/comments/a9xqb4/elena_40_telling_apart_a_parameter_and_a_field/)
 * [Keywords](https://www.reddit.com/r/elena_lang/comments/ababdm/elena_40_keywords/)
 * [Just-in-place declaration / assigning variables](https://www.reddit.com/r/elena_lang/comments/ajnwkr/justinplace_declaration_assigning_variables/)
+* [Try-Finally-Catch and Using code patterns](https://www.reddit.com/r/elena_lang/comments/akcp4s/trycatchfinally_and_using_code_patterns/)

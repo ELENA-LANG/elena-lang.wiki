@@ -40,3 +40,4 @@ samples, command-line compiler, IDE.
 * [Keywords](https://www.reddit.com/r/elena_lang/comments/ababdm/elena_40_keywords/)
 * [Just-in-place declaration / assigning variables](https://www.reddit.com/r/elena_lang/comments/ajnwkr/justinplace_declaration_assigning_variables/)
 * [Try-Finally-Catch and Using code patterns](https://www.reddit.com/r/elena_lang/comments/akcp4s/trycatchfinally_and_using_code_patterns/)
+* [Jagged Arrays](https://www.reddit.com/r/elena_lang/comments/al16em/jagged_arrays/)

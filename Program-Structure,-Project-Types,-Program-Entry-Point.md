@@ -19,7 +19,7 @@ test.l file is declared in *mytest* namespace, subns\test.l one in *mytest'subns
 _NOTE : By default all source files are UTF8 encoded. The project file is an XML document with *configuration* root node. In the current
 implementation the project file contains no xml namespace attributes_
 
-Typically the project compilation produces a single module file (.nl). But it is posible to specify multi-library output:
+Typically the project compilation produces a single module file (.nl). But it is possible to specify multi-library output:
 
     <project>
         <namespace>mytest</namespace>
@@ -38,7 +38,7 @@ Typically the project compilation produces a single module file (.nl). But it is
 In this case several libraries will be generated - mytest.nl and mytest\sub1.nl
 
 A project file contains the project settings, source files, forwards and so on. The project may be based on a project template. 
-In this case it inherites all the parent settings except the overloaded ones. The template may be based on another one and so on.
+In this case it inherits all the parent settings except the overloaded ones. The template may be based on another one and so on.
 
 Currently several major project templates are supported:
 * console - STA CUI stand-alone application (templates\win32_console.cfg)
@@ -49,7 +49,7 @@ Currently several major project templates are supported:
 * lib - ELENA library (templates\lib.cfg)
 
 _NOTE : 
-CUI - console user interface; 
-GUI - graphical user interface; 
-STA - single-thread application;
-MTA - multi-thread application_
+  CUI - console user interface; 
+  GUI - graphical user interface; 
+  STA - single-thread application;
+  MTA - multi-thread application_

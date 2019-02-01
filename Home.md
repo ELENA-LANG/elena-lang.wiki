@@ -4,7 +4,7 @@ Table of Contents
 =================
 + [Description](#description)
 + [Getting started](#getting-started)
-+ [ELENA 4.x Specification](#elena_4x_specification)
++ [ELENA 4.x Specification](#elena-4x-specification)
 + [Tutorials](#tutorials)
 
 ## Description

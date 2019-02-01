@@ -34,7 +34,7 @@ samples, command-line compiler, IDE.
 
 ## ELENA 4.x Specification
 
-* [Program Structure, Project Types, Program Entry Point](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Code-Snippets)
+* [Program Structure, Project Types, Program Entry Point](https://github.com/ELENA-LANG/elena-lang/wiki/Program-Structure,-Project-Types,-Program-Entry-Point)
 
 ## Tutorials
 * [Introduction to ELENA Programming Language](https://www.codeproject.com/Articles/1127103/Introduction-to-ELENA-Programming-Language)

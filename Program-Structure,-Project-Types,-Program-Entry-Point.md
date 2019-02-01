@@ -49,7 +49,7 @@ Currently several major project templates are supported:
 * lib - ELENA library (templates\lib.cfg)
 
 _NOTE : 
-CUI - console user interface 
-GUI - graphical user interface 
-STA - single-thread application
+CUI - console user interface; 
+GUI - graphical user interface; 
+STA - single-thread application;
 MTA - multi-thread application_

@@ -4,6 +4,7 @@ Table of Contents
 =================
 + [Description](#description)
 + [Getting started](#getting-started)
++ [ELENA 4.x Specification](#elena_4_x_specification)
 + [Tutorials](#tutorials)
 
 ## Description
@@ -30,6 +31,10 @@ samples, command-line compiler, IDE.
 
 * [Getting started with ELENA](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Programming-Language)
 * [Basic Code Snippets](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Code-Snippets)
+
+## ELENA 4.x Specification
+
+* [Program Structure, Project Types, Program Entry Point](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Code-Snippets)
 
 ## Tutorials
 * [Introduction to ELENA Programming Language](https://www.codeproject.com/Articles/1127103/Introduction-to-ELENA-Programming-Language)

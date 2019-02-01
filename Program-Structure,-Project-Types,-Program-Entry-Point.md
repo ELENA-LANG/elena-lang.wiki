@@ -40,11 +40,41 @@ In this case several libraries will be generated - mytest.nl and mytest\sub1.nl
 A project file contains the project settings, source files, forwards and so on. The project may be based on a project template. 
 In this case it inherits all the parent settings except the overloaded ones. The template may be based on another one and so on.
 
-Project Settings
-================
+## Project Settings
 
-Project Base Templates
-======================
+XPath | Descriptions
+------| ------------
+configuration/project/debuginfo | -1 - the dubug information is generated; 0 - without debug information 
+configuration/project/executable | - 
+configuration/project/libpath |
+configuration/project/namespace |
+configuration/project/output |
+configuration/project/template |
+configuration/project/warn/weakunresolved |
+
+## Linker Settings
+
+## System Settings
+
+## Compiler Settings
+
+## Files
+
+## Forwards
+
+## Primitives
+
+## Templates
+
+## Winapi
+
+## Externals
+
+## References
+
+## Targets
+
+## Project Base Templates
 
 Currently several major project templates are supported:
 * **console** - STA CUI stand-alone application (templates\win32_console.cfg)
@@ -62,4 +92,3 @@ _where :_
 
 Program entry point
 ===================
-

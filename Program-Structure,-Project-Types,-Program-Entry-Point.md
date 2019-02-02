@@ -42,15 +42,14 @@ In this case it inherits all the parent settings except the overloaded ones. The
 
 ## Project Settings
 
-XPath | Descriptions
-------| ------------
-configuration/project/debuginfo | -1 - the dubug information is generated; 0 - without debug information 
-configuration/project/executable | - 
-configuration/project/libpath |
-configuration/project/namespace |
-configuration/project/output |
-configuration/project/template |
-configuration/project/warn/weakunresolved |
+ XPath | Descriptions
+------ | ------------
+configuration/project/debuginfo | -1 / 0 - turn on/off the dubug information generation 
+configuration/project/executable | the project target name (a name of the generated executable file)
+configuration/project/libpath | a path to the language libraries
+configuration/project/namespace | a project root namespace
+configuration/project/output |  a path to the output directory
+configuration/project/template | a project base template
 
 ## Linker Settings
 
@@ -90,5 +89,4 @@ _where :_
 * _STA - single-thread application_
 * _MTA - multi-thread application_
 
-Program entry point
-===================
+## Program entry point

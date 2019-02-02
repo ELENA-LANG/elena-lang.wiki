@@ -1701,3 +1701,26 @@ The output is :
 
     test(2)=2
     test(3)=0     
+
+Now let's evaluate the code in run-time using ELENA Script Engine :
+
+    import extensions;
+    import extensions'scripting;
+  
+    public program()
+    {
+        escript.eval("system'console.writeLine(""Hello World"");");
+        
+        var o := escript.eval(
+           "^ { eval(x) [ ^extensions'math'mathControl.power(x, 2 ) ]}");
+    
+        console.printLine(o.eval(2));        
+    }
+
+The output is :
+
+    ELENA VM 4.0.10 (C)2005-2019 by Alex Rakov
+    Initializing...
+    Done...
+    Hello World
+    4

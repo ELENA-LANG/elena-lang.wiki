@@ -1724,3 +1724,37 @@ The output is :
     Done...
     Hello World
     4
+
+Now we will invoke our code from IDE.
+
+Let's write a simple class :
+
+    import extensions;
+    
+    public singleton MyClassToTest
+    {
+        foo()
+        {
+            console.printLine("foo fired!")
+        }
+    }
+    
+    public program()
+    {
+    }
+
+Now let's compile the code : Project - Compile and open Interactive window : View - ELENA Interactive and type in the window (presuming _test_ is the project root namespace):
+
+    >test'MyClassToTest.foo();
+
+The output is :
+
+    ELENA command line VM terminal 4.0.6 (C)2011-2019 by Alexei Rakov
+    ELENA VM 4.0.10 (C)2005-2019 by Alex Rakov
+    Initializing...
+    Done...
+    
+    >mytest'MyClassToTest.foo();
+    foo fired!
+
+    >

@@ -53,6 +53,16 @@ configuration/project/template | a project base template
 
 ## Linker Settings
 
+ XPath | Descriptions
+------ | ------------
+configuration/linker/heapcommit | specifies total heap allocation size in physical memory, the default value is 65536
+configuration/linker/heapresrv | specifies total heap allocation size in virtual memory, the default value is 1048576
+configuration/linker/imagebase | specifies the image base address, the default value is 4194304 (40000h)
+configuration/linker/mgsize | specifies the initial size of GC generation 1
+configuration/linker/stackcommit | specifies the total stack allocation size in physical memory, the default value is 4096
+configuration/linker/stackresrv | specifies the total stack allocation size in virtual memory, the default value is 1048576
+configuration/linker/ygsize | specifies the size of GC generation 0
+
 ## System Settings
 
 ## Compiler Settings

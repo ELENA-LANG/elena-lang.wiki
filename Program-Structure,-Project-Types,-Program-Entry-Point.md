@@ -171,7 +171,22 @@ here several libraries will be produced - mytest.nl and mytest\sub1.nl in mytest
 **configuration\files\module** may have **target** attribute which will be used to compile user-defined grammar source
 files. Appropriate targets should be declared in the **configuration\targets** section.
 
+
 ## Forwards
+
+**configuration\forwards** section contains the list of weak references which are resolved in a link time.
+ 
+    <forwards>
+       <forward key="$program">system'startUp</forward>
+       <forward key="$system_entry">system'core_routines'sta_start</forward>
+       <forward key="program">$elena'@rootnamespace'program</forward>
+    </forwards>
+
+A **key** attribute contains the forward name, the node body - the resolved reference.
+
+The system forward names start with a dollar sign ($), the program ones are normal identifiers and may contain a namespace prefix.
+
+Forwards are used for example to resolve the program entry.
 
 ## Primitives
 

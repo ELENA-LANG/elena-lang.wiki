@@ -88,7 +88,7 @@ configuration/system/platform | specifies the target platform
 ------ | ------------
 configuration/compiler/l0 | -1 / 0 - turn on/off the byte-code level optimization
 
-## Manifest Info
+### Manifest Info
 
 This section provides the module manifest info
 

@@ -46,3 +46,6 @@ samples, command-line compiler, IDE.
 * [Just-in-place declaration / assigning variables](https://www.reddit.com/r/elena_lang/comments/ajnwkr/justinplace_declaration_assigning_variables/)
 * [Try-Finally-Catch and Using code patterns](https://www.reddit.com/r/elena_lang/comments/akcp4s/trycatchfinally_and_using_code_patterns/)
 * [Jagged Arrays](https://www.reddit.com/r/elena_lang/comments/al16em/jagged_arrays/)
+* [New Operators Templates : .? and .\](https://www.reddit.com/r/elena_lang/comments/ao26lf/new_operators_templates_and/)
+* [Implementing lazy expressions in ELENA](https://www.reddit.com/r/elena_lang/comments/anvb6c/implementing_lazy_expressions_in_elena/)
+* [Event handlers](https://www.reddit.com/r/elena_lang/comments/anevnd/elena_40_event_handler/)

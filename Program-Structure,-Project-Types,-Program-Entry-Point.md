@@ -218,8 +218,6 @@ _where :_
 
 ## Program entry point
 
-The program entry is defined by the project forward references. The system entry is defined in **$system_entry**, the program
-one - in $program. The system entry is used to initialize the program environment (e.g. initialize a system environment record, allocate a program heap and so on). The system entry in its turn invoke the program entry point. In most cases the program entry invokes the program main symbol (for the CUI) or the program main window (for GUI).
+The program entry is defined by the project forward references. The system entry is defined in **$system_entry**, the program one - in $program. The system entry is used to initialize the program environment (e.g. initialize a system environment record, allocate a program heap and so on). The system entry in its turn invoke the program entry point. In most cases the program entry invokes the program main symbol (for the CUI) or the program main window (for GUI).
 
-The program main symbol / window should be declared in the project root namespace. For console application the symbol name should
-be - **program**, for graphical application - **MainWindow**
+The program main symbol / window should be declared in the project root namespace. For console application the symbol name should be - **program**, for graphical application - **MainWindow**

@@ -147,6 +147,7 @@ where **class** is used as an attribute to declare a new class, as a identifier 
 
     string-character ::=
        Any character except "
+       | quote-escape-sequence
 
     quote-escape-sequence ::=
        '""'

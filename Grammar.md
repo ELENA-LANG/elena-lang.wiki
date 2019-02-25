@@ -222,7 +222,8 @@ where **class** is used as an attribute to declare a new class, as a identifier 
 ### Member pattern
 
     compilation-unit-pattern ::=
-       visibility_attribute? property_attribute? scope_prefix_attribute? scope_attribute? type? identifier scope
+       visibility_attribute? property_attribute? scope_prefix_attribute? 
+       scope_attribute? type? identifier scope
        
 ### Module members
 

@@ -96,6 +96,7 @@ where **class** is used as an attribute to declare a new class, as a identifier 
        | string-literal
        | operator-literal
        | operator-or-punctuator
+       | attribute-literal
 
 ### Identifiers and References
 
@@ -135,8 +136,14 @@ where **class** is used as an attribute to declare a new class, as a identifier 
        '"' string-character* '"'
        | quote-escape-sequence
 
+    attribute-literal ::=
+      "#" hexadecimal-digit+
+
     decimal-digit ::=
        "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"
+
+    hexadecimal-digit ::=
+       "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "A" | "B" | "C" | "D" | "E" | "F"
 
     exponent-part ::=
        "e" sign? decimal-digit+
@@ -201,3 +208,13 @@ where **class** is used as an attribute to declare a new class, as a identifier 
        | "=>"
        | ":="
        | "[]"       
+
+## Syntactic grammar
+
+    module ::=
+       attribute_declaration* compilation-unit*
+
+### Attribute declaration
+
+    attribute_declaration ::=
+       attribute-literal "=" identifier ";"

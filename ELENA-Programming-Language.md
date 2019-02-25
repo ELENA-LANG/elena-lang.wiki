@@ -1712,18 +1712,24 @@ Now let's evaluate the code in run-time using ELENA Script Engine :
         escript.eval("system'console.writeLine(""Hello World"");");
         
         var o := escript.eval(
-           "^ { eval(x) [ ^extensions'math'mathControl.power(x, 2 ) ]}");
+           "^ { eval(x) { ^extensions'math'mathControl.power(x, 2 ) }}");
     
         console.printLine(o.eval(2));        
+        
+        var o2 := escript.eval(
+           "^ { eval(x,y) { ^x.add(y) }}");
+    
+        console.printLine(o2.eval(2,3));        
     }
 
 The output is :
 
-    ELENA VM 4.0.10 (C)2005-2019 by Alex Rakov
+    ELENA VM 4.0.14 (C)2005-2019 by Alex Rakov
     Initializing...
     Done...
     Hello World
     4
+    5
 
 Now we will invoke our code from IDE.
 

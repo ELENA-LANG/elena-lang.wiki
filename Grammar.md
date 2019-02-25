@@ -218,3 +218,13 @@ where **class** is used as an attribute to declare a new class, as a identifier 
 
     attribute_declaration ::=
        attribute-literal "=" identifier ";"
+
+### Member pattern
+
+    compilation-unit-pattern ::=
+       visibility_attribute? property_attribute? scope_prefix_attribute? scope_attribute? type? identifier scope
+       
+### Module members
+
+    compilation-unit ::=
+       symbol_scope

@@ -229,3 +229,52 @@ where **class** is used as an attribute to declare a new class, as a identifier 
 
     compilation-unit ::=
        symbol_scope
+       | class_scope
+
+### Symbol declaration
+
+    symbol_scope ::=
+       visibility? prefix? scope_attribute? identifier "=" expression ";"
+
+    visibility ::=
+       public
+       | internal
+
+    prefix ::=
+       const
+       | preloaded 
+
+    scope_attribute ::=
+       symbol
+       | static
+
+### Class declaration
+
+    class_scope ::=
+       visibility? attribute? prefix? scope_attribute? identifier template_parameters? class_body
+
+    visibility ::=
+       public
+       | internal
+
+    attribute ::=
+       sealed
+       | abstract
+       | closed
+
+    prefix ::=
+       const
+
+    scope_attribute ::=
+       class
+       | struct
+       | singleton
+       | interface
+       | mixin
+       | nonstructural
+
+   template_parameters ::=
+      "<" template_parameter { "," template_parameter }* ">"
+
+   template_parameter ::=
+      { identififer | reference } template_parameters?

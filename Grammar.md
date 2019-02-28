@@ -273,8 +273,8 @@ where **class** is used as an attribute to declare a new class, as a identifier 
        | mixin
        | nonstructural
 
-   template_parameters ::=
-      "<" template_parameter { "," template_parameter }* ">"
+    template_parameters ::=
+       "<" template_parameter { "," template_parameter }* ">"
 
-   template_parameter ::=
-      { identififer | reference } template_parameters?
+    template_parameter ::=
+       { identififer | reference } template_parameters?

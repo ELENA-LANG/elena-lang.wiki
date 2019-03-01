@@ -237,41 +237,68 @@ where **class** is used as an attribute to declare a new class, as a identifier 
        visibility? prefix? scope_attribute? identifier "=" expression ";"
 
     visibility ::=
-       public
-       | internal
+       "public"
+       | "internal"
 
     prefix ::=
-       const
-       | preloaded 
+       "const"
+       | "preloaded"
 
     scope_attribute ::=
-       symbol
-       | static
+       "symbol"
+       | "static"
 
 ### Class declaration
 
     class_scope ::=
        visibility? attribute? prefix? scope_attribute? identifier template_parameters? class_body
 
+    class_body ::=
+       base_class? "{" class_member* "}"
+       | single_method
+
+    base_class ::=
+       ":" { identififer | reference }
+
+    class_member ::=
+       field
+       | property
+       | constructor
+       | method
+
+    field ::=
+       field_attribute? field_prefix? field_attribute? {type | primitive}? identifier assigning_body? ";"
+
     visibility ::=
-       public
-       | internal
+       "public"
+       | "internal"
 
     attribute ::=
-       sealed
-       | abstract
-       | closed
+       "sealed"
+       | "abstract"
+       | "closed"
+
+    field_attribute ::=
+       "sealed"
 
     prefix ::=
-       const
+       "const"
+
+    field_prefix ::=
+       "const"
+       | "embeddable"
 
     scope_attribute ::=
-       class
-       | struct
-       | singleton
-       | interface
-       | mixin
-       | nonstructural
+       "class"
+       | "struct"
+       | "singleton"
+       | "interface"
+       | "mixin"
+       | "nonstructural"
+
+    field_attribute ::=
+      "field"
+      | "static"
 
     template_parameters ::=
        "<" template_parameter { "," template_parameter }* ">"

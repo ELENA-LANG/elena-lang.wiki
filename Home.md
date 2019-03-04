@@ -36,6 +36,7 @@ samples, command-line compiler, IDE.
 
 * [Program Structure, Project Types, Program Entry Point](https://github.com/ELENA-LANG/elena-lang/wiki/Program-Structure,-Project-Types,-Program-Entry-Point)
 * [Grammar](https://github.com/ELENA-LANG/elena-lang/wiki/Grammar)
+* [Class Members : Symbols and Classes](https://github.com/ELENA-LANG/elena-lang/wiki/Class-Members-:-Symbols-and-Classes)
 
 ## Tutorials
 * [Introduction to ELENA Programming Language](https://www.codeproject.com/Articles/1127103/Introduction-to-ELENA-Programming-Language)

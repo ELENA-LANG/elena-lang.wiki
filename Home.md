@@ -52,3 +52,4 @@ samples, command-line compiler, IDE.
 * [Implementing lazy expressions in ELENA](https://www.reddit.com/r/elena_lang/comments/anvb6c/implementing_lazy_expressions_in_elena/)
 * [Event handlers](https://www.reddit.com/r/elena_lang/comments/anevnd/elena_40_event_handler/)
 * [Creating a simple mixin](https://www.reddit.com/r/elena_lang/comments/aryu3q/creating_a_simple_mixin/)
+* [Walking through the directory](https://www.reddit.com/r/elena_lang/comments/axkpk8/walking_the_directory/)

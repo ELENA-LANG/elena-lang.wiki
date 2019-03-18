@@ -1271,7 +1271,7 @@ And the output is:
 
 where _(ch,i=><...>)_ is a lambda closure with two parameters
 
-_selectBy_ extension can be used generate a new collection based on previous one. _orderBy_ extension will sort a collection:
+_selectBy_ extension can be used to generate a new collection based on previous one. _orderBy_ extension will sort a collection:
 
     import extensions;
     import system'routines;

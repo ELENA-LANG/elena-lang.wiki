@@ -1187,7 +1187,7 @@ _filterBy_ will return only even numbers. The output will be:
     8
     10
 
-Note that _(i => <...> )_ is a lambda closure which is shortcut form of _(i)[ ^<...> ]_
+Note that _(i => <...> )_ is a lambda closure which is shortcut form of _(i){ ^<...> }_
 
 _summarize_ extension is used to summarize all the members of the collection:
 

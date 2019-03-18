@@ -779,8 +779,6 @@ General methods may have several parameters or none:
         new MyClass().foo().foo("Hello","World")
     }
 
-_When a message contains no parameters brackets has to be omitted_
-
 The output will be:
 
     calling foo()

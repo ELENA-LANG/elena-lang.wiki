@@ -504,7 +504,7 @@ Let's create a simple class :
         }
         
         // an explicit constructor
-        constructor fromNuber(int n)
+        constructor fromNumber(int n)
         {
             myString := n.toString();
         }

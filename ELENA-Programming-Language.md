@@ -408,7 +408,7 @@ Several conditions can be checked:
     {
         console.writeLine("Hello!").writeLine("How are you?");
         var s := console.readLine();
-        if((s == "good") || (s == "fine"))
+        if(s == "good" || s == "fine")
         { 
             console.writeLine("Me too") 
         }

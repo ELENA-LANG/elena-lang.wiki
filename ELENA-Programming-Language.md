@@ -656,7 +656,7 @@ The output is:
 
     MyClass.x=2
 
-We may simplify our code if we will use **prop** field template:
+We may use property scope as well:
 
     import extensions;
     
@@ -664,9 +664,9 @@ We may simplify our code if we will use **prop** field template:
     {
         int _x;
         
-        prop int x
+        x
         {
-            get() = _x;
+            int get = _x;
             
             set(int val)
             {
@@ -684,7 +684,7 @@ We may simplify our code if we will use **prop** field template:
         console.printLine("MyClass.x=", myClass.x)
     } 
 
-Simple accessors can be omitted:
+Simple accessors can be omitted by using **prop** field template:
 
     import extensions;
     

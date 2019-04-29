@@ -67,3 +67,37 @@ Symbols can be used to implement constants:
 
 The symbol expression should be constant one (numeric or string constant for example), otherwise the compiler 
 will generate an error.
+
+### Preloaded symbols
+
+Preloaded symbols can be used as a module initializer.
+
+    class MyClass1    
+    {
+        foo()
+        {
+            console.writeLine("foo")
+        }
+    }
+    
+    class MyClass2
+    {
+        bar()
+        {
+            console.writeLine("bar")
+        }
+    }
+    
+    // declaring preloaded symbol, which will be automatically
+    // invoked on the program start
+    preloaded startUp = new MyClass1().foo();
+    
+    public program()
+    {
+        new MyClass2().bar()
+    }
+
+The output is
+
+    foo
+    bar

@@ -39,6 +39,7 @@ samples, command-line compiler, IDE.
 * [Class Members : Symbols and Classes](https://github.com/ELENA-LANG/elena-lang/wiki/Class-Members-:-Symbols-and-Classes)
 
 ## Tutorials
+* [Using a script engine to parse the expression](https://www.reddit.com/r/elena_lang/comments/bo4d34/using_a_script_engine_to_parse_the_expression/)
 * [Introduction to ELENA Programming Language](https://www.codeproject.com/Articles/1127103/Introduction-to-ELENA-Programming-Language)
 * [Implicit and explicit conversion routines in ELENA Programming Language](https://www.reddit.com/r/elena_lang/comments/agmb6q/implicit_and_explicit_conversion_routines_in/)
 * [How to : for loop](https://www.reddit.com/r/elena_lang/comments/a7lyux/elena_40_for_template/)

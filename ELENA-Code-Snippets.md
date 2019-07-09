@@ -23,8 +23,8 @@
     x := -1;                           // negative constants
     x := "Hello";                      // string constant
     x := "I""m here";                  // single quote escape
-    x := new int[] (3, 2, 1);          // array constants
-    x := new object[]("abc", 2, 2.3r); // mixing of types allowed
+    x := new int[] {3, 2, 1};          // array constants
+    x := new object[]{"abc", 2, 2.3r}; // mixing of types allowed
     
     //************************************************************************
     //* Booleans:                                                            *

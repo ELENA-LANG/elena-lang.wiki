@@ -39,7 +39,7 @@ samples, command-line compiler, IDE.
 * [Class Members : Symbols and Classes](https://github.com/ELENA-LANG/elena-lang/wiki/Class-Members-:-Symbols-and-Classes)
 
 ## Tutorials
-* [Duck typing in ELENA Programming Language] (https://www.reddit.com/r/elena_lang/comments/caxqms/duck_typing_in_elena_programming_language/)
+* [Duck typing in ELENA Programming Language](https://www.reddit.com/r/elena_lang/comments/caxqms/duck_typing_in_elena_programming_language/)
 * [Using a script engine to parse the expression](https://www.reddit.com/r/elena_lang/comments/bo4d34/using_a_script_engine_to_parse_the_expression/)
 * [Using a script engine to parse the expression, Part 2](https://www.reddit.com/r/elena_lang/comments/bwzvms/using_a_script_engine_to_parse_the_expression/)
 * [Introduction to ELENA Programming Language](https://www.codeproject.com/Articles/1127103/Introduction-to-ELENA-Programming-Language)

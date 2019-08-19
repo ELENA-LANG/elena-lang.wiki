@@ -13,6 +13,10 @@ Content
 + [Working with enumerable objects](#working-with-enumerable-objects)
 + [Working with dynamic code](#working-with-dynamic-code)
 
+## Introduction
+
+ELENA is a general-purpose, object-oriented, polymorphic language with late binding. It features message dispatching/manipulation, dynamic object mutation, a script engine / interpreter and group object support.
+
 ## The simplest program
 
 To create a simple console program we have to declare the public **program** closure in the project root namespace:

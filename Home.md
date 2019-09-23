@@ -30,7 +30,7 @@ samples, command-line compiler, IDE.
 
 ## Getting started
 
-* [Getting started with ELENA](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Programming-Language)
+* [Getting started with ELENA](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Programming-Language-:-Getting-started)
 * [Basic Code Snippets](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Code-Snippets)
 
 ## Learning ELENA

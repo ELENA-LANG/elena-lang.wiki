@@ -5,7 +5,7 @@ Table of Contents
 + [Description](#description)
 + [Getting started](#getting-started)
 + [Programming in ELENA](#Programming-in-ELENA-:-Cookbook)
-+ [ELENA 4.x Specification](#elena-4x-specification)
++ [ELENA 4.x Specification](https://github.com/ELENA-LANG/elena-lang/wiki/Programming-in-ELENA-:-Cookbook)
 + [Tutorials](#tutorials)
 
 ## Description

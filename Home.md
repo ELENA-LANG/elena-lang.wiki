@@ -4,6 +4,7 @@ Table of Contents
 =================
 + [Description](#description)
 + [Getting started](#getting-started)
++ [Programming in ELENA](#Programming-in-ELENA-:-Cookbook)
 + [ELENA 4.x Specification](#elena-4x-specification)
 + [Tutorials](#tutorials)
 

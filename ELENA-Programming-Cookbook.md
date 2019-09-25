@@ -45,11 +45,11 @@ We will start to learn ELENA by getting familiar with the basic program elements
 
 Any ELENA program consists of source files (with **.l** extension) and the main project file (with **.prj** extension). The project file contains the main information how the source files will be compiled and what will be the result of the compilation: a library or an executable. The simplest project type is console one : it will generate a stand-alone console program.
 
-The simplest way to generate a new project is to use IDE. Let's select **File->New->Project**
+The easiest way to generate a new project is to use IDE. Let's select **File->New->Project**
 
 ![New Project Dialog](https://user-images.githubusercontent.com/5677187/65635302-5c8e2a80-dfe0-11e9-9059-376a9ec779fb.PNG)
 
-We have to select the project type - console, enter the root namespace - example1 and specify the target file name - example1.
+We have to choose the project type - console, enter the root namespace - example1 and specify the target file name - example1.
 
 The project should contain at least one source file - **File->New->Source File**. After saving the project we are ready to write our first program.
 

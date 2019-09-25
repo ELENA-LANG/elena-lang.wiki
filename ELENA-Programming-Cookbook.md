@@ -49,6 +49,8 @@ The simplest way to generate a new project is to use IDE. Let's select **File->N
 
 ![New Project Dialog](https://user-images.githubusercontent.com/5677187/65635302-5c8e2a80-dfe0-11e9-9059-376a9ec779fb.PNG)
 
-We have to select the project type - console, enter the root namespace - example1 and specify the target file name - example1
+We have to select the project type - console, enter the root namespace - example1 and specify the target file name - example1.
+
+The project should contain at least one source file - **File->New->Source File**. After saving the project we are ready to write our first program.
 
 ### Program Entry

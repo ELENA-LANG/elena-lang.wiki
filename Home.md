@@ -35,7 +35,7 @@ samples, command-line compiler, IDE.
 
 ## Learning ELENA
 
-* [Programming in ELENA](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Programming-Cookbook)
+* [ELENA Cookbook](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Programming-Cookbook)
 
 ## ELENA 4.x Specification
 

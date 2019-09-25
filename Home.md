@@ -30,12 +30,12 @@ samples, command-line compiler, IDE.
 
 ## Getting started
 
-* [Getting started with ELENA](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Programming-Language-:-Getting-started)
+* [Getting started](https://github.com/ELENA-LANG/elena-lang/wiki/Getting-started-with-ELENA-Programming-Language)
 * [Basic Code Snippets](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Code-Snippets)
 
 ## Learning ELENA
 
-* [Programming in ELENA](https://github.com/ELENA-LANG/elena-lang/wiki/Programming-in-ELENA-:-Cookbook)
+* [Programming in ELENA](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Programming-Cookbook)
 
 ## ELENA 4.x Specification
 

@@ -3,8 +3,8 @@ Content
 
 + [Overview](#overview)
 + [Installing](#installing)
-+ [Language Elements](#language_elements)
-  + [Program Entry](#program_entry)
++ [Language Elements](#language-elements)
+  + [Program Entry](#program-entry)
 
 ## Overview
 A programming language is a mammoth task to develop and to learn. So encountering a new language you may ask: why another

@@ -22,6 +22,7 @@ To summarize all of the above, let's name some functions of ELENA:
   * Closures
   * Mixins
   * Type interfaces / conversions
+  * Class / code templates 
   * Script Engine
 
 ## Installing

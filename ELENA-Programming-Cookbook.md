@@ -3,6 +3,8 @@ Content
 
 + [Overview](#overview)
 + [Installing](#installing)
++ [Language Elements](#language_elements)
+  + [Program Entry](#program_entry)
 
 ## Overview
 A programming language is a mammoth task to develop and to learn. So encountering a new language you may ask: why another
@@ -36,3 +38,7 @@ To open, compile or debug the programs and libraries use ELENA GUI IDE (&lt;app 
 In ELENA IDE you may select **File->Open->Open Project** option and open an appropriate project file (*.prj). Then select **Project->Compile** option to compile the project, **Debug->Step Over** or **Debug->Step Into** to debug it or **Debug->Run** to execute the program.
 
 A number of tutorials with complete source code can be found [here](https://github.com/ELENA-LANG/tutorials)
+
+## Language Elements
+
+### Program Entry

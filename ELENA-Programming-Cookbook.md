@@ -43,7 +43,7 @@ A number of tutorials with complete source code can be found [here](https://gith
 
 We will start to learn ELENA by getting familiar with the basic program elements : programs, variables, classes, control flows.
 
-Any ELENA program consists of source files (with **.l** extension) and the main project file (with **.prj** extension). The project file contains the main information how the source files will be compiled and what will be the result of the compilation: a library or an executable. The simplest project type is console one. 
+Any ELENA program consists of source files (with **.l** extension) and the main project file (with **.prj** extension). The project file contains the main information how the source files will be compiled and what will be the result of the compilation: a library or an executable. The simplest project type is console one : it will generate a stand-alone console program.
 
 
 ### Program Entry

@@ -2,6 +2,7 @@ Content
 ========
 
 + [Overview](#overview)
++ [Installing](#installing)
 
 ## Overview
 A programming language is a mammoth task to develop and to learn. So encountering a new language you may ask: why another
@@ -23,4 +24,8 @@ To summarize all of the above, let's name some functions of ELENA:
   * Type interfaces / conversions
   * Script Engine
 
+## Installing
 
+The latest version of the language can be always found at [GitHub](https://github.com/ELENA-LANG/elena-lang/releases) or [Sourceforge](https://sourceforge.net/projects/elenalang/files/). 
+
+The simplest way to install the language is to use a setup. The zip files are provided as well. To install from them, just unzip all the files into a directory you want. You will need to add a path to BIN folder to system environment (e.g. <app root>\bin). The language requires Visual C++ Redistributable for VS 2017.

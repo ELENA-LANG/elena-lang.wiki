@@ -4,7 +4,6 @@ Table of Contents
 =================
 + [Description](#description)
 + [Getting started](#getting-started)
-+ [Learning the language](#learning-elena)
 + [ELENA 4.x Specification](#elena-4x-specification)
 + [Tutorials](#tutorials)
 
@@ -30,12 +29,8 @@ samples, command-line compiler, IDE.
 
 ## Getting started
 
-* [Getting started](https://github.com/ELENA-LANG/elena-lang/wiki/Getting-started-with-ELENA-Programming-Language)
+* [Programming in ELENA](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Programming-Cookbook)
 * [Basic Code Snippets](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Code-Snippets)
-
-## Learning ELENA
-
-* [ELENA Cookbook](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Programming-Cookbook)
 
 ## ELENA 4.x Specification
 

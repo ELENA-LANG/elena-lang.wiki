@@ -100,7 +100,7 @@ The declaration and assigning can be separated:
 
 If a variable is declared without an assignment, its value is **nil**.
 
-A variable type is optional in ELENA. If the type is not explicitly stated the variable is type-less (or more exactly an instance of the super class - **system'Object**). It means the type is not checked and any value can be assigned.
+A variable type is optional in ELENA. If the type is not explicitly stated the variable is type-less (or more exactly its type is **system'Object**, the super class). It means the type is not checked and any value can be assigned.
 
     public program()
     {

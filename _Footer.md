@@ -1,1 +1,1 @@
-![](https://user-images.githubusercontent.com/5677187/65411378-01e0ad00-dded-11e9-9255-8c8c4208ba44.jpg)
+![ELENA Programming Language](https://user-images.githubusercontent.com/5677187/65671163-0902f780-e047-11e9-9cb5-5aac7d6a5dcb.png)

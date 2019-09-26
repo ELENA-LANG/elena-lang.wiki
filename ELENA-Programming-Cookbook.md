@@ -59,18 +59,18 @@ A program entry is a main program code which is called at the program startup (a
 
 To create an entry point we have to declare a public function (or to put it more exactly - a singleton closure) with a name **program** and no arguments in the project root namespace (in the simplest case in any of the project source files). Writing a function is quite straightforward for anyone familiar with C-like languages:
 
-   public program()
-   {
-   }
+    public program()
+    {
+    }
 
 The code is written inside curly brackets. A statement has to be terminated with semicolon (except the last one, where the semicolon is optional). Typical code consists of method calls (a massage sending), operations or control-flow statements (code templates). In our case we will print a text on the system console using **console** symbol. The message argument is a string constant (enclosed in double quotes):
 
-   public program()
-   {
-      console.writeLine("Hello World!");
-   }
+    public program()
+    {
+       console.writeLine("Hello World!");
+    }
 
 The output will be:
 
-   Hello World! 
+    Hello World! 
 

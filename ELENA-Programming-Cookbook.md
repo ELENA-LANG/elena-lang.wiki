@@ -144,6 +144,15 @@ The value can be successfully converted if an appropriate conversion method is d
 
 In this case **system'IntNumber** class supports a conversion to **system'RealNumber** type.
 
+The variable type can be automatically deduced from its initializer using **auto** attribute:
+
+   auto r := 1.2r;
+
+the variable type, **system'RealNumber** (or real), is defined by the numeric literal - **1.2r**
+
 ### Numbers
 
-We will start to learn ELENA basic types with integers and floating-point numbers.
+Numbers are one of the most essential data types of a programming language. ELENA supports both integers and floating-point numbers. These are:
+
+Type | Signed? | Number of bits | Smallest value | Largest value
+---- | ------- | -------------- | -------------- | --------------

@@ -63,7 +63,7 @@ To create an entry point we have to declare a public function (or to put it more
     {
     }
 
-The code is written inside curly brackets. A statement has to be terminated with semicolon (except the last one, where the semicolon is optional). Typical code consists of method calls (a massage sending), operations or control-flow statements (code templates). In our case we will print a text on the system console using **console** symbol. The message argument is a string constant (enclosed in double quotes):
+The code is written inside curly brackets and consists of statements. A statement has to be terminated with semicolon (except the last one, where the semicolon is optional). Typical statement is a method calls (a massage sending), an operation or control-flow statement. In our case we will print a text on the system console using **console** symbol. The message argument is a string constant (enclosed in double quotes):
 
     public program()
     {

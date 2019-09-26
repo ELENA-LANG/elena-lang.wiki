@@ -4,7 +4,7 @@ Content
 + [Overview](#overview)
 + [Installing](#installing)
 + [Language Elements](#language-elements)
-  + [Program Entry](#program-entry)
+  + [Entry point](#entry-point)
 
 ## Overview
 A programming language is a mammoth task to develop and to learn. So encountering a new language you may ask: why another
@@ -41,7 +41,7 @@ A number of tutorials with complete source code can be found [here](https://gith
 
 ## Language Elements
 
-We will start to learn ELENA by getting familiar with the basic program elements : programs, variables, classes, control flows.
+We will start to learn ELENA by getting familiar with the basic program elements : programs, variables, symbol, classes, control flows.
 
 Any ELENA program consists of source files (with **.l** extension) and the main project file (with **.prj** extension). The project file contains the main information how the source files will be compiled and what will be the result of the compilation: a library or an executable. The simplest project type is console one : it will generate a stand-alone console program.
 
@@ -53,4 +53,6 @@ We have to choose the project type - console, enter the root namespace - example
 
 The project should contain at least one source file - **File->New->Source File**. After saving the project we are ready to write our first program.
 
-### Program Entry
+### Entry point
+
+A program entry is a main program code which is called at the program startup (after some preparations). When the last statement is executed the program is terminated. Any exception happens in the main code (or in nested one) will be handled by the system handler allowing graceful program exit.

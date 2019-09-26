@@ -102,9 +102,44 @@ If a variable is declared without an assignment, its value is **nil**.
 
 A variable type is optional in ELENA. If the type is not explicitly stated the variable is type-less (or more exactly its type is **system'Object**, the super class). It means the type is not checked and any value can be assigned.
 
-    public program()
-    {
         var v := "Hello";
         
         v := 3;
+
+In reality there are many situations when we do care about the variable types. So let's create a strong typed variable. The required type (a class name or alias) should be written before the variable name:
+
+        var string v := "Hello";
+
+where **string** is an alias of **system'String** class.
+
+**var** attribute in this case is optional and we could simplify the code:
+
+        string v := "Hello";
+
+The variable type restricts the possible values of the variable. The biggest difference with statically-typed languages that the type-check happens in **run-time**. So for example the following code can be compiled but will generate a run-time error:
+
+    public program()
+    {
+        string v := "Hello";
+        
+        v := 2
     }
+  
+and the output is:
+
+    system'IntNumber : Method #cast[0] not found
+    Call stack:
+    system'Exception#class.new[1]:exceptions.l(96)
+    system'MethodNotFoundException#class.new[1]:exceptions.l(1)
+    system'MethodNotFoundException#class.new[2]:exceptions.l(190)
+    system'$private'entry.#invoke[0]:win32_app.l(42)
+    mytest'program.#invoke[0]:test.l(6)
+    system'$private'entry.#invoke[0]:win32_app.l(37)
+    system'#startUp:win32_app.l(55)
+
+The value can be successfully converted if an appropriate conversion method is declared:
+
+    int n := 2;
+    real r := n;
+
+In this case **system'IntNumber** class supports a conversion to **system'RealNumber** type.

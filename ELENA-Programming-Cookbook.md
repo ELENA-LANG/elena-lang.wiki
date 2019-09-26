@@ -120,9 +120,8 @@ The variable type restricts the possible values of the variable. The biggest dif
 
     public program()
     {
-        string v := "Hello";
-        
-        v := 2
+        var o := 2;
+        string v := o;
     }
   
 and the output is:
@@ -139,7 +138,7 @@ and the output is:
 
 The value can be successfully converted if an appropriate conversion method is declared:
 
-    int n := 2;
-    real r := n;
+    var o := 2;
+    real r := o;
 
 In this case **system'IntNumber** class supports a conversion to **system'RealNumber** type.

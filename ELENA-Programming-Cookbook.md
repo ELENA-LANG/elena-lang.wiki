@@ -154,6 +154,18 @@ the variable type, **system'RealNumber** (or **real**), is defined by an assigne
 
 Numbers are one of the most essential data types of a programming language. ELENA supports both integers and floating-point numbers. These are:
 
-Type | Alias | Signed? | Number of bits | Smallest value | Largest value
----- | ----- | ------- | -------------- | -------------- | --------------
-system'ByteNumber | byte | No | 8 | 0 | 2^8 - 1
+**Integer Types:**
+
+Alias | Type | Signed? | Number of bits | Smallest value | Largest value
+----- | ---- | ------- | -------------- | -------------- | --------------
+byte | system'ByteNumber | No | 8 | 0 | 2^8 - 1
+short | system'ShortNumber | Yes | 16 | -2^15 | 2^15-1
+int | system'IntNumber | Yes | 32 | -2^31 | 2^31-1
+uint | system'UIntNumber | No | 32 | 0 | 2^32-1
+long | system'LongNumber | Yes | 64 | -2^63 | 2^63-1
+
+**Floating-point types:**
+
+Alias | Type | Number of bits
+----- | ---- | --------------
+real | system'RealNumber | 64  

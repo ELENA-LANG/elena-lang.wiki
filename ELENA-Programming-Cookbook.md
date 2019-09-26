@@ -5,6 +5,7 @@ Content
 + [Installing](#installing)
 + [Language Elements](#language-elements)
   + [Entry point](#entry-point)
+  + [Variables](#variables)
 
 ## Overview
 A programming language is a mammoth task to develop and to learn. So encountering a new language you may ask: why another
@@ -74,3 +75,27 @@ The output will be:
 
     Hello World! 
 
+### Variables
+
+A variable is a named place in the program memory (more exactly in the call stack) which contains a value. In the simplest case it is a reference to an object or null pointer - **nil** value. A variable name may be any UTF-8 symbols (except special ones, white-spaces; the leading character cannot be a digit) and is case-sensitive. There are no reserved keywords. Variables with duplicate names (declared in the same scope) are not allowed. 
+
+    public program()
+    {
+        var myFirstVariable := "Hello";
+        var Δ := 1;
+    }
+
+The declaration starts with an *attribute* **var**, the bound value are placed after an assigning operator (*NOTE: 
+assigning and equivalent operators are not the same in ELENA*). The value may be the result of the expression as well.
+
+The declaration and assigning can be separated:
+
+    public program()
+    {
+        var myFirstVariable;
+        myFirstVariable := "Hello";
+        var Δ := 1;
+        Δ := Δ + 1;
+    }
+
+If a variable is declared without an assignment, its value is **nil**.

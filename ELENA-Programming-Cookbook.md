@@ -77,7 +77,7 @@ The output will be:
 
 ### Variables
 
-A variable is a named place in the program memory (more exactly in the call stack) which contains a value. In the simplest case it is a reference to an object or null pointer - **nil** value. A variable name may be any UTF-8 symbols (except special ones, white-spaces; the leading character cannot be a digit) and is case-sensitive. There are no reserved keywords. Variables with duplicate names (declared in the same scope) are not allowed. 
+A variable is a named place in the program memory (more exactly in the call stack) which contains a value. In the simplest case it is a reference to an object or null pointer - **nil** value. A variable name may contain any UTF-8 symbols (except special ones, white-spaces; the leading character cannot be a digit) and is case-sensitive. There are no reserved keywords. Variables with duplicate names (declared in the same scope) are not allowed. 
 
     public program()
     {

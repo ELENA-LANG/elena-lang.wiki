@@ -6,6 +6,7 @@ Content
 + [Language Elements](#language-elements)
   + [Entry point](#entry-point)
   + [Variables](#variables)
+  + [Numbers](#numbers)
 
 ## Overview
 A programming language is a mammoth task to develop and to learn. So encountering a new language you may ask: why another
@@ -142,3 +143,7 @@ The value can be successfully converted if an appropriate conversion method is d
     real r := o;
 
 In this case **system'IntNumber** class supports a conversion to **system'RealNumber** type.
+
+### Numbers
+
+We will start to learn ELENA basic types with integers and floating-point numbers.

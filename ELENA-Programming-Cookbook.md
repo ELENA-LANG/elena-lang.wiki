@@ -7,6 +7,7 @@ Content
   + [Entry point](#entry-point)
   + [Variables](#variables)
   + [Numbers](#numbers)
+  + [Mathematical Operations and Elementary Functions](#mathematical-operations-and-elementary-functions)
 
 ## Overview
 A programming language is a mammoth task to develop and to learn. So encountering a new language you may ask: why another

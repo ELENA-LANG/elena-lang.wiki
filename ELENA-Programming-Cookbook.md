@@ -169,3 +169,52 @@ long | system'LongNumber | Yes | 64 | -2^63 | 2^63-1
 Alias | Type | Number of bits
 ----- | ---- | --------------
 real | system'RealNumber | 64  
+
+Numbers are primitive built-in types. They could be stored directly in the program memory or used as immediate values (numeric literals). Arithmetic and relational operations are natively supported. Nevertheless, thanks to just-in-time boxing they can be used as normal objects without paying much attention:
+
+    import extensions;
+
+    public program()
+    {
+       int n := 2;
+       console.printLine(n);
+    }
+
+The result is    
+
+    2
+
+In the code above the first operation is done directly (copying immediate value into the memory) and the second one uses a boxed value (boxing a number into **system'IntNumber** object and passing it to an extension method **extensions'outputOp.printLine[]**). The appropriate types are called primitive wrappers. When it is required the wrapper value can be unboxed back into the memory.
+
+**Numeric literals**
+
+ELENA supports the following numeric literals:
+
+       int  n1  := 2;             // a 32bit integer literals
+       int  n2 := -23; 
+       uint x  := 0Fh;            // an unsigned 32bit hexadecimal integer        
+       long l1 := 1234567890123l; // a 64bit integer literals
+       long l2 := -23354436l345l;
+       real r1 := 23.2r;          // a floating-point literals
+       real r2 := 1.2e+11r;
+    
+**Numeric conversions**
+
+Numbers can be implicitly converted into each other. We may assign an integer to a long integer or a floating-point number. But the opposite is not always possible.
+
+        long l := 123l;
+        real r := 123.0r;
+        
+        int n1 := l; // works
+        int n2 := r; // fails        
+
+For unsigned, short or byte integers, both conversions are possible with a loss of information in some cases.
+
+        uint x := 0FFFFFFFEh;
+        int  n := 300;
+        
+        short s := n; // works
+        byte  b := n; // works, but the value is 44
+        int  sn := x; // works, but the value is -2 
+
+

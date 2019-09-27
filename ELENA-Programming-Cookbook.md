@@ -217,4 +217,5 @@ For unsigned, short or byte integers, both conversions are possible with a loss 
         byte  b := n; // works, but the value is 44
         int  sn := x; // works, but the value is -2 
 
+### Mathematical Operations and Elementary Functions
 

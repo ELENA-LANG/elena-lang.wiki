@@ -7,7 +7,7 @@ Content
   + [Entry point](#entry-point)
   + [Variables](#variables)
   + [Numbers](#numbers)
-  + [Mathematical Operations and Elementary Functions](#mathematical-operations-and-elementary-functions)
+  + [Mathematical Operations and Functions](#mathematical-operations-and-functions)
 
 ## Overview
 A programming language is a mammoth task to develop and to learn. So encountering a new language you may ask: why another
@@ -218,5 +218,5 @@ For unsigned, short or byte integers, both conversions are possible with a loss 
         byte  b := n; // works, but the value is 44
         int  sn := x; // works, but the value is -2 
 
-### Mathematical Operations and Elementary Functions
+### Mathematical Operations and Functions
 

@@ -2,12 +2,12 @@ Welcome to the ELENA wiki!
 
 Table of Contents
 =================
-+ [Description](#description)
-+ [Getting started](#getting-started)
++ [About](#about)
++ [Documentation](#documentation)
 + [ELENA 4.x Specification](#elena-4x-specification)
 + [Tutorials](#tutorials)
 
-## Description
+## About
 
 ELENA is a general-purpose, object-oriented, polymorphic language with late binding.
 
@@ -27,9 +27,9 @@ ELENA is a general-purpose, object-oriented, polymorphic language with late bind
 The project includes ELENA documentation, standard library source code, 
 samples, command-line compiler, IDE.
 
-## Getting started
+## Documentation
 
-* [Programming in ELENA](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Programming-Cookbook)
+* [ELENA Programming Manual](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Programming-Manual)
 * [Basic Code Snippets](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Code-Snippets)
 
 ## ELENA 4.x Specification

@@ -225,3 +225,31 @@ ELENA provides a basic set of operations with primitives. It is easily extended 
 #### Arithmetic Operators
 
 The following arithmetic operators are supported on all primitive numeric types:
+
+Expression | Name  
+---------- | ---- 
+x + y | Addition operator
+x - y | Subtraction operator
+x * y | Multiplication operator
+x / y | Division operator
+
+The operands maybe of different types. The result of the arithmetic operation, in this case, is the biggest operand type. E.g. when we sum an integer and a floating-point numbers the result is floating-point. The division of two integer types are always an integer. If one of the operands is a floating-point number the division is floating point one. 
+
+    console
+       .writeLine(3*4)
+       .writeLine(3*4.0r)
+       .writeLine(5/2)
+       .writeLine(5.0r/2);
+
+The result is:
+
+    12
+    12.0
+    2
+    2.5
+
+Several operation can be used together:
+
+     console.writeLine(1+2*3.5r-3l/2);
+ 
+#### Bitwise Operators

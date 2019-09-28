@@ -155,7 +155,7 @@ the variable type, **system'RealNumber** (or **real**), is defined by an assigne
 
 Numbers are one of the most essential data types of a programming language. ELENA supports both integers and floating-point numbers. These are:
 
-**Integer Types:**
+#### Integer Types
 
 Alias | Type | Signed? | Number of bits | Smallest value | Largest value
 ----- | ---- | ------- | -------------- | -------------- | --------------
@@ -165,7 +165,7 @@ int | system'IntNumber | Yes | 32 | -2^31 | 2^31-1
 uint | system'UIntNumber | No | 32 | 0 | 2^32-1
 long | system'LongNumber | Yes | 64 | -2^63 | 2^63-1
 
-**Floating-point types:**
+#### Floating-point types
 
 Alias | Type | Number of bits
 ----- | ---- | --------------
@@ -187,7 +187,7 @@ The result is
 
 In the code above the first operation is done directly (copying immediate value into the memory) and the second one uses a boxed value (boxing a number into **system'IntNumber** object and passing it to an extension method **extensions'outputOp.printLine[]**). The appropriate types are called primitive wrappers. When it is required the wrapper value can be unboxed back into the memory.
 
-**Numeric literals**
+#### Numeric literals
 
 ELENA supports the following numeric literals:
 
@@ -199,7 +199,7 @@ ELENA supports the following numeric literals:
        real r1 := 23.2r;          // a floating-point literals
        real r2 := 1.2e+11r;
     
-**Numeric conversions**
+#### Numeric conversions
 
 Numbers can be implicitly converted into each other. We may assign an integer to a long integer or a floating-point number. But the opposite is not always possible.
 
@@ -220,3 +220,8 @@ For unsigned, short or byte integers, both conversions are possible with a loss 
 
 ### Mathematical Operations and Functions
 
+ELENA provides a basic set of operations with primitives. It is easily extended with a help of methods declared in appropriate classes and extensions.
+
+#### Arithmetic Operators
+
+The following arithmetic operators are supported on all primitive numeric types:

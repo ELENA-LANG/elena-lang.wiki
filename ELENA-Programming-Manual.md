@@ -335,4 +335,17 @@ The results are:
     true
     false
 
-#### Operator Precedence and Associativity
+#### Operator Precedence
+
+Operators are ordered in the following manner, from highest precedence to lowest:
+
+Category | Operators
+-------- | ---------
+Multiplication | *, /, $shl, $shr
+Addition | +, -
+Comparisons | ==, !=, <, >, <=, >=
+Bitwise | &&, ||, ^^
+
+#### Numerical Conversions
+
+Numbers can be converted using either implicit or explicit conversions. Implicit conversion is done automatically but part of the information can be lost. Explicit conversions check if the value will be overflown and generate exceptions.

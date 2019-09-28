@@ -349,3 +349,47 @@ Bitwise | &&, ||, ^^
 #### Numerical Conversions
 
 Numbers can be converted using either implicit or explicit conversions. Implicit conversion is done automatically but part of the information can be lost. Explicit conversions check if the value will be overflown and generate exceptions.
+
+The recommended way is to use conversion extension methods declared in **extensions** module
+
+Method Name | Description
+----------- | -----------
+toByte()    | converts the target to system'ByteNumber type
+toShort()   | converts the target to system'ShortNumber type
+toInt()     | converts the target to system'IntNumber type
+toUInt()    | converts the target to system'UIntNumber type
+toLong()    | converts the target to system'LongNumber type
+toReal()    | converts the target to system'RealNumber type
+
+Here several examples:
+
+    import extensions;
+    
+    public program()
+    {
+        int n := 3;
+        
+        byte  b := n.toByte();
+        short s := n.toShort();
+        long  l := n.toLong();
+        real  r := n.toReal();  
+    }
+
+If a conversion leads to an overflow an exception is generated:
+
+    int n := 300;
+    
+    byte  b := n.toByte();
+
+The output will be:
+
+    An index is out of range
+    Call stack:
+    system'Exception#class.new[1]:exceptions.l(96)
+    system'OutOfRangeException#class.new[1]:exceptions.l(126)
+    system'OutOfRangeException#class.new[0]:exceptions.l(126)
+    extensions'convertorOp.auto#toByte[1]:convertors.l(383)
+    mytest'program.#invoke[0]:test.l(16)
+    system'$private'entry.#invoke[0]:win32_app.l(37)
+    system'#startUp:win32_app.l(55)
+

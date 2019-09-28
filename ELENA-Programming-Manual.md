@@ -253,3 +253,31 @@ Several operation can be used together:
      console.writeLine(1+2*3.5r-3l/2);
  
 #### Bitwise Operators
+
+Bitwise operators are supported only by integer numbers.
+
+Expression | Name  
+---------- | ---- 
+x && y | bitwise **and** operator
+x || y | bitwise **or** operator
+x ^^ y | bitwise **xor** operator
+x $shl y | bitwise  shift left
+x $shr y | bitwise  shift right
+
+Similar the different integer types can be used and the result is the biggest operand type.
+
+    console
+       .writeLine(4&&2)
+       .writeLine(3||10000000000l)
+       .writeLine(5^^3)
+       .writeLine(5 $shl 2)
+       .writeLine(5 $shr 1);
+
+The result is:
+
+    0
+    10000000003
+    6
+    20
+    2
+

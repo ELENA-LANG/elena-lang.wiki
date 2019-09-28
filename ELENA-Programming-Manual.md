@@ -261,8 +261,8 @@ Expression | Name
 x && y | bitwise **and** operator
 x || y | bitwise **or** operator
 x ^^ y | bitwise **xor** operator
-x $shl y | bitwise  shift left
-x $shr y | bitwise  shift right
+x $shl y | bitwise shift left operator
+x $shr y | bitwise shift right operator
 
 Similar the different integer types can be used and the result is the biggest operand type.
 
@@ -281,3 +281,58 @@ The result is:
     20
     2
 
+#### Assignment Operators
+
+There are four arithmetic assignment operators to simplify the operations with the left hand operands:
+
+Expression | Name  
+---------- | ---- 
+x += y | add and assign operator
+x -= y | subtract and assign operator
+x *= y | multiply and assign operator
+x /= y | divide and assign operator
+
+For example
+
+    x += y
+
+is a shorthand for
+ 
+    x := x + y
+
+The left-hand operator should always be a variable.
+
+#### Numeric Comparisons
+
+Standard comparison operations are defined for all the primitive numeric types:
+
+Expression | Name  
+---------- | ---- 
+x == y | equality
+x != y | inequality
+x < y | less than
+x > y | greater than
+x <= y | less than or equal to
+x >= y | greater than or equal to
+
+The result of a comparison is Boolean values : **true** or **false**.
+
+    import extensions;
+      
+    public program()
+    {
+        console
+           .printLine(2.0r == 2)
+           .printLine(2 == 3)
+           .printLine(2 < 3)       
+           .printLine(2 > 3)
+    }
+
+The results are:
+
+    true
+    false
+    true
+    false
+
+#### Operator Precedence and Associativity

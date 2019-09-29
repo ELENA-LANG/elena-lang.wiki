@@ -233,7 +233,7 @@ x - y | Subtraction operator
 x * y | Multiplication operator
 x / y | Division operator
 
-The operands maybe of different types. The result of the arithmetic operation, in this case, is the biggest operand type. E.g. when we sum an integer and a floating-point numbers the result is floating-point. The division of two integer types are always an integer. If one of the operands is a floating-point number the division is floating point one. 
+The operands maybe of different types. The result of the arithmetic operation, in this case, is the biggest operand type (byte < short < int < long < real). E.g. when we sum an integer and a floating-point numbers the result is floating-point. The division of two integer types are always an integer. If one of the operands is a floating-point number the division is floating point one. 
 
     console
        .writeLine(3*4)

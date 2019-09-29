@@ -259,7 +259,7 @@ Bitwise operators are supported only by integer numbers.
 Expression | Name  
 ---------- | ---- 
 x && y | bitwise **and** operator
-x || y | bitwise **or** operator
+x \|\| y | bitwise **or** operator
 x ^^ y | bitwise **xor** operator
 x $shl y | bitwise shift left operator
 x $shr y | bitwise shift right operator

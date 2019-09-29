@@ -344,7 +344,7 @@ Category | Operators
 Multiplication | *, /, $shl, $shr
 Addition | +, -
 Comparisons | ==, !=, <, >, <=, >=
-Bitwise | &&, ||, ^^
+Bitwise | &&, \|\|, ^^
 
 #### Numerical Conversions
 

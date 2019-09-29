@@ -407,5 +407,5 @@ When a floating-point number is converted to integer one, the fraction part is t
 
 The output is:
 
-   2
-   3
+    2
+    3

@@ -300,7 +300,7 @@ is a shorthand for
  
     x := x + y
 
-The left-hand operator should always be a variable.
+The left-hand operand should always be a variable.
 
 #### Numeric Comparisons
 

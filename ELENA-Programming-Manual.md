@@ -393,3 +393,19 @@ The output will be:
     system'$private'entry.#invoke[0]:win32_app.l(37)
     system'#startUp:win32_app.l(55)
 
+When a floating-point number is converted to integer one, the fraction part is trimmed. Otherwise rounding routines should be used:
+
+    import extensions;
+    import system'math;
+         
+    public program()
+    {
+        console
+           .printLine(2.8r.toInt())
+           .printLine (2.8r.RoundedInt)
+    }
+
+The output is:
+
+   2
+   3

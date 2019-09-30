@@ -233,7 +233,7 @@ x - y | Subtraction operator
 x * y | Multiplication operator
 x / y | Division operator
 
-The operands maybe of different types. The result of the arithmetic operation, in this case, is the biggest operand type (byte < short < int < long < real). E.g. when we sum an integer and a floating-point numbers the result is floating-point. The division of two integer types are always an integer. If one of the operands is a floating-point number the division is floating point one. 
+The operands may be of different types. The result of the arithmetic operation, in this case, is the biggest operand type (byte < short < int < long < real). E.g. when we sum an integer and a floating-point numbers the result is floating-point. The division of two integer types are always an integer. If one of the operands is a floating-point number the division is floating point one. 
 
     console
        .writeLine(3*4)
@@ -348,7 +348,7 @@ Bitwise | &&, \|\|, ^^
 
 #### Numerical Conversions
 
-Numbers can be converted using either implicit or explicit conversions. Implicit conversion is done automatically but part of the information can be lost. Explicit conversions check if the value will be overflown and generate exceptions.
+Numbers can be converted using either implicit or explicit conversions. Implicit conversion is done automatically but part of the information may be lost. Explicit conversions check if the value will be overflown and generate exceptions.
 
 The recommended way is to use conversion extension methods declared in **extensions** module
 
@@ -395,4 +395,4 @@ The output will be:
 
 #### Methods and functions
 
-The representative classes greatly extends a set of primitive operations. The functionality is declared either in the proper class or in one of its extensions. For convenience it could be called with functions  
+The representative classes greatly extends a set of primitive operations. The functionality is declared either in the proper class or in one of its extensions. For convenience the functions can be used as well.

@@ -392,3 +392,7 @@ The output will be:
     mytest'program.#invoke[0]:test.l(16)
     system'$private'entry.#invoke[0]:win32_app.l(37)
     system'#startUp:win32_app.l(55)
+
+#### Methods and functions
+
+The representative classes greatly extends a set of primitive operations. The functionality is declared either in the proper class or in one of its extensions. For convenience it could be called with functions  

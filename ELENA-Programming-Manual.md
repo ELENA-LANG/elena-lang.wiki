@@ -599,7 +599,7 @@ The result is:
     cos(π/3) = 0.5
     tan(π/3) = 1.732050807569
 
-**Converting to Converting to radians, degrees**
+**Converting to radians, degrees**
 
 Method | Description
 ------ | -----------

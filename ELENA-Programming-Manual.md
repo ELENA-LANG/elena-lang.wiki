@@ -594,6 +594,14 @@ Similar both extension methods and functions can be used:
 
 The result is:
 
-sin(π/3) = 0.8660254037844
-cos(π/3) = 0.5
-tan(π/3) = 1.732050807569
+    sin(π/3) = 0.8660254037844
+    cos(π/3) = 0.5
+    tan(π/3) = 1.732050807569
+
+**Converting to Converting to radians, degrees**
+
+Method | Description
+------ | -----------
+Radian | Converts to radians
+Degree | Converts to degree
+

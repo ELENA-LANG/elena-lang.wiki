@@ -8,6 +8,7 @@ Content
   + [Variables](#variables)
   + [Numbers](#numbers)
   + [Mathematical Operations and Functions](#mathematical-operations-and-functions)
+  + [Strings](#strings)
 
 ## Overview
 A programming language is a mammoth task to develop and to learn. So encountering a new language you may ask: why another
@@ -605,3 +606,4 @@ Method | Description
 Radian | Converts to radians
 Degree | Converts to degree
 
+### Strings

@@ -613,7 +613,7 @@ Degree | Converts to degree
     string stringConstant := "Привет Мир"; // UTF-8 encoded constant
     wide wideConstant   := "你好世界"w;     // UTF-16 encoded constant
 
-A string can be considered as read-only collection of **system'CharValue** classes each representing UTF-32 symbol. Because the text is encoded either with UTF-8 and UTF-16 the character may be encoded with more than one element in this collection. When our text is plain ASCII it makes no difference. But for example Russian (for system'String) or Chinese (for system'WideString) it requires some additional actions.
+A string can be considered as a read-only collection of **system'CharValue** classes each representing UTF-32 symbol. Because the text is encoded either with UTF-8 and UTF-16 the character may be encoded with more than one element in this collection. When our text is plain ASCII it makes no difference. But for example Russian (for system'String) or Chinese (for system'WideString) it requires some additional actions.
 
 Let's print a first, second and the last characters of the given string. As it was said above for the plain English text, it is quite staight-forward. A string is a collection and we may use an array operator to access each its element. The index of the first element is 0.
 

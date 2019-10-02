@@ -608,7 +608,9 @@ Degree | Converts to degree
 
 ### Strings
 
-**String** is a sequence of characters representing some text information. The way how to interpret these characters depends on the text encoding. ELENA supports both UTF-8 (**system'String**, or **string** alias) and UTF-16  (**system'WideString**,or **wide** alias) encoded strings. The string literal constants are enclosed in double quotes:
+**String** is a sequence of characters representing some text information. The way how to interpret these characters depends on the text encoding. ELENA supports both UTF-8 (**system'String**, or **string** alias) and UTF-16  (**system'WideString**,or **wide** alias) encoded strings. 
+
+The string literal constants are enclosed in double quotes:
 
     string stringConstant := "Привет Мир"; // UTF-8 encoded constant
     wide wideConstant   := "你好世界"w;     // UTF-16 encoded constant
@@ -655,9 +657,9 @@ There error is raised for the second element:
     system'$private'entry.#invoke[0]:win32_app.l(37)
     system'#startUp:win32_app.l(55)
 
-Why? Because in UTF-8 a russian character is encoded with two bytes (two elements of String collection).
+Why? Because in UTF-8, a russian character is encoded with two bytes (two elements of String collection). It means that the second character must be read from third rather then second position (the first character takes two bytes to be encoded in UTF-8).
 
-We may actually fix the problem using UTF-16:
+We may actually fix the problem using UTF-16. Now every symbol is encoded in corresponding collection elements.
 
     auto s := "Привет"w;    
     

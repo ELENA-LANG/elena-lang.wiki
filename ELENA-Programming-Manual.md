@@ -625,7 +625,7 @@ Let's print a first, second and the last characters of the given string. As it w
         
         console.printLine(s[0]); // printing the first element
         console.printLine(s[1]); // printing the second element
-        console.printLine(s[s.Length - 1]); // printing the second element
+        console.printLine(s[s.Length - 1]); // printing the last element
     }
 
 The output is:
@@ -640,7 +640,7 @@ Let's try it with Russian word:
     
     console.printLine(s[0]); // printing the first element
     console.printLine(s[1]); // printing the second element
-    console.printLine(s[s.Length - 1]); // printing the second element
+    console.printLine(s[s.Length - 1]); // printing the last element
 
 There error is raised for the second element:
 
@@ -663,7 +663,7 @@ We may actually fix the problem using UTF-16:
     
     console.printLine(s[0]); // printing the first element
     console.printLine(s[1]); // printing the second element
-    console.printLine(s[s.Length - 1]); // printing the second element
+    console.printLine(s[s.Length - 1]); // printing the last element
 
 And the output is:
 
@@ -677,7 +677,7 @@ But for the Chinese word it will not work:
     
     console.printLine(s[0]); // printing the first element
     console.printLine(s[1]); // printing the second element
-    console.printLine(s[s.Length - 1]); // printing the second element
+    console.printLine(s[s.Length - 1]); // printing the last element
 
 
 

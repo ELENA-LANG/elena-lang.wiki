@@ -691,6 +691,16 @@ We may use a character **Length** (for string) or **WideLength** (for wide) prop
     console.printLine(s2[0]);            // printing the first element of UTF-16 string
     console.printLine(s2[s2[0].WideLength]); // printing the second element of UTF-16 string
 
+We may simplify the task by using enumerators.
+
+    auto s := "Привет";    
+    auto it := s.enumerator();
+
+    it.next();                   // going to the first element
+    console.printLine(it.get()); // printing the current element  
+    it.next();                   // going to the second element
+    console.printLine(it.get()); // printing the second element  
+
 To read the last one we have go to the end one by one. Instead we may use an extension method **LastMember** declared in system'routines module:
 
     import extensions;
@@ -699,12 +709,11 @@ To read the last one we have go to the end one by one. Instead we may use an ext
     public program()
     {
         auto s1 := "Привет";    
-        auto s2 := "你好世界"w;    
         
         console.printLine(s1.LastMember);
-        console.printLine(s2.LastMember);    
     }
 
+Similar the enumerator and extension method can be used with **WideString**.
 
 
 

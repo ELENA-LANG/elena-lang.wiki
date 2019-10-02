@@ -607,3 +607,5 @@ Radian | Converts to radians
 Degree | Converts to degree
 
 ### Strings
+
+**String** is a sequence of characters representing some text information. The way how to interpret these characters depends on the text encoding. ELENA supports both UTF-8 and UTF-16 encoded strings. 

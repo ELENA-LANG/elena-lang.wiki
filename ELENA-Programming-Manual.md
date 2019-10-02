@@ -617,7 +617,7 @@ The string literal constants are enclosed in double quotes:
 
 A string can be considered as a read-only collection of **system'CharValue** classes each representing UTF-32 symbol. Because the text is encoded either with UTF-8 and UTF-16 the character may be encoded with more than one element in this collection. When our text is plain ASCII it makes no difference. But for example Russian (for system'String) or Chinese (for system'WideString) it requires some additional actions.
 
-Let's print a first, second and the last characters of the given string. As it was said above for the plain English text, it is quite staight-forward. A string is a collection and we may use an array operator to access each its element. The index of the first element is 0.
+Let's print a first, second and the last characters of the given string. As it was said above for the plain English text, it is quite straight-forward. A string is a collection and we may use an array operator to access each its element. The index of the first element is 0.
 
     import extensions;
     
@@ -657,7 +657,7 @@ There error is raised for the second element:
     system'$private'entry.#invoke[0]:win32_app.l(37)
     system'#startUp:win32_app.l(55)
 
-Why? Because in UTF-8, a russian character is encoded with two bytes (two elements of String collection). It means that the second character must be read from third rather then second position (the first character takes two bytes to be encoded in UTF-8).
+Why? Because in UTF-8 a russian character is encoded with two bytes (two elements of String collection). It means that the second character must be read from third rather then second position (the first character takes two bytes to be encoded in UTF-8).
 
 We may actually fix the problem using UTF-16. Now every symbol is encoded in corresponding collection elements.
 
@@ -680,6 +680,33 @@ But for the Chinese word it will not work:
     console.printLine(s[0]); // printing the first element
     console.printLine(s[1]); // printing the second element
     console.printLine(s[s.Length - 1]); // printing the last element
+
+We may use a character **Length** (for string) or **WideLength** (for wide) properties to correctly read the next one:
+
+    auto s1 := "Привет";    
+    auto s2 := "你好世界"w;    
+    
+    console.printLine(s1[0]);            // printing the first element of UTF-8 string
+    console.printLine(s1[s1[0].Length]); // printing the second element of UTF-8 string
+    console.printLine(s2[0]);            // printing the first element of UTF-16 string
+    console.printLine(s2[s2[0].WideLength]); // printing the second element of UTF-16 string
+
+To read the last one we have go to the end one by one. Instead we may use an extension method **LastMember** declared in system'routines module:
+
+    import extensions;
+    import system'routines;
+ 
+    public program()
+    {
+        auto s1 := "Привет";    
+        auto s2 := "你好世界"w;    
+        
+        console.printLine(s1.LastMember);
+        console.printLine(s2.LastMember);    
+    }
+
+
+
 
 
 

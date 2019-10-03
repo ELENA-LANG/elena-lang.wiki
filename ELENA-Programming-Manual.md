@@ -610,14 +610,48 @@ Degree | Converts to degree
 
 **String** is a sequence of characters representing some text information. The way how to interpret these characters depends on the text encoding. ELENA supports both UTF-8 (**system'String**, or **string** alias) and UTF-16  (**system'WideString**,or **wide** alias) encoded strings. 
 
+Strings are immutable. To modify its content a new string should be created.
+
+A string can be considered as a partial array of UTF-32 characters. It means that for some indexes no character can be returned (an exception will be generated). The reason is UTF-8 / 16 encoding (the character may take more more than one element in the array). When our text is plain ASCII it makes no difference. But for example Russian (for a string) or Chinese (for a wide string) we have to take this feature into account.
+
+#### Characters
+
+A character value is a 32-bit primitive value represented by **system'CharValue** class (char alias). It can be converted into a 32 bit integer number and vice versa. It supports comparison operations both with another characters and with numbers.
+
+    import extensions;
+     
+    public program()
+    {
+        auto s := "♥♦♣♠";    
+        
+        char ch := s[0];
+        int  code := ch.toInt();
+        
+        console.printLine(ch);
+        console.printLine(code);
+        console.printLine(ch == code);
+    }
+
+The result is:
+
+    ♥
+    9829
+    true
+
+ELENA supports character literal constant as well:
+
+    console.printLine($9829); // character literal constant
+
+#### Basic string operations
+
 The string literal constants are enclosed in double quotes:
 
     string stringConstant := "Привет Мир"; // UTF-8 encoded constant
     wide wideConstant   := "你好世界"w;     // UTF-16 encoded constant
 
-A string can be considered as a read-only collection of UTF-32 characters. Because the text is encoded either with UTF-8 or UTF-16 the character may be encoded with more than one element in this collection. When our text is plain ASCII it makes no difference. But for example Russian (for a string) or Chinese (for a wide string) we have to take this feature into account.
+If you want to extract a character from a string, you index into it using an array operator. The index of the first element is 0.
 
-Let's print a first, second and the last characters of the given string. As it was said above for the plain English text, it is quite straight-forward. A string is a collection and we may use an array operator to access each its element. The index of the first element is 0.
+Let's print a first, second and the last characters of the given string. As it was said above for the plain English text, it is quite straight-forward:
 
     import extensions;
     
@@ -657,9 +691,9 @@ There error is raised for the second element:
     system'$private'entry.#invoke[0]:win32_app.l(37)
     system'#startUp:win32_app.l(55)
 
-Why? Because in UTF-8 a russian character is encoded with two bytes (two elements of String collection). It means that the second character must be read from third rather then second position (the first character takes two bytes to be encoded in UTF-8).
+Why? Because in UTF-8 a russian character is encoded with two bytes (two elements of String array). It means that the second character must be read from third, and not from the second position.
 
-We may actually fix the problem using UTF-16. Now every symbol is encoded in only one collection element.
+We may actually fix the problem using UTF-16. Now every symbol is encoded in only one array element.
 
     auto s := "Привет"w;    
     
@@ -694,7 +728,7 @@ We may use a character **Length** (for string) or **WideLength** (for wide) prop
 We may simplify the task by using enumerators.
 
     auto s := "Привет";    
-    auto it := s.enumerator();
+    auto it := s.enumerator();   // creating a string enumerator
 
     it.next();                   // going to the first element
     console.printLine(it.get()); // printing the current element  
@@ -713,34 +747,8 @@ To read the last one we have go to the end one by one. Instead we may use an ext
         console.printLine(s1.LastMember);
     }
 
-#### Characters
+The output is
 
-A character value is a 32-bit primitive value represented by **system'CharValue** class (char alias). It can be converted into a 32 bit integer number and vice versa. It supports comparison operations both with another characters and with numbers.
+    т
 
-    import extensions;
-     
-    public program()
-    {
-        auto s := "♥♦♣♠";    
-        
-        char ch := s[0];
-        int  code := ch.toInt();
-        
-        console.printLine(ch);
-        console.printLine(code);
-        console.printLine(ch == code);
-    }
-
-The result is:
-
-    ♥
-    9829
-    true
-
-ELENA supports character literal constant as well:
-
-    console.printLine($9829); // character literal constant
-
-#### Basic string operations
-
-
+#### Concatenation

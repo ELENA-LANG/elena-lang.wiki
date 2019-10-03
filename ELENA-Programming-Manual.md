@@ -646,7 +646,7 @@ which will be printed like this:
 
     ♥
 
-#### Basic string operations
+#### String literals
 
 The string literals are enclosed in double quotes:
 

@@ -653,6 +653,26 @@ The string literals are enclosed in double quotes:
     string stringConstant := "Привет Мир"; // UTF-8 encoded constant
     wide wideConstant   := "你好世界"w;     // UTF-16 encoded constant
 
+If the string itself contains double quote it should be doubled:
+
+    console.printLine("The string may contain a symbol """);
+
+The output is:
+
+    The string may contain a symbol "
+
+Multi-line string is supported as well:
+
+    console.printLine("This is a string with
+    two lines");
+
+The result:
+
+    This is a string with
+    two lines
+
+#### Reading string content
+
 If you want to extract a character from a string, you index into it using an array operator. The index of the first element is 0.
 
 Let's print a first, second and the last characters of the given string. As it was said above for the plain English text, it is quite straight-forward:

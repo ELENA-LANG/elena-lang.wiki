@@ -640,7 +640,7 @@ The result is:
 
 ELENA supports character literal constant as well:
 
-    console.printLine($9829); // character literal constant
+    console.printLine($9829); // character literal
 
 which will be printed like this:
 
@@ -648,7 +648,7 @@ which will be printed like this:
 
 #### Basic string operations
 
-The string literal constants are enclosed in double quotes:
+The string literals are enclosed in double quotes:
 
     string stringConstant := "Привет Мир"; // UTF-8 encoded constant
     wide wideConstant   := "你好世界"w;     // UTF-16 encoded constant

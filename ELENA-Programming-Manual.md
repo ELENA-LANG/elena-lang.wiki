@@ -711,25 +711,17 @@ And the output is:
     р
     т
 
-But for the Chinese word it will not work:
+But for the Chinese word it will not work.
 
-    auto s := "你好世界"w;    
-    
-    console.printLine(s[0]); // printing the first element
-    console.printLine(s[1]); // printing the second element
-    console.printLine(s[s.Length - 1]); // printing the last element
-
-We may use a character **Length** (for string) or **WideLength** (for wide) properties to correctly read the next one:
+To correctly read the next character, we have to use a character **Length** (for strings) or **WideLength** (for wide strings) properties:
 
     auto s1 := "Привет";    
     auto s2 := "你好世界"w;    
     
-    console.printLine(s1[0]);            // printing the first element of UTF-8 string
-    console.printLine(s1[s1[0].Length]); // printing the second element of UTF-8 string
-    console.printLine(s2[0]);            // printing the first element of UTF-16 string
+    console.printLine(s1[s1[0].Length]);     // printing the second element of UTF-8 string
     console.printLine(s2[s2[0].WideLength]); // printing the second element of UTF-16 string
 
-We may simplify the task by using enumerators.
+Enumerators can be used to simplify the task:
 
     auto s := "Привет";    
     auto it := s.enumerator();   // creating a string enumerator
@@ -737,9 +729,14 @@ We may simplify the task by using enumerators.
     it.next();                   // going to the first element
     console.printLine(it.get()); // printing the current element  
     it.next();                   // going to the second element
-    console.printLine(it.get()); // printing the second element  
+    console.printLine(it.get()); // printing the current element  
 
-To read the last one we have go to the end one by one. Instead we may use an extension method **LastMember** declared in system'routines module:
+The output as expected:
+
+    П
+    р
+
+To read the last one we have go to the end one by one. Instead let's use an extension method **LastMember** declared in **system'routines** module:
 
     import extensions;
     import system'routines;

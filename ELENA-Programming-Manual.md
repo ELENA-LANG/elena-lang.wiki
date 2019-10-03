@@ -615,7 +615,7 @@ The string literal constants are enclosed in double quotes:
     string stringConstant := "Привет Мир"; // UTF-8 encoded constant
     wide wideConstant   := "你好世界"w;     // UTF-16 encoded constant
 
-A string can be considered as a read-only collection of **system'CharValue** classes each representing UTF-32 symbol. Because the text is encoded either with UTF-8 and UTF-16 the character may be encoded with more than one element in this collection. When our text is plain ASCII it makes no difference. But for example Russian (for system'String) or Chinese (for system'WideString) it requires some additional actions.
+A string can be considered as a read-only collection of UTF-32 characters. Because the text is encoded either with UTF-8 or UTF-16 the character may be encoded with more than one element in this collection. When our text is plain ASCII it makes no difference. But for example Russian (for a string) or Chinese (for a wide string) we have to take this feature into account.
 
 Let's print a first, second and the last characters of the given string. As it was said above for the plain English text, it is quite straight-forward. A string is a collection and we may use an array operator to access each its element. The index of the first element is 0.
 
@@ -659,7 +659,7 @@ There error is raised for the second element:
 
 Why? Because in UTF-8 a russian character is encoded with two bytes (two elements of String collection). It means that the second character must be read from third rather then second position (the first character takes two bytes to be encoded in UTF-8).
 
-We may actually fix the problem using UTF-16. Now every symbol is encoded in corresponding collection elements.
+We may actually fix the problem using UTF-16. Now every symbol is encoded in only one collection element.
 
     auto s := "Привет"w;    
     
@@ -713,9 +713,34 @@ To read the last one we have go to the end one by one. Instead we may use an ext
         console.printLine(s1.LastMember);
     }
 
-Similar the enumerator and extension method can be used with **WideString**.
+#### Characters
 
+A character value is a 32-bit primitive value represented by **system'CharValue** class (char alias). It can be converted into a 32 bit integer number and vice versa. It supports comparison operations both with another characters and with numbers.
 
+    import extensions;
+     
+    public program()
+    {
+        auto s := "♥♦♣♠";    
+        
+        char ch := s[0];
+        int  code := ch.toInt();
+        
+        console.printLine(ch);
+        console.printLine(code);
+        console.printLine(ch == code);
+    }
 
+The result is:
+
+    ♥
+    9829
+    true
+
+ELENA supports character literal constant as well:
+
+    console.printLine($9829); // character literal constant
+
+#### Basic string operations
 
 

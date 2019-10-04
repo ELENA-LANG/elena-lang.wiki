@@ -839,3 +839,6 @@ Similar to the examples above the first index is a position of the sub string an
 The exception will be generated if the index lays outside the target string for these operations.
 
 There is a number of extension methods for formatting, padding and interpolating strings
+
+Extension | Description
+--------- | -----------

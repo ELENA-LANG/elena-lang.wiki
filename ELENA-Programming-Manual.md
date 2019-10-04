@@ -671,6 +671,11 @@ The result:
     This is a string with
     two lines
 
+An empty string may be a string literal without content or a constant **emptyString**:
+
+    console.printLine("");
+    console.printLine(emptyString);
+
 #### Reading string content
 
 If you want to extract a character from a string, you index into it using an array operator. The index of the first element is 0.
@@ -772,4 +777,64 @@ The output is
 
     т
 
-#### Concatenation
+#### Basic operations and functions
+
+You can compare two strings:
+
+    console.print("""string1"" < ""string1""=", "string1" < "string2");
+    console.print("""string1"" > ""string1""=", "string1" > "string2");
+    console.print("""string1"" == ""string1""=", "string1" == "string2");
+
+with the following result:
+
+    "string1" < "string1"=true
+    "string1" > "string1"=false
+    "string1" == "string1"=false
+
+Several strings or a string and a char can be concatenated. The result of the operation is always a new string.
+
+    import extensions;
+    
+    public program()
+    {
+        console.print("Hello" + " " + " World " + $10);
+    }
+
+The result will be
+
+    Hello  World 
+
+We can insert a sub string into or delete it from given string:
+
+    console.printLine("Hillo World".delete(1,1).insert(1, "e"));
+
+The output is:
+
+    Hello World
+
+The first operand is a position in the given string (*note that we may corrupt the string if a sub string will be inserted into multi-element character*). The second one is the length of the sub string for **delete** and a sub string for **insert**.
+
+We may find a position of a sub string in the given one.
+
+    console.printLine("Hello World".indexOf(0, " "));
+    console.printLine("Hello World".indexOf(0, "!"));
+
+The result will be
+    5
+    -1
+
+The first operand is starting index and the second one is the sub string to be found. The method will return the index of the first occurrence of the second argument or -1. 
+
+We may return a sub string from the given one:
+
+    console.printLine("Hello World".Substring(6,5));
+
+and the result is:
+
+    World
+
+Similar to the examples above the first index is a position of the sub string and the second one is its length.
+
+The exception will be generated if the index lays outside the target string for these operations.
+
+There is a number of extension methods for formatting, padding and interpolating strings

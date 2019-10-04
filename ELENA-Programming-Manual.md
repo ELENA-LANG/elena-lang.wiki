@@ -616,7 +616,7 @@ A string can be considered as a partial array of UTF-32 characters. It means tha
 
 #### Characters
 
-A character value is a 32-bit primitive value represented by **system'CharValue** class (char alias). It can be converted into a 32 bit integer number and vice versa. It supports comparison operations both with another characters and with numbers.
+A character is a 32-bit primitive value represented by **system'CharValue** class (**char** alias). It can be converted into a 32 bit integer number and vice versa. It supports comparison operations both with another characters and with numbers.
 
     import extensions;
      

@@ -842,12 +842,8 @@ There is a number of extension methods for formatting, padding and interpolating
 
 Extension | Description
 --------- | -----------
-trimLeft(char) |
-trimLeft |
-trimRight(char) |
-trim(char) |
-trim() |
-padLeft(int) |
-padLeft(char, int) |
-padRight(int) |
-padRight(char, int) |
+trimLeft | Removes all leading occurrences of the given character
+trimRight | Removes all tailing occurrences of the given character
+trim | Removes all leading and tailing occurrences of the given character
+padLeft | Returns a new string of a specified length in which the beginning of the current string is padded with the given character
+padRight | Returns a new string of a specified length in which the end of the current string is padded with the given character

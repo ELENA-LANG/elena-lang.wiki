@@ -842,3 +842,12 @@ There is a number of extension methods for formatting, padding and interpolating
 
 Extension | Description
 --------- | -----------
+trimLeft(char) |
+trimLeft |
+trimRight(char) |
+trim(char) |
+trim() |
+padLeft(int) |
+padLeft(char, int) |
+padRight(int) |
+padRight(char, int) |

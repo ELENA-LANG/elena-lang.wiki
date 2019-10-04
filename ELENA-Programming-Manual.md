@@ -820,8 +820,9 @@ We may find a position of a sub string in the given one.
     console.printLine("Hello World".indexOf(0, "!"));
 
 The result will be
-    5
-    -1
+
+     5
+     -1
 
 The first operand is starting index and the second one is the sub string to be found. The method will return the index of the first occurrence of the second argument or -1. 
 

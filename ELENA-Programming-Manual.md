@@ -851,7 +851,7 @@ padRight | Returns a new string of a specified length in which the end of the cu
 
 ### Functions
 
-In ELENA functions are objects which handle a special message **closure** and are declared as function closure. A function can be named and anonymous. A named one can be public or private. 
+In ELENA functions are objects which handle a special message **closure** and are declared as function closure. A function can be named or anonymous. A named one can be public or private. 
 
     import extensions;
     

@@ -956,3 +956,30 @@ The result will be:
     6
     10
  
+When an argument may be changed inside the function it should be passed with **ref** prefix:
+
+    import extensions;
+    
+    Exchange(ref int l, ref int r)
+    {
+        int t := l;
+        l := r;
+        r := t;
+    }
+    
+    public program()
+    {
+        int x := 2;
+        int y := 3;
+        
+        console.printLine(x,",",y);
+        
+        Exchange(ref x, ref y);
+        
+        console.printLine(x,",",y)
+    }
+
+The result is
+ 
+    2,3
+    3,2

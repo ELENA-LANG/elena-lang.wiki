@@ -876,7 +876,9 @@ The result is:
     3
     2
 
-**^** operator is used to terminate the code flow and returns the given expression. All functions should return a value. If the value is not specified built-in variable **self** (referring two the method owner instance) is returned.
+**^** operator is used to terminate the code flow and returns the given expression. 
+
+All functions should return a value. If the value is not specified built-in variable **self** (referring two the method owner instance) is returned.
 
 A function body is described inside the curly brackets. If the function contains only returning operator the body may be simplified:
 

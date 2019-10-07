@@ -9,6 +9,7 @@ Content
   + [Numbers](#numbers)
   + [Mathematical Operations and Functions](#mathematical-operations-and-functions)
   + [Strings](#strings)
+  + [Functions](#functions)
 
 ## Overview
 A programming language is a mammoth task to develop and to learn. So encountering a new language you may ask: why another
@@ -847,3 +848,26 @@ trimRight | Removes all tailing occurrences of the given character
 trim | Removes all leading and tailing occurrences of the given character
 padLeft | Returns a new string of a specified length in which the beginning of the current string is padded with the given character
 padRight | Returns a new string of a specified length in which the end of the current string is padded with the given character
+
+### Functions
+
+In ELENA functions are objects which handle a special message **closure** and are declared as function closure. A function can be named and anonymous. A named one can be public or private. 
+
+    import extensions;
+    
+    F(x,y)
+    {
+        // returning the sum of two arguments
+        ^ x + y
+    }
+    
+    public program()
+    {
+        // using named private function
+        console.printLine(F(1,2));
+        
+        // declaring anonymous function
+        var f := (x,y => x * y);
+        console.printLine(f(1,2));    
+    }
+

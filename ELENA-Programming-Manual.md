@@ -905,3 +905,54 @@ Variables declared outside the function scope can be referred. The appropriate b
 The result will be:
 
     4
+
+The argument can be strong-typed as well
+
+    import extensions;
+    
+    Test(int x, int y)
+        = x.allMask(y);
+    
+    public program()
+    {
+        console.printLine(Test(11,4));
+
+        var test := (int x, int y => x.anyMask(y));
+        console.printLine(Test(12,4));
+    }
+ 
+The result is:
+
+    false
+    true
+
+We may use variadic arguments
+
+    import extensions;
+    
+    Sum(params int[] args)
+    {
+        int sum := 0;
+        for (int i := 0, i < args.Length, i += 1)
+        {
+            sum += args[i]
+        };
+        
+        ^ sum
+    }
+    
+    public program()
+    {
+        console.printLine(Sum(1));
+        console.printLine(Sum(1,2));
+        console.printLine(Sum(1,2,3));
+        console.printLine(Sum(1,2,3,4));
+    }
+
+The result will be:
+
+    1
+    3
+    6
+    10
+ 

@@ -867,7 +867,41 @@ In ELENA functions are objects which handle a special message **closure** and ar
         console.printLine(F(1,2));
         
         // declaring anonymous function
-        var f := (x,y => x * y);
+        var f := (x,y){ ^ x * y};
         console.printLine(f(1,2));    
     }
 
+The result is:
+
+    3
+    2
+
+**^** operator is used to terminate the code flow and returns the given expression. All functions should return a value. If the value is not specified built-in variable **self** (referring two the method owner instance) is returned.
+
+A function body is described inside the curly brackets. If the function contains only returning operator the body may be simplified:
+
+    F(x,y)
+       = x + y;
+
+Anonymous functions may use **=>** operator:
+
+        var f := (x,y => x * y);
+
+Variables declared outside the function scope can be referred and updated. The appropriate boxing / unboxing will be executed automatically.
+
+    import extensions;
+    
+    public program()
+    {
+        var n := 3;
+        
+        var f := (x){ n := n + x };
+    
+        f(1);
+    
+        console.printLine(n)
+    }
+
+The result will be:
+
+    4

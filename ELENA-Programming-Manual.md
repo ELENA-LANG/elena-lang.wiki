@@ -889,7 +889,7 @@ Anonymous functions may use **=>** operator:
 
         var f := (x,y => x * y);
 
-Variables declared outside the function scope can be referred and updated. The appropriate boxing will be done automatically.
+Variables declared outside the function scope can be referred. The appropriate boxing will be done automatically.
 
     import extensions;
     

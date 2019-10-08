@@ -851,7 +851,9 @@ padRight | Returns a new string of a specified length in which the end of the cu
 
 ### Functions
 
-In ELENA functions are objects which handle a special message **closure** and are declared as function closure. A function can be named or anonymous. A named one can be public or private. 
+In ELENA functions are objects which handle a special message **closure** and may be declared as function literals. They are first-class functions and can be passed, stored either as weak or strong typed ones. Functions can be stateless or dynamic memory allocated (closures). A special type of functions - extension ones are supported and may operate data without actually storing them (forming a temporal mix-in).
+
+A function can be named or anonymous. A named one can be public or private. Anonymous (or function literal) one may encapsulate the referred variables. They can be assigned to variables and handled as normal objects.
 
     import extensions;
     
@@ -866,8 +868,9 @@ In ELENA functions are objects which handle a special message **closure** and ar
         // using named private function
         console.printLine(F(1,2));
         
-        // declaring anonymous function
+        // declaring and assigning anonymous function
         var f := (x,y){ ^ x * y};
+        // invoking a function
         console.printLine(f(1,2));    
     }
 
@@ -876,9 +879,13 @@ The result is:
     3
     2
 
-**^** operator is used to terminate the code flow and returns the given expression. 
+#### Returning operator
 
-All functions should return a value. If the value is not specified built-in variable **self** (referring an instance of a method owner) is returned.
+**^** operator is used to terminate the code flow and returns the given expression. The operator must be the last one in the scope.
+
+In general, all functions (and class methods) return a value. If the value is not specified, built-in variable **self** (referring an instance of a method owner) is returned.
+
+#### Shorthand function declaration
 
 A function body is described inside the curly brackets. If the function contains only returning operator the body may be simplified:
 
@@ -889,7 +896,9 @@ Anonymous functions may use **=>** operator:
 
         var f := (x,y => x * y);
 
-Variables declared outside the function scope can be referred. The appropriate boxing will be done automatically.
+#### Closures
+
+Variables declared outside the function scope can be referred inside it. The appropriate boxing will be done automatically.
 
     import extensions;
     
@@ -906,7 +915,9 @@ The result will be:
 
     4
 
-The argument can be strong-typed as well
+#### Strong-typed arguments
+
+The function arguments can be weak or strong-typed. 
 
     import extensions;
     

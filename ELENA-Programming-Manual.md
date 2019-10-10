@@ -10,6 +10,7 @@ Content
   + [Mathematical Operations and Functions](#mathematical-operations-and-functions)
   + [Strings](#strings)
   + [Functions](#functions)
+  + [Control Flow](#control-flow)
 
 ## Overview
 A programming language is a mammoth task to develop and to learn. So encountering a new language you may ask: why another
@@ -1050,3 +1051,6 @@ The result is
  
     2,3
     3,2
+
+### Control Flow
+

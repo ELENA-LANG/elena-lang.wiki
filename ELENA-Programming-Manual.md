@@ -849,6 +849,62 @@ trim | Removes all leading and tailing occurrences of the given character
 padLeft | Returns a new string of a specified length in which the beginning of the current string is padded with the given character
 padRight | Returns a new string of a specified length in which the end of the current string is padded with the given character
 
+#### Conversion to and from strings
+
+Every ELENA class supports **Printable** property which returns a string that represents the object. By default it is a class name:
+
+    import extensions;
+    
+    public program()
+    {
+        console.printLine(console.Printable);
+    }
+
+The output will be the full class name:
+
+    system'$private'Console
+
+Basic types override this method and return its text value:
+
+    import extensions;
+    
+    public program()
+    {
+        console.printLine(12.Printable);
+        console.printLine(23.4r.Printable);
+    }
+
+with the result:
+
+    12
+    23.4
+
+Alternatively we may use **toString()** extension:
+
+        console.printLine(12.toString());
+        console.printLine(23.4r.toString());
+
+Similar a string supports the conversion to basic types:
+
+    int n := "12".toInt();
+    real r := "23.4".toReal();
+
+The direct conversion between a character and an integer is possible, using extensions **toInt()** and **toChar()**
+
+    import extensions;
+    
+    public program()
+    {
+        auto ch := $78;
+        int code := ch.toInt();
+        
+        console.printLine("code of ", ch, " is ", code);
+    }
+
+And the result will be:
+
+    code of N is 78
+
 ### Functions
 
 In ELENA functions are objects which handle a special message **closure** and may be declared as function literals. They are first-class functions and can be passed, stored either as weak or strong typed ones. Functions can be stateless or memory allocated (closures). A special type of functions - extension ones are supported and may operate the data without actually storing them (forming a temporal mix-in).

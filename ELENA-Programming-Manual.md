@@ -1201,3 +1201,26 @@ If the code brackets contains only single statement we may write the statement d
 
 ELENA provides several type of loop constructs : for, while, until, doUntil, doWhile.
 
+**FOR** loops is used to execute the loop body for the specified iteration. It consists of initialization, condition and iteration expressions separated by commas and the main loop body:
+
+    import extensions;
+    
+    public program()
+    {
+        for (var i := 0, i < 5, i += 1)
+        {
+            console.printLine(i)
+        }
+    }
+
+The first expression declares and initializes the loop variable, the second one is checked if the variable is inside the iteration range and the third one is increased the loop variable after the main loop body is executed.
+
+The result will be:
+
+    0
+    1
+    2
+    3
+    4
+
+ 

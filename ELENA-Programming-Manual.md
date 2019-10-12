@@ -1136,3 +1136,36 @@ If right operands are not functions the operator returns true-part if the lopera
 with the similar result:
 
     n==2
+
+#### Branching statements
+
+ELENA does not reserve keywords for the control statements. But there are set of code templates that help make the code more usable. This list can be extended by programmers themselves. Let's start with **if-else**, known for many.
+
+    var n := 2;
+    if (n == 2)
+    {
+        console.printLine("n==2")
+    }
+    else
+    {
+        console.printLine("n!=2")
+    }
+
+the result is
+
+    n==2
+
+if we need only true-part, we may skip the else block.
+
+    if (n == 2)
+    {
+        console.printLine("n==2")
+    }
+
+Alternatively only else part can be written:
+
+    ifnot (n == 2)
+    {
+        console.printLine("n!=2")
+    }
+ 

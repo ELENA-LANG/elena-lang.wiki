@@ -1069,6 +1069,10 @@ An extension message is invoked by **system'ExtensionMssage**. It contains the m
     
     console.printLine(f(n));
 
+The result is:
+
+    1.0
+
 ### Control Flow
 
 ELENA supports rich set of control flow constructs : branching, looping, exception handling. They are implemented as code-templates and can be easily extended. Branching and looping statements are controlled by boolean expressions. Though branching operator can deal with non-boolean result as well. Exceptions are used to gracefully deal with critical errors. Exceptions may contain a stack trace to identify the error source.

@@ -1062,6 +1062,13 @@ The result is:
 
     Hello
 
+An extension message is invoked by **system'ExtensionMssage**. It contains the message value and a reference to the extension class. Similar extension literal  consists of a prefix attribute **mssgconst**, the message name, the extension reference in angle brackets and the number of parameters enclosed in the square brackets:
+
+    var n := RealNumber.Pi / 2;
+    var f := mssgconst sin<system'math'mathOp>[0];
+    
+    console.printLine(f(n));
+
 ### Control Flow
 
 ELENA supports rich set of control flow constructs : branching, looping, exception handling. They are implemented as code-templates and can be easily extended. Branching and looping statements are controlled by boolean expressions. Though branching operator can deal with non-boolean result as well. Exceptions are used to gracefully deal with critical errors. Exceptions may contain a stack trace to identify the error source.

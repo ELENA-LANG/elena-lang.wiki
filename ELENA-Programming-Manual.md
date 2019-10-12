@@ -1197,3 +1197,7 @@ If the code brackets contains only single statement we may write the statement d
     if(n == 2):console.printLine("n==2")
     else:console.printLine("n!=2")
 
+#### Looping statements
+
+ELENA provides several type of loop constructs : for, while, until, doUntil, doWhile.
+

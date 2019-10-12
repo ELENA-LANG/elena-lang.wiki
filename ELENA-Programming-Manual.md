@@ -1057,3 +1057,21 @@ The result is
 ELENA supports rich set of control flow constructs : branching, looping, exception handling. They are implemented as code-templates and can be easily extended. Branching and looping statements are controlled by boolean expressions. Though branching operator can deal with non-boolean result as well. Exceptions are used to gracefully deal with critical errors. Exceptions may contain a stack trace to identify the error source.
 
 #### Boolean type
+
+A **BoolValue** (alias **bool**) is a boolean type that has one of two possible values : **true** and **false**. It is a typical result of comparison operations. A boolean value is required by control flow statements (though non-boolean result can be used as well, providing a conversion operation exists). It supports typical comparison and logical operations:
+
+    console
+        .printLine("true==false : ",true == false)
+        .printLine("true!=false : ",true != false)
+        .printLine("true and false : ",true && false)
+        .printLine("true or false : ",true || false)
+        .printLine("true xor false : ",true ^^ false);
+
+The results are:
+
+    true==false : false
+    true!=false : true
+    true and false : false
+    true or false : true
+    true xor false : true
+

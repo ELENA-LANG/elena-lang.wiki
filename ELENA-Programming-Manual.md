@@ -1075,6 +1075,14 @@ The results are:
     true or false : true
     true xor false : true
 
+A boolean inversion is implemented via **Inverted** property:
+
+    console.printLine("not ",true,"=",true.Inverted)
+
+and the result is:
+
+    not true=false
+
 A boolean value can be used directly for branching operation. The message **if** with two functions without arguments can be send to it. **true** value will execute the first function, **false** - the second one.
 
     import extensions;

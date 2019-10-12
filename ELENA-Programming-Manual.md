@@ -1075,3 +1075,27 @@ The results are:
     true or false : true
     true xor false : true
 
+A boolean value can be used directly for branching operation. The message **if** with two functions without arguments can be send to it. **true** value will execute the first function, **false** - the second one.
+
+    import extensions;
+    
+    public program()
+    {
+        var n := 2;
+        
+        (n == 2).if({ console.printLine("true!") },{ console.printLine("true!") });
+    }
+
+with the result:
+
+    true!
+
+**iif** message is supported as well: true value will return the first argument, false - the second one
+
+    var n := 2;
+    
+    console.printLine((n != 2).iif("true", "false") )
+
+The output is as expected:
+
+    false

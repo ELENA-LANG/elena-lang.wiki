@@ -1099,3 +1099,32 @@ with the result:
 The output is as expected:
 
     false
+
+#### Branching operator
+
+ELENA supports built-in branching operator **?**. It requires that an loperand is a boolean value. True-part argument follows the operator immediately. Optional false-part is introduced with colon:
+
+    import extensions;
+
+    public program()
+    {
+        var n := 2;
+        
+        (n == 2) ? { console.printLine("n==2") };
+        (n == 3) ? { console.printLine("n==3") } : { console.printLine("n!=3") }
+    }
+
+The following result will be printed:
+
+    n==2
+    n!=3
+    
+If right operands are not functions the operator returns true-part if the loperand is true and false-part otherwise.
+
+    var n := 2;
+    
+    console.printLine(n == 2 ? "n==2" : "n!=2");
+
+with the similar result:
+
+    n==2

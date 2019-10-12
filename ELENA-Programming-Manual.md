@@ -1052,6 +1052,16 @@ The result is
     2,3
     3,2
 
+#### Message functions
+
+In ELENA a message can be invoked using a special function **system'Message** which contains this message value. It can be created dynamically or using a message literal. The message literal consists of a prefix attribute **mssgconst**, the message name and the number of parameters enclosed in the square brackets:
+
+    mssgconst writeLine[1](console,"Hello");
+
+The result is:
+
+    Hello
+
 ### Control Flow
 
 ELENA supports rich set of control flow constructs : branching, looping, exception handling. They are implemented as code-templates and can be easily extended. Branching and looping statements are controlled by boolean expressions. Though branching operator can deal with non-boolean result as well. Exceptions are used to gracefully deal with critical errors. Exceptions may contain a stack trace to identify the error source.

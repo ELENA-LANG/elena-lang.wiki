@@ -1139,7 +1139,9 @@ with the similar result:
 
 #### Branching statements
 
-ELENA does not reserve keywords for the control statements. But there are set of code templates that help make the code more usable. This list can be extended by programmers themselves. Let's start with **if-else**, known for many.
+ELENA does not reserve keywords for the control statements. But there are set of code templates that help make the code more readable. This list can be extended by programmers themselves. 
+
+Let's start with **if-else**, known for many.
 
     var n := 2;
     if (n == 2)
@@ -1169,3 +1171,8 @@ Alternatively only else part can be written:
         console.printLine("n!=2")
     }
  
+If the code brackets contains only single statement we may write the statement directly after colon:
+
+    if(n == 2):console.printLine("n==2")
+    else:console.printLine("n!=2")
+

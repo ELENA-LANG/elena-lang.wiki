@@ -1444,4 +1444,45 @@ And the result is:
 
 ### Symbols
 
-Symbols are named expression which could be use to make the code more readable. A typical symbol is a constant declaration. Though they can more. Symbols are used to declare global singleton instances. The module initialization code is implemented via them. 
+Symbols are named expression which could be use to make the code more readable. A typical symbol is a constant declaration. Though they can more. Symbols are used to declare global singleton instances. The module initialization code is implemented via them. They can be private or public.
+
+#### Values / Constants 
+
+A typical symbol use case is a value which can be reused further in the code:
+
+    import extensions;
+    import extensions'math;
+    
+    real PiOver2 = RealNumber.Pi / 2;
+    
+    public program()
+    {
+        console.printLine("sin(",PiOver2,")=", sin(PiOver2))
+    }
+
+Here we declare a private strong-typed symbol PiOver2. The type may be omitted. In this case it will be a weak typed value. The result is:
+
+    sin(1.570796326795)=1.0
+
+If the symbol should be public (be accessible outside the module) **public** attribute should be put before the type and the name.
+
+If the symbol value can be calculated in compile-time we may declare a constant symbol
+
+    import extensions;
+    import extensions'math;
+    
+    public const int N = 3;
+    
+    public program()
+    {
+        for (int i := 0, i < N, i += 1)
+        {
+            console.printLine(i,"^2=", sqr(i))
+        }
+    }
+
+The output is:
+
+    0^2=0
+    1^2=1
+    2^2=4

@@ -1444,4 +1444,4 @@ And the result is:
 
 ### Symbols
 
-Symbols are named expression which could be use to make the code more readable. A typical symbol is a constant declaration. Symbols can be used to simulate global variables. They are used to describe the module initialization code. 
+Symbols are named expression which could be use to make the code more readable. A typical symbol is a constant declaration. Though they can more. Symbols are used to declare global singleton instances. The module initialization code is implemented via them. 

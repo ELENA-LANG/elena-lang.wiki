@@ -11,6 +11,7 @@ Content
   + [Strings](#strings)
   + [Functions](#functions)
   + [Control Flow](#control-flow)
+  + [Symbols](#symbols)
 
 ## Overview
 A programming language is a mammoth task to develop and to learn. So encountering a new language you may ask: why another
@@ -1429,3 +1430,16 @@ We we do not need a special handler but would like to execute the code after the
 
 And the result is:
 
+    Try
+    Finally
+    system'Object : Method fail[0] not found
+    Call stack:
+    system'Exception#class.new[1]:exceptions.l(96)
+    system'MethodNotFoundException#class.new[1]:exceptions.l(1)
+    system'MethodNotFoundException#class.new[2]:exceptions.l(190)
+    mytest'program.#invoke[0]:test.l(14)
+    mytest'program.#invoke[0]:test.l(9)
+    system'$private'entry.#invoke[0]:win32_app.l(37)
+    system'#startUp:win32_app.l(55)
+
+### Symbols

@@ -1316,3 +1316,116 @@ The result as expected:
         120
  
 #### Exception handling
+
+Exception handling is designed to deal with unexpected situations during the program executing. For dynamic language the typical unexpected situation is sending a message to the object which does not handle it (no appropriate method is declared). In this case **MethodNotFound** exception is raised. Another notable examples are : dividing by zero, nil reference and out of memory exceptions. The language provides several code templates to deal with such situations.
+
+Typical exception in ELENA inherits **system'Exception** base class. A method named **raise()** is declared and used to raise an exception in the code. There are several exceptions in **system** library :  OutOfRangeException, InvalidArgumentException, InvalidOperationException, MethodNotFoundException, NotSupportedException, AbortException, CriticalException and so on. A typical exception contains the error message and a call stack referring to the moment when the exception was created. 
+
+Raising an exception in ELENA is straightforward.
+
+    divide(l,r)
+    {
+        if(r == 0)
+        {
+            InvalidArgumentException.raise()
+        }
+        else
+        {
+            ^ l / r
+        }
+    }
+
+To handle it we have to write **TRY-CATCH** or **TRY-FINALLY** constructs.
+
+    public program()
+    {
+        console.print("Enter the first number:");
+        var l := console.readLine().toInt();
+        
+        console.print("Enter the second number:");
+        var r := console.readLine().toInt();
+    
+        try
+        {
+            console.printLine("The result is ", divide(l,r))
+        }
+        catch:(InvalidArgumentException e)
+        {
+            console.printLine("The second argument cannot be a zero")
+        };
+    }
+
+The output will be:
+
+    Enter the first number:2
+    Enter the second number:0
+    The second argument cannot be a zero
+
+An anonymous function declared after **catch** token is invoked if the raised exception matches the function argument list. If we want to handle any standard exception we may use a base exception class:
+
+        catch:(Exception e)
+        {
+            console.printLine("An operation error")
+        };
+
+Several exception handlers may be declared:
+
+    catch:(InvalidArgumentException e)
+    {
+        console.printLine("The second argument cannot be a zero")
+    }
+    catch:(Exception e)
+    {
+        console.printLine("An operation error")
+    };
+
+In our case both handlers are matched to InvalidArgumentException exception (because InvalidArgumentException is a child of Exception) but the proper exception handler will be raised because it is described early.
+
+If we need to execute the code whenever an exception is raised or the code works correctly we have to use **TRY-FINALLY-CATCH** construct. The typical use-case is a resource freeing.
+
+    import extensions;
+    
+    public program()
+    {
+        console.printLine("Try");
+        try
+        {
+            var o := new Object();
+            o.fail();
+        }
+        finally
+        {
+            console.printLine("Finally");
+        }
+        catch:(Exception e)
+        {
+            console.printLine("Error!");
+        }
+    }
+
+The output will be:
+
+    Try
+    Finally
+    Error!
+
+If the second line is commented out the output will be:
+
+    Try
+    Finally
+
+We we do not need a special handler but would like to execute the code after the operation we may skip catch part:
+
+        console.printLine("Try");
+        try
+        {
+            var o := new Object();
+            o.fail();
+        }
+        finally
+        {
+            console.printLine("Finally");
+        }
+
+And the result is:
+

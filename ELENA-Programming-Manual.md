@@ -1248,7 +1248,7 @@ The output may look like this:
     
     The sum is 9
 
-**while** is a classical loop construct, it executes the code while the condition is true. Let's write the enumeration loop. **Enumerators** are special objects which enumerates collections, returning their members one after another. We will enumerate a string:
+**WHILE** is a classical loop construct, it executes the code while the condition is true. Let's write the enumeration loop. **Enumerators** are special objects which enumerates collections, returning their members one after another. We will enumerate a string:
 
     import extensions;
     
@@ -1268,7 +1268,7 @@ The result will be:
     ♣
     ♠
 
-The opposite construct is **until**. It repeats the code until the condition is true. Let's repeat the code until the number is zero:
+The opposite construct is **UNTIL**. It repeats the code until the condition is true. Let's repeat the code while the number is not zero:
 
    import extensions;
    
@@ -1291,7 +1291,7 @@ The output will be:
 
 It is clear that both loop constructs are interchangeable. The choice may depend on rather semantic meanings : to underscore one condition over another one.
 
-If we need to execute the loop at least once whatever condition is, we have to use **do-while** or **do-until**. Let's calculate the factorial of 5:
+If we need to execute the loop at least once whatever condition is, we have to use **DO-WHILE** or **DO-UNTIL**. Let's calculate the factorial of 5:
 
     import extensions;
     

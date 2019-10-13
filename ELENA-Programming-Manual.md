@@ -1443,3 +1443,5 @@ And the result is:
     system'#startUp:win32_app.l(55)
 
 ### Symbols
+
+Symbols are named expression which could be use to make the code more readable. A typical symbol is a constant declaration. Symbols can be used to simulate global variables. They are used to describe the module initialization code. 

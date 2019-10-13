@@ -1199,7 +1199,7 @@ If the code brackets contains only single statement we may write the statement d
 
 #### Looping statements
 
-ELENA provides several type of loop constructs : for, while, until, doUntil, doWhile.
+ELENA provides several type of loop constructs : for, while, until, do-until, do-while.
 
 **FOR** loops is used to execute the loop body for the specified iteration. It consists of initialization, condition and iteration expressions separated by commas and the main loop body:
 
@@ -1223,4 +1223,96 @@ The result will be:
     3
     4
 
+If we need to execute an iteration step before the condition check we may skip the last expression. In this case the first expression will both initialize and iterate the loop variable on every step. The condition (second expression) will work similar, the loop continues until a false value is encountered. As a result the iteration step is guarantee to be executed at least once.
+
+    import extensions;
+    
+    public program()
+    {
+        var sum := 0;
+        for(var line := console.readLine(), line != emptyString)
+        {
+            sum += line.toInt()
+        };
+        
+        console.printLine("The sum is ", sum)
+    }
+
+In this example we read numbers from the console until an empty line is encountered, and print the sum. A method **readLine** reads the next line of characters from the console. **emptyString** is an empty string literal constant. An extension method **toInt** converts a string to an integer.
+
+The output may look like this:
+
+    1
+    3
+    5
+    
+    The sum is 9
+
+**while** is a classical loop construct, it executes the code while the condition is true. Let's write the enumeration loop. **Enumerators** are special objects which enumerates collections, returning their members one after another. We will enumerate a string:
+
+    import extensions;
+    
+    public program()
+    {
+        auto s := "♥♦♣♠";
+        auto e := s.enumerator();
+        while (e.next()) {
+            console.printLine(e.get())
+        }
+    }
+
+The result will be:
+
+    ♥
+    ♦
+    ♣
+    ♠
+
+The opposite construct is **until**. It repeats the code until the condition is true. Let's repeat the code until the number is zero:
+
+   import extensions;
+   
+   public program()
+   {
+       var n := 23;
+       until(n == 0)
+       {
+          console.printLine(n);
+        
+          n /= 3
+       }
+   }
+
+The output will be:
+
+    23
+    7
+    2
+
+It is clear that both loop constructs are interchangeable. The choice may depend on rather semantic meanings : to underscore one condition over another one.
+
+If we need to execute the loop at least once whatever condition is, we have to use **do-while** or **do-until**. Let's calculate the factorial of 5:
+
+    import extensions;
+    
+    public program()
+    {
+        int counter := 5;
+        int factorial := 1;
+    
+        do {
+            factorial *= counter;
+            counter -= 1
+        }
+        while:(counter > 0);
+        
+        console.printLine(factorial)
+    }
+
+*Note that we have to put colon after **while** token*
+
+The result as expected:
+
+        120
  
+#### Exception handling

@@ -12,6 +12,7 @@ Content
   + [Functions](#functions)
   + [Control Flow](#control-flow)
   + [Symbols](#symbols)
+  + [Types](#types)
 
 ## Overview
 A programming language is a mammoth task to develop and to learn. So encountering a new language you may ask: why another
@@ -1486,3 +1487,42 @@ The output is:
     0^2=0
     1^2=1
     2^2=4
+
+#### Static symbols
+
+A normal symbols is evaluated every time it is used. A static symbol is a special case which is initialized only once by the first call (so called lazy loading) and its value is reused for every next call. It is a preferred way to implement a singleton (if it is not stateless).
+
+    import extensions;
+    import extensions'math;
+    
+    static inputedNumber = console.print("Enter the number:").readLine().toInt();
+    
+    public program()
+    {
+        console.printLine(inputedNumber,"^3 = ", power(inputedNumber, 3))
+    }
+
+In this example the symbol is evaluated only once and the entered value is preserved, so the number should be entered only once:
+
+    Enter the number:4
+    4^3 = 64
+
+#### Preloaded symbols
+
+A preloaded symbol is a special symbol which is automatically evaluated on the program start if namespace members are used in the program. So it may be used for module initialization.
+
+    import extensions;
+    
+    preloaded onModuleUse = console.printLine("Starting");
+    
+    public program()
+    {
+        console.printLine("Hello World")
+    }
+
+The output is:
+
+    Starting
+    Hello World
+
+### Types

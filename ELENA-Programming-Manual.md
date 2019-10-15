@@ -1526,3 +1526,13 @@ The output is:
     Hello World
 
 ### Types
+
+In programming a data type (or simply type) defines the meaning of data and possible operations allowed for this type. In object-oriented this concept was extended with a class which encapsulates the data and operations with them. The data is stored in fields and the operations are done via methods. In ELENA both a type and a class means mostly the same and can be used interchangeably without loss of meaning (except primitive types). Classes form a hierarchy based on inheritance. It means every class (except a super one - **system'Object**) has a parent and a single one.
+
+A programming language can have static or dynamic type systems. In OOP classes can be made polymorphic fixing part of the problem with static types. Dynamic languages resolve types in run-time. This affects their performance. Modern programming languages as a result of it try to combine these approaches. In ELENA the types are dynamic and are resolved in run-time. In this sense you may write your program without explicitly specifying types at all. But in most cases the types should be specified to make your code more readable and to improve it performance.
+
+In dynamic languages the operation to invoke a method is usually called sending a message. The class reacts to the message by calling appropriate method (with the same name and a signature). In normal case it is done via searching the appropriate handler in the method table. And it takes time. To deal with this ELENA allows to declare **sealed** or **closed** classes. Methods of sealed class can be resolved in compile-time and called directly. Methods of closed classes (or interfaces) can be resolved in compile-time via a method table. But the sealed class can not be inherited. Interfaces can be inherited but no new methods can be declared (except private ones).
+
+In ELENA typecasting are implemented via a sending a special methods - conversion handlers. Every class may be converted into another one if it handles this message. Otherwise an exception is raised.
+
+#### Primitive types

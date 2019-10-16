@@ -1557,3 +1557,43 @@ __string | | an array
 Primitive types can be used in the program with a help of appropriate wrappers. Every time a primitive type is used in the code (except primitive operations) it is boxed into its wrapper. After the operation it is unboxed back. Due to performance issues no validation is applied to the primitive operations, so it is up to a programmer (or a wrapper class) to handle it correctly. 
 
 #### Classes
+
+Putting aside primitive types every program object is an instance of a class. A class is a structure encapsulating data (fields) with operations with them (methods). A class may specify constructors to create an object and conversion routines to convert it from another object.
+
+Declaring and using classes is straightforward for anyone familiar with C-like object-oriented languages:
+
+    import extensions;
+    
+    // declaring a class named A
+    class A
+    {
+        // declaring a field named a
+        field a;
+        
+        // declaring an implicit constructor
+        constructor()
+        {
+            a := "Some value"
+        }
+        
+        // declaring a method 
+        method printMe()
+        {
+            console.printLine(a)
+        }
+    }
+    
+    public program()
+    {
+        // creating an instance of A class
+        var o := new A();
+        
+        // calling a method 
+        o.printMe()
+    }
+
+The output is:
+
+    Some value
+
+The keyword **class** is specifies a normal class. A class body is enclosed in curly brackets. A class name declared right before the class body. A field may be declared in any place inside the class body. It may starts with an attribute **field**. Implicit constructor is named **constructor**. A method may be declared with a keyword **method**. The code could be placed inside curly brackets.

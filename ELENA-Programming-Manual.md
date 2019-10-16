@@ -1536,3 +1536,24 @@ In dynamic languages the operation to invoke a method is usually called sending 
 In ELENA typecasting are implemented via a sending a special methods - conversion handlers. Every class may be converted into another one if it handles this message. Otherwise an exception is raised.
 
 #### Primitive types
+
+In most cases a class and a type mean the same. The only exception is a primitive type. Primitive types are built-in and support only predefined operations. They are classical data types in sense that they are pure data. The following types are supported by ELENA:
+
+Type | Size | Description
+---- | ---- | -----------
+__float | 8 | A 64-bit floating-point number
+__int | 1 | A 8-bit integer number
+__int | 2 | A 16-bit integer number
+__int | 4 | A 32-bit integer number
+__int | 8 | A 64-bit integer number
+__raw |  | a raw data
+__ptr | 4 | a 32-bit pointer
+__mssg | 4 | a message reference
+__mssg | 8 | an extension reference
+__subj | 4 | a message name reference
+__symbol | 4 | a symbol reference
+__string | | an array
+
+Primitive types can be used in the program with a help of appropriate wrappers. Every time a primitive type is used in the code (except primitive operations) it is boxed into its wrapper. After the operation it is unboxed back. Due to performance issues no validation is applied to the primitive operations, so it is up to a programmer (or a wrapper class) to handle it correctly. 
+
+#### Classes

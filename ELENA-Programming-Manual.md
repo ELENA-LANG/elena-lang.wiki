@@ -1576,7 +1576,7 @@ Declaring and using classes is straightforward for anyone familiar with C-like o
             a := "Some value"
         }
         
-        // declaring a method 
+        // declaring a method named printMe
         method printMe()
         {
             console.printLine(a)

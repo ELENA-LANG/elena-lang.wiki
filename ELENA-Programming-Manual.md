@@ -13,7 +13,7 @@ Content
   + [Control Flow](#control-flow)
   + [Symbols](#symbols)
   + [Types](#types)
-   + [Primitive types](#primitive_types)
+    + [Primitive types](#primitive_types)
 
 ## Overview
 A programming language is a mammoth task to develop and to learn. So encountering a new language you may ask: why another

@@ -45,6 +45,7 @@ Content
     + [Classes](#classes)
     + [Abstract classes](#abstract-classes)
     + [Interfaces](#interfaces)
+    + [Singletons](#singletons)
 
 ## Overview
 A programming language is a mammoth task to develop and to learn. So encountering a new language you may ask: why another
@@ -1786,3 +1787,134 @@ Classes based on an abstract class must implement all the parent abstract method
     }
 
 #### Interfaces
+
+An interface is a special case of an abstract class. For performance reason a new method cannot be declared for the interface children (except private ones). As a result an interface method can be called semi-directly (via a method table). An interface methods can be both abstract and normal ones (like in abstract classes).
+
+    interface IObserver
+    {
+        // declaring an interface abstract method
+        abstract notify() {} 
+    }
+
+Though we could directly inherit the interface:
+
+    class Oberver : IObserver
+    {
+        notify() 
+        {
+            console.printLine("I'm notified")
+        }
+    }
+
+it is unpractical, because we cannot extends the class functionality. Instead we may use a template named **interface**:
+
+    import extensions;
+    
+    // declaring an interface
+    interface IObserver
+    {
+        // declaring an inteeface method to be implemented
+        abstract notify() {}
+    }
+    
+    // creating a class supporting an interface
+    class MyClass : interface<IObserver>
+    {
+        // implementing an interface method
+        notify() 
+        {
+            console.printLine("I'm notified")
+        }
+        
+        // implementing some other functionality
+        doSomework()
+        {
+            console.printLine("I'm doing some work")
+        }
+    }
+    
+    // simply routine to invoke the interface
+    sendNotification(IObserver observer)
+    {
+        observer.notify()
+    }
+    
+    public program()
+    {
+        // creating an intance of MyClass
+        auto myObject := new MyClass();
+        
+        // do some work
+        myObject.doSomework();
+        
+        // passing the interface implementation to the function by 
+        // explicit typecasting the object
+        sendNotification(cast IObserver(myObject));    
+    }        
+
+The output is:
+
+    I'm doing some work
+    I'm notified
+
+The class may implement several interfaces (so we may by-pass a problem with a single inheritance). 
+
+    import extensions;
+    
+    // declaring an interface
+    interface IObserver
+    {
+        // declaring an inteeface method to be implemented
+        abstract notify() {}
+    }
+    
+    // declaring the second interface
+    interface IWork
+    {
+        abstract doSomework() {}
+    }
+    
+    // creating a class supporting both interfaces
+    class MyClass : interface<IObserver>, interface<IWork>
+    {
+        // implementing an interface method
+        notify() 
+        {
+            console.printLine("I'm notified")
+        }
+        
+        // implementing the second interface
+        doSomework()
+        {
+            console.printLine("I'm doing some work")
+        }
+    }
+    
+    // simply routine to invoke the interface
+    sendNotification(IObserver observer)
+    {
+        observer.notify()
+    }
+    
+    public program()
+    {
+        // creating an intance of MyClass 
+        auto myObject := new MyClass();
+        
+        // implicitly typecast it to the second interface
+        IWork work := myObject;
+        
+        // use the second interface
+        work.doSomework();
+        
+        // passing the interface implementation to the function by 
+        // explicit typecasting the object
+        sendNotification(cast IObserver(myObject));    
+    }
+
+with the same result:
+
+    I'm doing some work
+    I'm notified
+        
+#### Singletons

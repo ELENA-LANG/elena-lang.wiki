@@ -44,6 +44,7 @@ Content
     + [Primitive types](#primitive-types)
     + [Classes](#classes)
     + [Abstract classes](#abstract-classes)
+    + [Interfaces](#interfaces)
 
 ## Overview
 A programming language is a mammoth task to develop and to learn. So encountering a new language you may ask: why another
@@ -1749,3 +1750,39 @@ A reference (or a full name) consists of a namespace (which in turn may contain 
 
 #### Abstract classes
 
+An abstract class is a special class used as a basis for creating specific classes that conform to its protocol, or the set of operations it supports. Abstract classes are not instantiated directly. It differs from an interface that the children can extend its functionality (declaring new methods). The abstract class may contain both abstract and normal methods. An abstract method must have an empty body (opening and closing curly brackets)
+
+    import extensions;
+    
+    abstract class Bike
+    {  
+        abstract run() {}  
+    }
+      
+    class Honda4 : Bike
+    {  
+        // overriding an abstract method
+        run()
+        {
+            console.printLine("running safely")
+        }
+    }    
+    
+    public program()
+    {
+        Bike obj := new Honda4();
+        obj.run()
+    }        
+
+The output will be:
+
+    running safely
+
+Classes based on an abstract class must implement all the parent abstract methods. If a child class adds a new abstract methods or implements only some of the parent abstract methods, it should be declared abstract as well.
+
+    abstract class BikeWithTrolley : Bike
+    {
+        abstract pack() {}
+    }
+
+#### Interfaces

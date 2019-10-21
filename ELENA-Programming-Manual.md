@@ -1920,12 +1920,13 @@ with the same result:
         
 #### Singletons
 
-Singletons are special classes which should no be initialized (constructors are not allowed) and only a single instance exists. Singletons are mostly stateless (though they may have static fields).
+Singletons are special classes which should no be initialized (constructors are not allowed) and only a single instance exists. Singletons are mostly stateless (though they may have static fields). They are always sealed.
 
 The singleton class is declared with **singleton** attribute. It can be used directly using a class reference:
 
     import extensions;
     
+    // declaring a singleton
     public singleton StringHelpers
     {
         // Gets the first character of a string.
@@ -1939,7 +1940,9 @@ The singleton class is declared with **singleton** attribute. It can be used dir
     {
         var str := "My string";
         
-        console.printLine("Calling StringHelpers.First(""",str,""")=", StringHelpers.first(str))
+        // calling a singleton method
+        console.printLine("Calling StringHelpers.First(""",str,""")=", 
+             StringHelpers.first(str))
     }
 
 The output will be:

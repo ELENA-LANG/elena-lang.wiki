@@ -1950,3 +1950,5 @@ The output will be:
     Calling StringHelpers.First("My string")=M
 
 #### Structs
+
+Structs are special kind of classes which are stored in-place, rather than by reference in the memory heap. Structs are sealed (meaning they cannot be inherited). They hold mostly small data values (such as numbers, handlers, pointers). All primitive data handlers are structs.

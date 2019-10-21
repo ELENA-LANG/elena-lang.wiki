@@ -1450,7 +1450,7 @@ If the second line is commented out the output will be:
     Try
     Finally
 
-We we do not need a special handler but would like to execute the code after the operation we may skip catch part:
+If we want to execute the code after the operation whenever an exception is raised, we may skip catch part:
 
         console.printLine("Try");
         try

@@ -4,5 +4,6 @@ Tutorial | Description | Level
 -------- | ----------- | ----------
 [VariadicArgument](https://github.com/ELENA-LANG/tutorials/blob/master/VariadicArgument/README.md) | Using variadic functions / methods in ELENA | Beginner 
 [UserDefinedLiteral](https://github.com/ELENA-LANG/tutorials/tree/master/UserDefinedLiteral) | Declaring a user-defined literal constants | Beginner
+[ModuleInitializer](https://github.com/ELENA-LANG/tutorials/tree/master/ModuleInitializer) | Declaring a module initialization code | Beginner
 [ExpressionTree1](https://github.com/ELENA-LANG/tutorials/tree/master/ExpressionTree1) | Building code at run-time in ELENA, Part 1 | Advanced
 [ExpressionTree2](https://github.com/ELENA-LANG/tutorials/tree/master/ExpressionTree2) | Building code at run-time in ELENA, Part 2 | Advanced

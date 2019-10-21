@@ -59,4 +59,3 @@ samples, command-line compiler, IDE.
 * [Creating a simple mixin](https://www.reddit.com/r/elena_lang/comments/aryu3q/creating_a_simple_mixin/)
 * [Walking through the directory](https://www.reddit.com/r/elena_lang/comments/axkpk8/walking_the_directory/)
 * [Basic type conversions](https://www.reddit.com/r/elena_lang/comments/b63nnu/basic_type_conversions/)
-* [Preloaded code](https://www.reddit.com/r/elena_lang/comments/b9a9zx/preloaded_code/)

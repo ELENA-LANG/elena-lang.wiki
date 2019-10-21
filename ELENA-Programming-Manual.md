@@ -1306,18 +1306,18 @@ The result will be:
 
 The opposite construct is **UNTIL**. It repeats the code until the condition is true. Let's repeat the code while the number is not zero:
 
-   import extensions;
-   
-   public program()
-   {
-       var n := 23;
-       until(n == 0)
-       {
-          console.printLine(n);
-        
-          n /= 3
-       }
-   }
+    import extensions;
+    
+    public program()
+    {
+        var n := 23;
+        until(n == 0)
+        {
+           console.printLine(n);
+         
+           n /= 3
+        }
+    }
 
 The output will be:
 

@@ -46,6 +46,7 @@ Content
     + [Abstract classes](#abstract-classes)
     + [Interfaces](#interfaces)
     + [Singletons](#singletons)
+    + [Structs](#structs)
 
 ## Overview
 A programming language is a mammoth task to develop and to learn. So encountering a new language you may ask: why another
@@ -1918,3 +1919,31 @@ with the same result:
     I'm notified
         
 #### Singletons
+
+Singletons are special classes which should no be initialized (constructors are not allowed) and only a single instance exists. Singletons are mostly stateless (though they may have static fields).
+
+The singleton class is declared with **singleton** attribute. It can be used directly using a class reference:
+
+    import extensions;
+    
+    public singleton StringHelpers
+    {
+        // Gets the first character of a string.
+        char first(string str)
+        {
+            ^ str[0]
+        }
+    }
+    
+    public program()
+    {
+        var str := "My string";
+        
+        console.printLine("Calling StringHelpers.First(""",str,""")=", StringHelpers.first(str))
+    }
+
+The output will be:
+
+    Calling StringHelpers.First("My string")=M
+
+#### Structs

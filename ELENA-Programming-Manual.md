@@ -49,6 +49,7 @@ Content
     + [Structs](#structs)
     + [Strings](#strings)
     + [Extensions](#extensions) 
+    + [Sealed / Closed Classes](#sealed--closed-classes)
 
 ## Overview
 A programming language is a mammoth task to develop and to learn. So encountering a new language you may ask: why another

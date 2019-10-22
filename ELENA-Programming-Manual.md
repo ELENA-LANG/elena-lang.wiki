@@ -47,6 +47,8 @@ Content
     + [Interfaces](#interfaces)
     + [Singletons](#singletons)
     + [Structs](#structs)
+    + [Strings](#strings)
+    + [Extensions](#extensions) 
 
 ## Overview
 A programming language is a mammoth task to develop and to learn. So encountering a new language you may ask: why another
@@ -1952,3 +1954,156 @@ The output will be:
 #### Structs
 
 Structs are special kind of classes which are stored in-place, rather than by reference in the memory heap. Structs are sealed (meaning they cannot be inherited). They hold mostly small data values (such as numbers, handlers, pointers). All primitive data handlers are structs.
+
+Struct fields can be either primitive or another structures. No reference types are allowed. All fields should be strong typed for that reason.
+
+In most cases the use of structs is quite straightforward.
+
+    import extensions;
+    
+    // declaring a struct
+    struct Record
+    {
+       // declaring struct fields
+       int x;
+       int y;
+       
+       // declaring struct constructor
+       constructor(int x, int y)
+       {
+           // using this prefix to distinguish a class member from the local one
+           this x := x;
+           this y := y
+       }
+       
+       printMe()
+       {
+           console.printLine("Record(",x,",",y,")");
+       }
+    }    
+    
+    public program()
+    {
+        // creating a struct
+        auto r := new Record(2, 4);
+        
+        // invoking struct method
+        r.printMe()
+    }
+
+The result will be:
+
+    Record(2,4)
+
+Note that structs are stored in-place. It means that in our example the object was declared in the method stack. Every time it is used as a weak type, it will be boxed and unboxed after the operation. To improve performance we can declare a struct to be a constant one to avoid unboxing operation. For example all numbers are constant structs:
+
+    // declaring a constant struct
+    public const struct IntNumber : IntBaseNumber
+    {
+        // a field is a primitive 32-bit integer type   
+        embeddable __int theValue[4];
+    ...
+ 
+#### Strings
+
+Strings are special type of classes (both structs and nonstructural classes) which is used to contain the arrays. As a result the class length is variable. No default constructors (without parameters) are allowed.
+
+    public const struct String : BaseValue
+    {
+        __string byte[] theArray;
+    
+        constructor allocate(int size)
+            = new byte[](size + 1);
+
+It may contain only a single field markred as **__string** one.
+
+#### Extensions
+
+Extensions are special stateless classes used to declare extension methods. Extension methods allow you to extend the original class functionality without creating a new derived type, recompiling, or otherwise modifying the original type. Every method declared in an extension class is an extension method.
+
+In normal cases extension classes is never used directly (except using in mixins). To be used in other modules they should be declared as a public one. To start to use the extension it is enough to declare it in the same namespace as the code where it will be used. If the extension is declared in another module, it should be included into the code (using **import** statement).
+
+    import extensions;
+    
+    // declaring an extension
+    public extension MyExtension
+    {
+        // every member of the extension is an extension method
+        printMe()
+        {
+            console.printLine("I'm printing ", self);
+        }
+    }
+    
+    public program()
+    {
+        // invoking an extension method for various types
+        2.printMe();
+        "abc".printMe();
+        2.3r.printMe()
+    }
+
+The result is:
+
+    I'm printing 2
+    I'm printing abc
+    I'm printing 2.3
+
+Extensions methods are used in ELENA in many places. For example **print** and **printLine** are extension variadic methods. If the class already have the method with the same name it will be used instead of extension one. For example if we extend our previous example with a new class containing the method **printMe**
+
+    MyClass
+    {
+        printMe()
+        {
+            console.printLine("I'm printing myself");
+        }
+    }
+    
+    public program()
+    {
+        auto o := new MyClass();
+        o.printMe();
+    }
+
+The correct method will be invoked:
+
+    I'm printing myself
+
+But if the object is of weak type, the extension will be called:
+
+    public program()
+    {
+        var o := new MyClass();
+        o.printMe();
+    }
+
+The output will be:
+
+    I'm printing mytest'$private'MyClass
+
+So it is a good practice not to mix the extension and normal method names.
+
+Extensions can be weak one, meaning that they can extends any object (or instances of **system'Object** class). But we could always specify the exact extension target:
+
+// declaring an extension of MyClass
+public extension MyStrongExtension : MyClass
+{
+    printMe()
+    {
+        console.printLine("I'm printing MyClass");
+    }
+}
+
+MyClass
+{
+}
+
+public program()
+{
+    auto o := new MyClass();
+    o.printMe();
+}
+
+The output will be:
+
+    I'm printing MyClass

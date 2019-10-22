@@ -2085,24 +2085,24 @@ So it is a good practice not to mix the extension and normal method names.
 
 Extensions can be weak one, meaning that they can extends any object (or instances of **system'Object** class). But we could always specify the exact extension target:
 
-// declaring an extension of MyClass
-public extension MyStrongExtension : MyClass
-{
-    printMe()
+    // declaring an extension of MyClass
+    public extension MyStrongExtension : MyClass
     {
-        console.printLine("I'm printing MyClass");
+        printMe()
+        {
+            console.printLine("I'm printing MyClass");
+        }
     }
-}
-
-MyClass
-{
-}
-
-public program()
-{
-    auto o := new MyClass();
-    o.printMe();
-}
+    
+    MyClass
+    {
+    }
+    
+    public program()
+    {
+        auto o := new MyClass();
+        o.printMe();
+    }
 
 The output will be:
 

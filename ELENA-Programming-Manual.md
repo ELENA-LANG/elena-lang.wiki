@@ -2107,3 +2107,7 @@ Extensions can be weak one, meaning that they can extends any object (or instanc
 The output will be:
 
     I'm printing MyClass
+
+It is possible to have several extension method with the same name as long as the extension targets are not the same.
+   
+#### Sealed / Closed Classes

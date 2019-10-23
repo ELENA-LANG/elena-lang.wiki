@@ -2138,7 +2138,7 @@ Closed classes can be inherited but no new methods (private ones or new fields a
 
 ### Fields
 
-A field is a variable that is declared in a class or struct. Fields are class members and used to hold its state. Fields can be weak (or of system'Object type) or strong ones. Struct fields may be primitive. Both fixed size and dynamic arrays are supported. All fields are private ones. They cannot be accessed outside its class.
+A field is a variable that is declared in a class or struct. Fields are class members and used to hold its state. Fields can be weak (or of system'Object type) or strong ones. Struct fields may be primitive or another structs. They cannot be weak. Both fixed size and dynamic arrays are supported. All fields are private ones. They cannot be accessed outside its class.
 
 #### Class Fields
 

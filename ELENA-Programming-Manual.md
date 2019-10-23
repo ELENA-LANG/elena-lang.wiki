@@ -51,7 +51,7 @@ Content
     + [Extensions](#extensions) 
     + [Sealed / Closed Classes](#sealed--closed-classes)
   + [Fields](#fields)
-    + [Class Fields](#class_fields)
+    + [Class Fields](#class-fields)
     + [Field Initializer](#field-initializer)
 
 ## Overview

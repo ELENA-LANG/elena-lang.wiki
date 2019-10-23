@@ -2142,7 +2142,7 @@ A field is a variable that is declared in a class or struct. Fields are class me
 
 #### Class Fields
 
-A class field should be declared inside the class body. **Field** and type attributes is optional.
+A class field should be declared inside the class body. **Field** and type attributes are optional.
 
     class MyClass
     {

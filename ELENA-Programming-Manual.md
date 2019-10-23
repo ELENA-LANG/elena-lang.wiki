@@ -50,6 +50,7 @@ Content
     + [Strings](#strings)
     + [Extensions](#extensions) 
     + [Sealed / Closed Classes](#sealed--closed-classes)
+  + [Fields](#fields)
 
 ## Overview
 A programming language is a mammoth task to develop and to learn. So encountering a new language you may ask: why another
@@ -2112,3 +2113,25 @@ The output will be:
 It is possible to have several extension method with the same name as long as the extension targets are not the same.
    
 #### Sealed / Closed Classes
+
+**Sealed** and **closed** attributes are used to improve the performance of the operations with the classes. A sealed class cannot be inherited. As a result the compiler may generate direct method calls for this class (of course when the type is known). All structs and singletons are sealed by default. Declaring a sealed class is quite simple:
+
+    sealed class MySealedClass
+    {
+    }
+
+Closed classes can be inherited but no new methods (private ones or new fields are allowed). All interfaces are closed. When the type is closed, the compiler may use a method table to resolve the method call.
+
+    closed class MyBaseClass
+    {
+        // declaring a "virtual" method
+        myMethod() {}
+    }
+    
+    class MyChileClass : MyBaseClass
+    {
+        // overriding a method
+        myMethod() {}
+    }
+
+### Fields

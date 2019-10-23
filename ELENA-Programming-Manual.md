@@ -2190,7 +2190,7 @@ The fields can be accessed in the method by their name.
 
 The output will be:
 
-   MyClass.x=2
+    MyClass.x=2
 
 If a local variable and a field names are the same we may use **this** prefix to tell a field apart:
 

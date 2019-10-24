@@ -53,7 +53,7 @@ Content
   + [Fields](#fields)
     + [Class Fields](#class-fields)
     + [Field Initializer](#field-initializer)
-    + [Constant fields](constant-fields)
+    + [Constant fields](#constant-fields)
 
 ## Overview
 A programming language is a mammoth task to develop and to learn. So encountering a new language you may ask: why another

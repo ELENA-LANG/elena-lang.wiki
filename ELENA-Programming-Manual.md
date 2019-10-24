@@ -53,6 +53,7 @@ Content
   + [Fields](#fields)
     + [Class Fields](#class-fields)
     + [Field Initializer](#field-initializer)
+    + [Constant fields](constant-fields)
 
 ## Overview
 A programming language is a mammoth task to develop and to learn. So encountering a new language you may ask: why another
@@ -2261,6 +2262,11 @@ And of course we could use it for initializing class fields right in the code:
     {
         int x := 0;
         int y := 0;
+        
+        printMe()
+        {
+            console.printLine("x:",x,",y:",y)
+        }
     }
     
     public program()
@@ -2271,4 +2277,12 @@ And of course we could use it for initializing class fields right in the code:
             
             this y := 2; 
         };
+        
+        p.printMe()
     }
+
+And the output is:
+
+    x:1,y:2
+
+#### Constant fields

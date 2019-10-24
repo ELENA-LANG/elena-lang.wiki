@@ -2225,3 +2225,50 @@ The output will be:
     MyClass.x=3
 
 #### Field Initializer
+
+Constructors are traditional place to initialize the fields. But in some cases it is more convenient to do it in place, after the declaration.  
+
+    class Record
+    {
+        // an initialization expression can be a constant
+        int x := 0;
+
+        // it can be a result of operations  
+        string y := "My" + "String";
+
+        // or class creation  
+        z := new Object(); 
+    }
+
+In this case, we could not declare a constructor at all and use the default one:
+
+    public program()
+    {
+        var p := new Record();
+    }
+
+An initialization expression can be used alone, for example in the derived classes. In this case we have to use **this** qualifier:
+
+    class MySpecialRecord : Record
+    {
+        // we have to use this prefix to initialize already existing fields
+        this x := 2; 
+    } 
+
+And of course we could use it for initializing class fields right in the code:
+
+    struct Point
+    {
+        int x := 0;
+        int y := 0;
+    }
+    
+    public program()
+    {
+        var p := new Point::
+        {
+            this x := 1;
+            
+            this y := 2; 
+        };
+    }

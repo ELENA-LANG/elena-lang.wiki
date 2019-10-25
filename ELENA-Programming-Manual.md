@@ -54,6 +54,7 @@ Content
     + [Class Fields](#class-fields)
     + [Field Initializer](#field-initializer)
     + [Constant fields](#constant-fields)
+    + [Static fields](#static-fields)
 
 ## Overview
 A programming language is a mammoth task to develop and to learn. So encountering a new language you may ask: why another
@@ -2286,3 +2287,26 @@ And the output is:
     x:1,y:2
 
 #### Constant fields
+
+Constant fields are special type of class fields which can be initialized only in class constructors.
+
+    class MyClass
+    {
+        // declaring a contant field
+        const int x;
+        
+        constructor(int x)
+        {
+            // have to be initialized in the constructor
+            this x := x
+        }
+        
+        printMe()
+        {
+            // can be used in class methods but cannot be changed
+            console.printLine("MyClass.x=",x)
+        }
+    }
+
+#### Static fields
+

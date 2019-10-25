@@ -55,6 +55,7 @@ Content
     + [Field Initializer](#field-initializer)
     + [Constant fields](#constant-fields)
     + [Static fields](#static-fields)
+    + [Static constant fields](#static-constant-fields)
 
 ## Overview
 A programming language is a mammoth task to develop and to learn. So encountering a new language you may ask: why another
@@ -2309,4 +2310,70 @@ Constant fields are special type of class fields which can be initialized only i
     }
 
 #### Static fields
+
+Static fields are class variables which are shared by all class instances. They can be accessed both from normal and static methods. A value changed in one class instances, will be changed for all class instances. Static fields are inherited by the children classes. But in this case the changes are visible only per class. For example in the following code:
+
+    abstract class Base
+    {
+        // declaring a static field
+        static nameField;
+        
+        // declaring a method to access a static field
+        printName()
+        {
+            console.printLine(nameField)
+        }
+    }
+    
+    // inheriting the base class
+    class A : Base
+    {
+        // setting a value for the class A
+        this nameField := "A";        
+    }
+    
+    class B : Base
+    {
+        // setting a value for the class B
+        this nameField := "B";
+    }
+    
+    public program()
+    {
+        var a := new A();
+        var b := new B();
+        
+        a.printName();
+        b.printName();
+    }
+
+The output will be:
+
+    A
+    B
+
+So the value of a static field changed for the class A is visible only in instances of A and similar for the class B.
+
+Note that singleton my have static fields as well:
+
+    singleton MySingleton
+    {
+        static mySingletonField := "Some value";
+        
+        printMe()
+        {
+            console.printLine(mySingletonField)
+        }
+    }
+    
+    public program()
+    {
+        MySingleton.printMe()
+    }
+
+And the result should be:
+
+    Some value
+
+#### Static constant fields
 

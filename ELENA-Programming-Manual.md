@@ -57,6 +57,8 @@ Content
     + [Static fields](#static-fields)
     + [Static constant fields](#static-constant-fields)
     + [Static sealed fields](#static-sealed-fields)
+    + [Static attribute fields](#static-attribute-fields)
+    + [Dynamic array field](dynamic-array-field)
 
 ## Overview
 A programming language is a mammoth task to develop and to learn. So encountering a new language you may ask: why another
@@ -2437,4 +2439,54 @@ And the result is:
     Hello from Base
 
 As you see sealed static fields are similar to the traditional static fields in the languages like C#.
+
+#### Static attribute fields
+
+Static attribute fields are special case of static fields which value are inherited by the children. They can be used to provide class meta information. For example using so-called accumulator attributes we may extend the class meta information in the derived classes:
+
+    import extensions;
+    
+    class Base
+    {
+        // declaring accumulator attribute
+        attribute object[] theFamily;
+        
+        // adding a reference to the class
+        this theFamily += Base;
+        
+        static printFamily()
+        {
+            console.printLine(theFamily.asEnumerable())
+        }
+    }
+    
+    class A : Base
+    {
+        // adding a reference to the derived class
+        this theFamily += A;
+    }    
+    
+    class B : Base
+    {
+        // adding a reference to the derived class
+        this theFamily += B;
+    }    
+    
+    public program()
+    {
+        console.print("A:");
+        A.printFamily();
+        
+        console.print("B:");
+        B.printFamily();
+    }
+
+The result is:
+
+    A:mytest'$private'Base#class,mytest'$private'A#class
+    B:mytest'$private'Base#class,mytest'$private'B#class
+
+An accumulator attribute of the class A contains the class and its parent. The similar attribute of the class B contains its own copy of the attribute. If a new class will be derived from B, the attribute will be inherited and can be extended further and so on.
+
+#### Dynamic array field
 

@@ -73,6 +73,7 @@ To summarize all of the above, let's name some functions of ELENA:
   * Optional types
   * Multiple dispatching / multi-methods
   * Support of variadic methods
+  * Yieldable methods
   * Closures
   * Mixins
   * Type interfaces / conversions

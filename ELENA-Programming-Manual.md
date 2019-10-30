@@ -56,6 +56,7 @@ Content
     + [Constant fields](#constant-fields)
     + [Static fields](#static-fields)
     + [Static constant fields](#static-constant-fields)
+    + [Static sealed fields](#static-sealed-fields)
 
 ## Overview
 A programming language is a mammoth task to develop and to learn. So encountering a new language you may ask: why another
@@ -2376,4 +2377,63 @@ And the result should be:
     Some value
 
 #### Static constant fields
+
+Static fields can be constant. It means they have to be initialized right after the declaration and cannot be changed in the code.
+
+    class A
+    {
+        // declaring and intializing a constant static field
+        const static classNameField := "A";
+        
+        // declaring a method to access a static field
+        printName()
+        {
+            console.printLine(classNameField )
+        }
+    }
+
+It can be inherited as well and should be initialized for every derived class.
+
+#### Static sealed fields
+
+In case if we do not like to inherit static fields, we have to declare them sealed. In this case they have to be initialized only once.
+
+    abstract class Base
+    {
+        // declaring a static field
+        sealed static nameField := "Hello from Base";
+        
+        // declaring a method to access a static field
+        printName()
+        {
+            console.printLine(nameField)
+        }
+    }    
+    
+    // inheriting the base class
+    class A : Base
+    {
+        constructor() {}
+    }
+    
+    class B : Base
+    {
+        constructor() {}
+    }
+    
+    public program()
+    {
+        var a := new A();
+        var b := new B();
+        
+        a.printName();
+        b.printName();
+    }
+
+And the result is:
+
+    Hello from Base
+    Hello from Base
+
+As you see sealed static fields are similar to the traditional static fields in the languages like C#.
 

@@ -58,6 +58,7 @@ Content
     + [Static constant fields](#static-constant-fields)
     + [Static sealed fields](#static-sealed-fields)
     + [Static attribute fields](#static-attribute-fields)
+    + [Primitive fields](#primitive-fields)
     + [Fixed size array field](#fixed-size-array-field)
     + [Dynamic size array field](#dynamic-size-array-field)
 
@@ -2488,6 +2489,28 @@ The result is:
     B:mytest'$private'Base#class,mytest'$private'B#class
 
 An accumulator attribute of the class A contains the class and its parent. The similar attribute of the class B contains its own copy of the attribute. If a new class will be derived from B, the attribute will be inherited and can be extended further and so on.
+
+#### Primitive fields
+
+Primitive types are boxed into corresponding wrapper structures. To declare such a structure we have to declare a primitive field:
+
+    // declaring an 32bit integer wrapper
+    struct MyIntNumber
+    {
+        embeddable __int theValue[4];
+    } 
+    
+    // declaring an Unicode character wrapper
+    struct MyCharValue
+    {
+        embeddable __raw theValue[4];
+    }
+    
+    // declaring a 64bit floating-point number wrapper
+    struct MyRealNumber
+    {
+        embeddable __float theValue[8];
+    }
 
 #### Fixed size array field
 

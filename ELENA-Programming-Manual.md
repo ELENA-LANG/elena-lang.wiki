@@ -61,6 +61,7 @@ Content
     + [Primitive fields](#primitive-fields)
     + [Fixed size array field](#fixed-size-array-field)
     + [Dynamic size array field](#dynamic-size-array-field)
+  + [Methods](#methods)
 
 ## Overview
 A programming language is a mammoth task to develop and to learn. So encountering a new language you may ask: why another
@@ -2546,3 +2547,5 @@ Arrays are special case of primitive built-in types. The array declaration consi
         constructor allocate(int len)
             = new char[](len);
     }
+
+### Methods

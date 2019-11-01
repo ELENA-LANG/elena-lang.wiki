@@ -58,7 +58,8 @@ Content
     + [Static constant fields](#static-constant-fields)
     + [Static sealed fields](#static-sealed-fields)
     + [Static attribute fields](#static-attribute-fields)
-    + [Dynamic array field](dynamic-array-field)
+    + [Fixed size array field](#fixed-size-array-field)
+    + [Dynamic size array field](#dynamic-size-array-field)
 
 ## Overview
 A programming language is a mammoth task to develop and to learn. So encountering a new language you may ask: why another
@@ -2488,5 +2489,37 @@ The result is:
 
 An accumulator attribute of the class A contains the class and its parent. The similar attribute of the class B contains its own copy of the attribute. If a new class will be derived from B, the attribute will be inherited and can be extended further and so on.
 
-#### Dynamic array field
+#### Fixed size array field
 
+It is possible to declare fixed size array in a data structure. They are useful when you write methods that interop with data sources from other languages or platforms. The array type must be a structure itself. To declare a fixed size array field the field name should be followed by the size constant enclosed in square brackets:
+
+    struct WSADATA
+    {
+        short wVersion;
+        short wHighVersion;
+        // declaring a fixed size arrays of bytes 
+        byte  szDescription[257];
+        byte  szSystemStatus[129];
+    }
+
+#### Dynamic size array field
+
+Arrays are special case of primitive built-in types. The array declaration consists of the element type and empty square brackets (**\[\]**). A primitive arrays are encapsulated into a string classes (both reference and structure ones). The string class must have only one field of an array type with **__string** prefix.
+
+    class MyArray
+    {
+        // declaring an array of system'Object  
+        __string object[] theArray;
+    
+        constructor allocate(int len)
+            = new object[](len);
+    }
+    
+    struct MyString
+    {
+        // declaring an array of system'CharValue
+        __string char[] theArray;
+        
+        constructor allocate(int len)
+            = new char[](len);
+    }

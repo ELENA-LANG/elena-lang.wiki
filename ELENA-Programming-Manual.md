@@ -960,7 +960,7 @@ And the result will be:
 
 ### Functions
 
-In ELENA functions are objects which handle a special message **closure** and may be declared as function literals. They are first-class functions and can be passed, stored either as weak or strong typed ones. Functions can be stateless or memory allocated (closures). A special type of functions - extension ones are supported and may operate the data without actually storing them (forming a temporal mix-in).
+In ELENA functions are objects which handle a special message **function** and may be declared as function literals. They are first-class functions and can be passed, stored either as weak or strong typed ones. Functions can be stateless or memory allocated (closures). A special type of functions - extension ones are supported and may operate the data without actually storing them (forming a temporal mix-in).
 
 A function can be named or anonymous. A named one can be public or private. Anonymous (or function literal) one may encapsulate the referred variables. They can be assigned to variables and handled as normal objects.
 

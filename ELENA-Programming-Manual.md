@@ -2571,3 +2571,11 @@ Code | Mnemonic | Description
 ---- | -------- | -----------
 91h | getai i | acc <= acc[i]
 94h | peekfi i | [fp+i] => acc
+95h | peeksi i | [sp+i] => acc;
+9Ch |  setf i | fp+i => acc
+C0h |  setai i | [sp] => acc[i]
+9Fh |  setm m | m => index
+9Eh |  setr r | r => acc
+BBh | savesi i | [sp:i] <= index
+C4h | storefi i | [fp+i] <= acc 
+C3h | storesi i  | [sp+i] <= acc

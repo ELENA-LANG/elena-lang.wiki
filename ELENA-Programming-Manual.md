@@ -62,6 +62,8 @@ Content
     + [Fixed size array field](#fixed-size-array-field)
     + [Dynamic size array field](#dynamic-size-array-field)
   + [Methods](#methods)
++ [Developer Documentation](#developer-documentation)
+  + [ELENA Byte Codes](#elena-byte-codes)
 
 ## Overview
 A programming language is a mammoth task to develop and to learn. So encountering a new language you may ask: why another
@@ -2549,3 +2551,7 @@ Arrays are special case of primitive built-in types. The array declaration consi
     }
 
 ### Methods
+
+## Developer Documentation
+
+### ELENA Byte Codes

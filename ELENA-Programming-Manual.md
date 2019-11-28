@@ -2555,3 +2555,19 @@ Arrays are special case of primitive built-in types. The array declaration consi
 ## Developer Documentation
 
 ### ELENA Byte Codes
+
+#### ELENA Virtual Machine Registers
+
+Mnemonic | Description
+-------- | -----------
+f(p)     | frame pointer     (positive values - pointing to the current frame, negative - to the previous frame)
+s(p)     | stack pointer     (only positive)
+a(cc)    | accumulator       (ebx)
+index    | data accumulator (edx)
+
+#### Register operations
+
+Code | Mnemonic | Description
+---- | -------- | -----------
+91h | getai i | acc <= acc[i]
+94h | peekfi i | [fp+i] => acc

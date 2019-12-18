@@ -9,19 +9,22 @@ Table of Contents
 
 ## About
 
-ELENA is a general-purpose, object-oriented, polymorphic language with late binding.
+ELENA is a general-purpose language with late binding. It is multi-paradigm, combining features of functional and object-oriented programming. It supports both strong and weak types, run-time conversions, boxing and unboxing primitive types, direct usage of external libraries. Rich set of tools are provided to deal with message dispatching : multi-methods, message qualifying, generic message handlers. Multiple-inheritance can be simulated using mixins and type interfaces. Built-in script engine allows to incorporate custom defined scripts into your applications. Both stand-alone applications and Virtual machine clients are supported.
 
 ### Features
 
-  - Pure polymorphic object oriented language
-  - Mixins
-  - Message multiple dispatching
-  - Virtual machine
-  - Command line 32-bit compiler
-  - GUI IDE & Debugger
-  - Unicode support (utf-8)
+  - Free and open source (MIT licensed)
   - Complete source code
-  - Number of samples
+  - Unicode support (utf-8)
+  - GUI IDE & Debugger
+  - Optional types
+  - Multiple dispatching / multi-methods
+  - Support of variadic methods
+  - Support of yieldable methods
+  - Closures
+  - Mixins
+  - Type interfaces / conversions
+  - Class / code templates
   - Script Engine
 
 The project includes ELENA documentation, standard library source code, 

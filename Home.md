@@ -34,12 +34,6 @@ samples, command-line compiler, IDE.
 * [ELENA Programming Manual](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Programming-Manual)
 * [Basic Code Snippets](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Code-Snippets)
 
-## ELENA 4.x Specification
-
-* [Program Structure, Project Types, Program Entry Point](https://github.com/ELENA-LANG/elena-lang/wiki/Program-Structure,-Project-Types,-Program-Entry-Point)
-* [Grammar](https://github.com/ELENA-LANG/elena-lang/wiki/Grammar)
-* [Class Members : Symbols and Classes](https://github.com/ELENA-LANG/elena-lang/wiki/Class-Members-:-Symbols-and-Classes)
-
 ## Tutorials
 * [Building code at run-time in ELENA, Part 1](https://github.com/ELENA-LANG/tutorials/tree/master/ExpressionTree1)
 * [Building code at run-time in ELENA, Part 2](https://github.com/ELENA-LANG/tutorials/tree/master/ExpressionTree2)

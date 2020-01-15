@@ -4,7 +4,6 @@ Table of Contents
 =================
 + [About](#about)
 + [Documentation](#documentation)
-+ [ELENA 4.x Specification](#elena-4x-specification)
 + [Tutorials](https://github.com/ELENA-LANG/elena-lang/wiki/Tutorials)
 
 ## About

@@ -66,7 +66,7 @@ Content
   + [ELENA Byte Codes](#elena-byte-codes)
 
 ## Overview
-A programming language is a mammoth task to develop and to learn. So encountering a new language you may ask: why another
+A programming language is a huge task to develop and to learn. So encountering a new language you may ask: why another
 programming language? The short answer is to try it a little differently. Why not to treat the message like a normal
 language element with which different operations are possible : loading, passing, modifying, dispatching? Could we do it without using reflection all the way? This was my motivation. ELENA is designed to facilitate writing dynamic, polymorphic code, combing elements of dynamic and static languages.
 
@@ -115,15 +115,15 @@ The project should contain at least one source file - **File->New->Source File**
 
 ### Entry point
 
-A program entry is a main program code which is called at the program startup (after some preparations). When the last statement is executed the program is terminated. Any exception happens in the main code (or in nested one) will be handled by the system handler allowing graceful program exit.
+A program entry is a main program code which is called at the program startup (after some preparations). When the last statement is executed the program is terminated. Any exception happens in the main code (or in nested one) will be catched by the system handler allowing graceful program exit.
 
-To create an entry point we have to declare a public function (or to put it more exactly - a singleton closure) with a name **program** and no arguments in the project root namespace (in the simplest case in any of the project source files). Writing a function is quite straightforward for anyone familiar with C-like languages:
+To create an entry point we have to declare a public function (or to put it more exactly - a closure) with a name **program** and no arguments in the project root namespace (in the simplest case in any of the project source files). Writing a function is quite straightforward for anyone familiar with C-like languages:
 
     public program()
     {
     }
 
-The code is written inside curly brackets and consists of statements. A statement has to be terminated with semicolon (except the last one, where the semicolon is optional). A typical statement is a method call (a massage sending), an operation or a control-flow statement. In our case we will print a text on the system console using **console** symbol. The message argument is a string constant (enclosed in double quotes):
+The code is written inside curly brackets and consists of statements. A statement has to be terminated with semicolon (except the last one, where the semicolon is optional). A typical statement is a method call (a massage sending), an operation or a control-flow statement. In our case we will print a text on the system console using **console** symbol. The message argument is a string literal (enclosed in double quotes):
 
     public program()
     {
@@ -136,7 +136,7 @@ The output will be:
 
 ### Variables
 
-A variable is a named place in the program memory (more exactly in the call stack) which contains a value. In the simplest case it is a reference to an object or null pointer - **nil** value. A variable name may contain any UTF-8 symbols (except special ones, white-spaces; the leading character cannot be a digit) and is case-sensitive. There are no reserved keywords. Variables with duplicate names (declared in the same scope) are not allowed. 
+A variable is a named place in the program memory (more exactly in the function stack) which contains a value. In the simplest case it is a reference to an object or null pointer - **nil** value. A variable name may contain any UTF-8 symbols (except special ones, white-spaces; the leading character cannot be a digit) and is case-sensitive. There are no reserved keywords. Variables with duplicate names (declared in the same scope) are not allowed. 
 
     public program()
     {

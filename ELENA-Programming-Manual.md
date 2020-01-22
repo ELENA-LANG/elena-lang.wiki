@@ -29,7 +29,10 @@ Content
     + [Returning operator](#returning-operator)
     + [Closures](#closures)
     + [Strong-typed arguments](#strong-typed-arguments)
-    + [Message functions](#message-functions)
+  + [First class messages](#first-class-messages)
+    + [Messages](#messages)
+    + [Extension Messages](#extension-messages)
+    + [Message Names](#message-names)
   + [Control Flow](#control-flow)
     + [Boolean type](#boolean-type)
     + [Branching operator](#branching-operator)
@@ -962,7 +965,7 @@ And the result will be:
 
 ### Functions
 
-In ELENA functions are objects which handle a special message **function** and may be declared as function literals. They are first-class functions and can be passed, stored either as weak or strong typed ones. Functions can be stateless or memory allocated (closures). A special type of functions - extension ones are supported and may operate the data without actually storing them (forming a temporal mix-in).
+In ELENA functions are objects which handle a special message **function** and may be declared as function literals. They are first-class functions and can be passed, stored either as weak or strong typed ones. Functions can be stateless or memory allocated (closures). A special type of functions - extension ones are supported and may handle the data without actually storing them (forming a temporal mix-in).
 
 A function can be named or anonymous. A named one can be public or private. Anonymous (or function literal) one may encapsulate the referred variables. They can be assigned to variables and handled as normal objects.
 
@@ -1106,26 +1109,48 @@ The result is
     2,3
     3,2
 
-#### Message functions
+### First class messages
 
-In ELENA a message can be invoked using a special function **system'Message** which contains this message value. It can be created dynamically or using a message literal. The message literal consists of a prefix attribute **mssgconst**, the message name and the number of parameters enclosed in the square brackets:
+First class messages are special type of functions. They are used to dynamically invoke messages and extensions. The messages are first-class functions, they can be stored, passed or created.
 
-    mssgconst writeLine[1](console,"Hello");
+#### Messages
+
+In ELENA a message can be invoked using a special function **system'Message**. The first parameter is the message target. 
+The rest is a message argument list. The number of arguments should match the message parameter counter. The function returns the result of invoked operation. If no handler is found the exception is raise.
+
+The message function can be created dynamically or using a message literal. The message literal consists of a prefix attribute **mssg**, the message name and the number of parameters enclosed in the square brackets:
+
+    var message := mssg writeLine[1];
+    message(console,"Hello");
 
 The result is:
 
     Hello
 
-An extension message is invoked by **system'ExtensionMssage**. It contains the message value and a reference to the extension class. Similar extension literal  consists of a prefix attribute **mssgconst**, the message name, the extension reference in angle brackets and the number of parameters enclosed in the square brackets:
+#### Extension messages
+
+An extension message is invoked by **system'ExtensionMssage**. It contains the message value and a reference to the extension class. Similar extension literal  consists of a prefix attribute **mssg**, the message name, the extension reference in angle brackets and the number of parameters enclosed in the square brackets:
 
     var n := RealNumber.Pi / 2;
-    var f := mssgconst sin<system'math'mathOp>[0];
+    var f := mssg sin<system'math'mathOp>[0];
     
     console.printLine(f(n));
 
 The result is:
 
     1.0
+
+#### Message names
+
+If the number of arguments can be different we may use the message name function. The message name literal starts with a prefix **subj** and a message name. The argument counter is not included.
+
+   var m := subj print;
+   m(console,"Hello");
+   m(console," ","World","!");
+
+The result is:
+
+   Hello World! 
 
 ### Control Flow
 

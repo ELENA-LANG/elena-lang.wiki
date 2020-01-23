@@ -1647,7 +1647,7 @@ Declaring and using classes is straightforward for anyone familiar with C-like o
         // declaring a field named a
         field a;
         
-        // declaring an implicit constructor
+        // declaring a default constructor
         constructor()
         {
             a := "Some value"
@@ -1718,7 +1718,7 @@ The output will be:
 
 The parent clause should follow the class name and be introduced with a colon. To override the method we have only declare it once again with the same name and signature.
 
-In ELENA a type (or a class) can be used directly in the code like any other symbols. The only difference that we cannot invoke implicit constructor. The explicit one should be used instead.
+In ELENA a type (or a class) can be used directly in the code like any other symbols. The only difference that we cannot invoke the default constructor. The named constructors should be used instead. *NOTE : the default constructor will be called automatically.*
 
     import extensions;
     
@@ -1727,7 +1727,7 @@ In ELENA a type (or a class) can be used directly in the code like any other sym
     {
         field a;
         
-        // implicit constructor
+        // default constructor
         constructor()
         {
             a := "a"
@@ -1735,8 +1735,9 @@ In ELENA a type (or a class) can be used directly in the code like any other sym
         
         // explicit constructor named new
         constructor new()
-            // invoking an implicit constructor
-            <= ();
+        {
+            // default constructor is called automatically
+        }
     }
     
     // declaring a class named B
@@ -1744,7 +1745,7 @@ In ELENA a type (or a class) can be used directly in the code like any other sym
     {
         field b;
         
-        // implicit constructor
+        // default constructor
         constructor()
         {
             b := 2
@@ -1752,8 +1753,9 @@ In ELENA a type (or a class) can be used directly in the code like any other sym
         
         // explicit constructor named new
         constructor new()
-            // invoking an implicit constructor
-            <= ();    
+        {
+            // default constructor is called automatically
+        }
     }
     
     // factory function
@@ -1857,7 +1859,7 @@ it is unpractical, because we cannot extends the class functionality. Instead we
     // declaring an interface
     interface IObserver
     {
-        // declaring an inteeface method to be implemented
+        // declaring an interface method to be implemented
         abstract notify() {}
     }
     
@@ -1877,7 +1879,7 @@ it is unpractical, because we cannot extends the class functionality. Instead we
         }
     }
     
-    // simply routine to invoke the interface
+    // simple routine to invoke the interface
     sendNotification(IObserver observer)
     {
         observer.notify()
@@ -1908,7 +1910,7 @@ The class may implement several interfaces (so we may by-pass a problem with a s
     // declaring an interface
     interface IObserver
     {
-        // declaring an inteeface method to be implemented
+        // declaring an interface method to be implemented
         abstract notify() {}
     }
     
@@ -1934,7 +1936,7 @@ The class may implement several interfaces (so we may by-pass a problem with a s
         }
     }
     
-    // simply routine to invoke the interface
+    // simple routine to invoke the interface
     sendNotification(IObserver observer)
     {
         observer.notify()
@@ -2574,6 +2576,8 @@ Arrays are special case of primitive built-in types. The array declaration consi
         constructor allocate(int len)
             = new char[](len);
     }
+
+### Constructors
 
 ### Methods
 

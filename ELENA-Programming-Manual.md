@@ -1965,9 +1965,9 @@ with the same result:
         
 #### Singletons
 
-Singletons are special classes which should no be initialized (constructors are not allowed) and only a single instance exists. Singletons are mostly stateless (though they may have static fields). They are always sealed.
+Singletons are special classes which cannot be initialized (constructors are not allowed) and only a single instance exists. Singletons are mostly stateless (though they may have static fields). They are always sealed.
 
-The singleton class is declared with **singleton** attribute. It can be used directly using a class reference:
+The singleton class is declared with **singleton** attribute. It can be referred directly using a class reference:
 
     import extensions;
     
@@ -2058,13 +2058,13 @@ Strings are special type of classes (both structs and nonstructural classes) whi
         constructor allocate(int size)
             = new byte[](size + 1);
 
-It may contain only a single field markred as **__string** one.
+It may contain only a single field marked as **__string** one.
 
 #### Extensions
 
 Extensions are special stateless classes used to declare extension methods. Extension methods allow you to extend the original class functionality without creating a new derived type, recompiling, or otherwise modifying the original type. Every method declared in an extension class is an extension method.
 
-In normal cases extension classes is never used directly (except using in mixins). To be used in other modules they should be declared as a public one. To start to use the extension it is enough to declare it in the same namespace as the code where it will be used. If the extension is declared in another module, it should be included into the code (using **import** statement).
+In normal cases extension classes is never used directly (except in mixins). To be used in other modules they should be declared as a public one. To start to use the extension it is enough to declare it in the same namespace as the code where it will be used. If the extension is declared in another module, the module should be included into the code (using **import** statement).
 
     import extensions;
     
@@ -2153,6 +2153,48 @@ The output will be:
 
 It is possible to have several extension method with the same name as long as the extension targets are not the same.
    
+The extension may be resolved both in compile and run time. The compiler tries to resolve all extensions directly. But if there are several similar extensions it will generate a run-time dispatcher. 
+
+    // declaring classes
+    A;
+    B;
+    
+    // declaring several strong-typed extensions with the same name
+    extension AOp : A
+    {
+        // extending an instance of A 
+        whoAmI()
+        {
+            console.printLine("I'm instance of A")
+        }
+    }
+    
+    extension BOp : B
+    {
+        // extending an instance of B 
+        whoAmI()
+        {
+            console.printLine("I'm instance of B")
+        }
+    }
+    
+    public program()
+    {
+        // declaring weak-typed variables
+        var a := new A();
+        var b := new B();
+    
+        // resolving an extension in compile-time is not possible
+        // so the run-time dispatcher will be used
+        a.whoAmI();
+        b.whoAmI();
+    }
+
+The output will be:
+
+    I'm instance of A
+    I'm instance of B
+
 #### Sealed / Closed Classes
 
 **Sealed** and **closed** attributes are used to improve the performance of the operations with the classes. A sealed class cannot be inherited. As a result the compiler may generate direct method calls for this class (of course when the type is known). All structs and singletons are sealed by default. Declaring a sealed class is quite simple:

@@ -18,7 +18,7 @@ ELENA is a general-purpose language with late binding. It is multi-paradigm, com
   - GUI IDE & Debugger
   - Optional types
   - Multiple dispatching / multi-methods
-  - Method return dispatching
+  - Returning Multiple Values
   - Support of variadic methods
   - Support of yieldable methods
   - Closures

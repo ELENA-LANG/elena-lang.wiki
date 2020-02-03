@@ -56,7 +56,7 @@ Content
   + [Fields](#fields)
     + [Class Fields](#class-fields)
     + [Field Initializer](#field-initializer)
-    + [Constant fields](#constant-fields)
+    + [Readonly fields](#readonly-fields)
     + [Static fields](#static-fields)
     + [Static constant fields](#static-constant-fields)
     + [Static sealed fields](#static-sealed-fields)
@@ -2365,14 +2365,14 @@ And the output is:
 
     x:1,y:2
 
-#### Constant fields
+#### Readonly fields
 
-Constant fields are special type of class fields which can be initialized only in class constructors.
+Read-only fields are special type of class fields which can be initialized only in class constructors. To declare read-only field we have to use **readonly** attribute. All fields of constant classes or structures are read-only.
 
     class MyClass
     {
-        // declaring a contant field
-        const int x;
+        // declaring a readonly field
+        readonly int x;
         
         constructor(int x)
         {

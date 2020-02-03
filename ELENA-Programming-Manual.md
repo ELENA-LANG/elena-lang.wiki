@@ -59,8 +59,6 @@ Content
     + [Readonly fields](#readonly-fields)
     + [Static fields](#static-fields)
     + [Class Constants](#class-constants)
-    + [Static sealed fields](#static-sealed-fields)
-    + [Static attribute fields](#static-attribute-fields)
     + [Primitive fields](#primitive-fields)
     + [Fixed size array field](#fixed-size-array-field)
     + [Dynamic size array field](#dynamic-size-array-field)
@@ -2389,7 +2387,7 @@ Read-only fields are special type of class fields which can be initialized only 
 
 #### Static fields
 
-Static fields are class variables which are shared by all class instances. They can be accessed both from normal and static methods. A value changed in one class instances, will be changed for all class instances. Note that static fields are not inherited by the children classes. 
+Static fields are class variables which are shared by all class instances. They can be accessed both from normal and static methods. A value changed in one class instances, will be changed for all class instances. Note that static fields are not inherited by the children classes (similar to the traditional static fields in the languages like C#.). 
 
 Let's implement a singleton pattern (*Note that we declare a dynamic singleton to tell apart from a static singleton*):
 
@@ -2456,75 +2454,14 @@ And the result should be:
 
 #### Class Constants
 
-Static fields can be constant. It means they have to be initialized right after the declaration and cannot be changed in the code.
-
-    class A
-    {
-        // declaring and initializing a constant static field
-        const static classNameField := "A";
-        
-        // declaring a method to access a static field
-        printName()
-        {
-            console.printLine(classNameField )
-        }
-    }
-
-It can be inherited as well and should be initialized for every derived class.
-
-#### Static sealed fields
-
-In case if we do not like to inherit static fields, we have to declare them sealed. In this case they have to be initialized only once.
-
-    abstract class Base
-    {
-        // declaring a static field
-        sealed static nameField := "Hello from Base";
-        
-        // declaring a method to access a static field
-        printName()
-        {
-            console.printLine(nameField)
-        }
-    }    
-    
-    // inheriting the base class
-    class A : Base
-    {
-        constructor() {}
-    }
-    
-    class B : Base
-    {
-        constructor() {}
-    }
-    
-    public program()
-    {
-        var a := new A();
-        var b := new B();
-        
-        a.printName();
-        b.printName();
-    }
-
-And the result is:
-
-    Hello from Base
-    Hello from Base
-
-As you see sealed static fields are similar to the traditional static fields in the languages like C#.
-
-#### Static attribute fields
-
-Static attribute fields are special case of static fields which value are inherited by the children. They can be used to provide class meta information. For example using so-called accumulator attributes we may extend the class meta information in the derived classes:
+Class constants are the special case of static fields which value are inherited by the children. Class constants may be initialized only by in-place initializers (in compile-time). They can be used to provide class meta information. For example using so-called accumulator constants we may extend the class meta information in the derived classes:
 
     import extensions;
     
     class Base
     {
         // declaring accumulator attribute
-        attribute object[] theFamily;
+        const object[] theFamily;
         
         // adding a reference to the class
         this theFamily += Base;

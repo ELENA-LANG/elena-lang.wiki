@@ -2391,9 +2391,11 @@ Read-only fields are special type of class fields which can be initialized only 
 
 Static fields are class variables which are shared by all class instances. They can be accessed both from normal and static methods. A value changed in one class instances, will be changed for all class instances. Note that static fields are not inherited by the children classes. 
 
+Let's implement a singleton pattern (*Note that **singleton** attribute means that we declare a static singleton*):
+
     import extensions;
     
-    public class Singleton
+    public class DynamicSingleton
     {
         // declare a private constructor to prevent the class 
         // from direct use
@@ -2405,16 +2407,16 @@ Static fields are class variables which are shared by all class instances. They 
         }
         
         // declaring a static field
-        static Singleton instance;
+        static DynamicSingleton instance;
         
         // declaring a static property to access the field
-        static Singleton Instance
+        static DynamicSingleton Instance
         {
             get()
             {
                 if (instance == nil)
                 {
-                    instance := new Singleton();
+                    instance := new DynamicSingleton();
                 };
                 
                 ^ instance
@@ -2424,14 +2426,12 @@ Static fields are class variables which are shared by all class instances. They 
     
     public program()
     {
-        Singleton.Instance.callMe();
+        DynamicSingleton.Instance.callMe();
     }
 
 The output will be:
 
-    
-
-So the value of a static field changed for the class A is visible only in instances of A and similar for the class B.
+    I'm a singleton
 
 Note that singleton my have static fields as well:
 
@@ -2452,7 +2452,7 @@ Note that singleton my have static fields as well:
 
 And the result should be:
 
-    I'm a singleton
+    some value
 
 #### Class Constants
 

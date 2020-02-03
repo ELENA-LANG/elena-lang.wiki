@@ -58,7 +58,7 @@ Content
     + [Field Initializer](#field-initializer)
     + [Readonly fields](#readonly-fields)
     + [Static fields](#static-fields)
-    + [Class Constants](#Class Constants)
+    + [Class Constants](#class-constants)
     + [Static sealed fields](#static-sealed-fields)
     + [Static attribute fields](#static-attribute-fields)
     + [Primitive fields](#primitive-fields)

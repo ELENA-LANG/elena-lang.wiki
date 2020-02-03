@@ -2391,7 +2391,7 @@ Read-only fields are special type of class fields which can be initialized only 
 
 Static fields are class variables which are shared by all class instances. They can be accessed both from normal and static methods. A value changed in one class instances, will be changed for all class instances. Note that static fields are not inherited by the children classes. 
 
-Let's implement a singleton pattern (*Note that **singleton** attribute means that we declare a static singleton*):
+Let's implement a singleton pattern (*Note that we declare a dynamic singleton to tell apart from a static singleton*):
 
     import extensions;
     
@@ -2433,7 +2433,7 @@ The output will be:
 
     I'm a singleton
 
-Note that singleton my have static fields as well:
+Static singleton (declared with **singleton** attribute) may have static fields as well:
 
     singleton MySingleton
     {

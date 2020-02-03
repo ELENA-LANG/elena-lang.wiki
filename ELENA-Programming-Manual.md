@@ -58,7 +58,7 @@ Content
     + [Field Initializer](#field-initializer)
     + [Readonly fields](#readonly-fields)
     + [Static fields](#static-fields)
-    + [Static constant fields](#static-constant-fields)
+    + [Class Constants](#Class Constants)
     + [Static sealed fields](#static-sealed-fields)
     + [Static attribute fields](#static-attribute-fields)
     + [Primitive fields](#primitive-fields)
@@ -2389,46 +2389,47 @@ Read-only fields are special type of class fields which can be initialized only 
 
 #### Static fields
 
-Static fields are class variables which are shared by all class instances. They can be accessed both from normal and static methods. A value changed in one class instances, will be changed for all class instances. Static fields are inherited by the children classes. But in this case the changes are visible only per class. For example in the following code:
+Static fields are class variables which are shared by all class instances. They can be accessed both from normal and static methods. A value changed in one class instances, will be changed for all class instances. Note that static fields are not inherited by the children classes. 
 
-    abstract class Base
+    import extensions;
+    
+    public class Singleton
     {
-        // declaring a static field
-        static nameField;
+        // declare a private constructor to prevent the class 
+        // from direct use
+        private constructor() {}
         
-        // declaring a method to access a static field
-        printName()
+        callMe()
         {
-            console.printLine(nameField)
+            console.printLine("I'm a singleton")
         }
-    }
-    
-    // inheriting the base class
-    class A : Base
-    {
-        // setting a value for the class A
-        this nameField := "A";        
-    }
-    
-    class B : Base
-    {
-        // setting a value for the class B
-        this nameField := "B";
+        
+        // declaring a static field
+        static Singleton instance;
+        
+        // declaring a static property to access the field
+        static Singleton Instance
+        {
+            get()
+            {
+                if (instance == nil)
+                {
+                    instance := new Singleton();
+                };
+                
+                ^ instance
+            }
+        }
     }
     
     public program()
     {
-        var a := new A();
-        var b := new B();
-        
-        a.printName();
-        b.printName();
+        Singleton.Instance.callMe();
     }
 
 The output will be:
 
-    A
-    B
+    
 
 So the value of a static field changed for the class A is visible only in instances of A and similar for the class B.
 
@@ -2451,15 +2452,15 @@ Note that singleton my have static fields as well:
 
 And the result should be:
 
-    Some value
+    I'm a singleton
 
-#### Static constant fields
+#### Class Constants
 
 Static fields can be constant. It means they have to be initialized right after the declaration and cannot be changed in the code.
 
     class A
     {
-        // declaring and intializing a constant static field
+        // declaring and initializing a constant static field
         const static classNameField := "A";
         
         // declaring a method to access a static field

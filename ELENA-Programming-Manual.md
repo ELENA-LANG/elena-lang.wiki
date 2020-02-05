@@ -1391,7 +1391,7 @@ If we need to execute the loop at least once whatever condition is, we have to u
             factorial *= counter;
             counter -= 1
         }
-        while:(counter > 0);
+        while(counter > 0);
         
         console.printLine(factorial)
     }

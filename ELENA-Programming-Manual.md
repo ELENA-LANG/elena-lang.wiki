@@ -1269,10 +1269,17 @@ Alternatively only else part can be written:
         console.printLine("n!=2")
     }
  
-If the code brackets contains only single statement we may write the statement directly after colon:
+If the code brackets contains only single statement we may write the statement directly - if it is the last block:
 
-    if(n == 2):console.printLine("n==2")
-    else:console.printLine("n!=2")
+    if(n == 2)
+       console.printLine("n==2");
+
+or after comma if there are else part:
+
+    if(n == 2)
+       console.printLine("n==2"),
+    else
+       console.printLine("n!=2");
 
 #### Looping statements
 
@@ -1299,6 +1306,16 @@ The result will be:
     2
     3
     4
+
+Similar if the loop body contains only single statement we may omit the brackets:
+
+    import extensions;
+    
+    public program()
+    {
+        for (var i := 0, i < 5, i += 1)
+            console.printLine(i)
+    }
 
 If we need to execute an iteration step before the condition check we may skip the last expression. In this case the first expression will both initialize and iterate the loop variable on every step. The condition (second expression) will work similar, the loop continues until a false value is encountered. As a result the iteration step is guarantee to be executed at least once.
 
@@ -1426,7 +1443,7 @@ To handle it we have to write **TRY-CATCH** or **TRY-FINALLY** constructs.
         {
             console.printLine("The result is ", divide(l,r))
         }
-        catch:(InvalidArgumentException e)
+        catch(InvalidArgumentException e)
         {
             console.printLine("The second argument cannot be a zero")
         };
@@ -1440,21 +1457,25 @@ The output will be:
 
 An anonymous function declared after **catch** token is invoked if the raised exception matches the function argument list. If we want to handle any standard exception we may use a base exception class:
 
-        catch:(Exception e)
+        catch(Exception e)
         {
             console.printLine("An operation error")
         };
 
-Several exception handlers may be declared:
+Several exception handlers may be declared inside the nested class:
 
-    catch:(InvalidArgumentException e)
+    catch::
     {
-        console.printLine("The second argument cannot be a zero")
+        function(InvalidArgumentException e)
+        {
+           console.printLine("The second argument cannot be a zero")
+        }
+        
+        function(Exception e)
+        {
+            console.printLine("An operation error")
+        }
     }
-    catch:(Exception e)
-    {
-        console.printLine("An operation error")
-    };
 
 In our case both handlers are matched to InvalidArgumentException exception (because InvalidArgumentException is a child of Exception) but the proper exception handler will be raised because it is described early.
 
@@ -1474,7 +1495,7 @@ If we need to execute the code whenever an exception is raised or the code works
         {
             console.printLine("Finally");
         }
-        catch:(Exception e)
+        catch(Exception e)
         {
             console.printLine("Error!");
         }

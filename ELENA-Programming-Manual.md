@@ -2466,7 +2466,8 @@ Class constants are the special case of static fields which value are inherited 
         // adding a reference to the class
         this theFamily += Base;
         
-        static printFamily()
+        // declaring inheritable static method (it will be accessible in all derived classes)
+        sealed static printFamily()
         {
             console.printLine(theFamily.asEnumerable())
         }

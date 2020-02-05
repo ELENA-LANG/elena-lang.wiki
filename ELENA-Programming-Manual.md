@@ -1189,7 +1189,7 @@ A boolean value can be used directly for branching operation. The message **if**
     {
         var n := 2;
         
-        (n == 2).if({ console.printLine("true!") },{ console.printLine("true!") });
+        (n == 2).if({ console.printLine("true!") },{ console.printLine("false!") });
     }
 
 with the result:

@@ -62,6 +62,8 @@ Content
     + [Primitive fields](#primitive-fields)
     + [Fixed size array field](#fixed-size-array-field)
     + [Dynamic size array field](#dynamic-size-array-field)
+  + [Constructors](#constructors)
+    + [Default constructor](#default-constructor)
   + [Methods](#methods)
 + [Developer Documentation](#developer-documentation)
   + [ELENA Byte Codes](#elena-byte-codes)
@@ -2573,6 +2575,10 @@ Arrays are special case of primitive built-in types. The array declaration consi
     }
 
 ### Constructors
+
+Constructors are special routines to create and initialize objects. ELENA supports several types of constructors: default, conversion and named ones. Constructors can be public, internal, protected and private. If no constructors are declared in a class, default one is automatically created. Constructors are standard way to initialize class fields on object creating. Constructors like normal methods can be overloaded both in run and compile time. Singletons and nested classes cannot have constructors.
+
+#### Default constructor
 
 ### Methods
 

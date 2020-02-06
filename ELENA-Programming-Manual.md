@@ -2576,9 +2576,48 @@ Arrays are special case of primitive built-in types. The array declaration consi
 
 ### Constructors
 
-Constructors are special routines to create and initialize objects. ELENA supports several types of constructors: default, conversion and named ones. Constructors can be public, internal, protected and private. If no constructors are declared in a class, default one is automatically created. Constructors are standard way to initialize class fields on object creating. Constructors like normal methods can be overloaded both in run and compile time. Singletons and nested classes cannot have constructors.
+Constructors are special routines to create and initialize objects. ELENA supports several types of constructors: default, conversion and named ones. Constructors can be public, internal, protected or private. If no constructors are declared in a class, default one is automatically created. Constructors are standard way to initialize class fields on object creating. Constructors like normal methods can be overloaded both in run and compile time. Singletons and nested classes cannot have constructors.
 
 #### Default constructor
+
+A default constructor is a constructor without arguments. A class may have only one default constructor. To declare default constructor we have to do following:
+
+    import extensions;
+    
+    A
+    {
+        // declaring default constructor 
+        constructor()
+        {
+        }
+    }    
+    
+    public program()
+    {
+        // create an object using default constructor  
+        var a := new A();
+        
+        console.printLine(a)
+    }
+
+And the output is:
+
+    mylib'$private'A
+
+If no constructors are declared the default one is auto-generated.
+
+    import extensions;
+    
+    // declaring a class without constructors
+    A;
+    
+    public program()
+    {
+        // create an object using default constructor  
+        var a := new A();
+        
+        console.printLine(a)
+    }
 
 ### Methods
 

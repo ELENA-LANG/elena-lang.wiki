@@ -2658,7 +2658,7 @@ The object still can be created if we provide a public named constructor:
         var a := A.new();
     }
 
-*Note that the default constructor is automatically called inside the name constructor.*
+*Note that the default constructor is automatically called inside named constructors.*
 
 The default constructor can be private as well. In this case, class cannot be inherited outside itself:
 

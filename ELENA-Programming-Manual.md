@@ -2580,7 +2580,7 @@ Constructors are special routines to create and initialize objects. ELENA suppor
 
 #### Default constructor
 
-A default constructor is a constructor without arguments. A class may have only one default constructor. To declare default constructor we have to do following:
+A default constructor is an implicit (unnamed) constructor without arguments. A class may have only one default constructor. To declare default constructor we have to do following:
 
     import extensions;
     

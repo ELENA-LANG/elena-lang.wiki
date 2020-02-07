@@ -2674,7 +2674,48 @@ The default constructor can be private as well. In this case, class cannot be in
         var b := new B();
     }
 
-The code will generate an error
+The code will generate an error:
+
+    parent class A cannot be inherited
+
+Unlike **sealed** classes, ones with private constructors can be inherited internally:
+
+abstract A
+{
+    abstract printMe() {}
+    
+    private constructor() {}
+    
+    static A Value1 = new A::
+    {
+        printMe()
+        {
+            console.writeLine("A.Value1")
+        }
+    };
+    
+    static A Value2 = new A::
+    {
+        printMe()
+        {
+            console.writeLine("A.Value2")
+        }
+    };
+}
+
+public program()
+{
+    var a1 := A.Value1;
+    var a2 := A.Value2;
+    
+    a1.printMe();
+    a2.printMe();
+}
+
+The output
+   
+    A.Value1
+    A.Value2
 
 ### Methods
 

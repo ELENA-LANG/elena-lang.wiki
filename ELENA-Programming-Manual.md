@@ -2619,6 +2619,63 @@ If no constructors are declared the default one is auto-generated.
         console.printLine(a)
     }
 
+If the default constructor is internal, it cannot be called outside the module the class is declared in. 
+
+Protected default constructor does not allow to create the class directly. For example the following code cannot 
+be compiled:
+
+    A
+    {
+        protected constructor() {}
+    }
+    
+    public program()
+    {
+        var a := new A();
+    }
+
+The compiler will generate an error:
+
+    default or conversion constructor is not found
+
+The object still can be created if we provide a public named constructor:
+
+    A
+    {
+        // declaring a protected default constructor
+        // which cannot be called outside the class
+        protected constructor() {}
+    
+        // declaring a public named constructor
+        constructor new()
+        {
+        }
+    }
+    
+    public program()
+    {
+        // calling a public named constructor
+        var a := A.new();
+    }
+
+*Note that the default constructor is automatically called inside the name constructor.*
+
+The default constructor can be private as well. In this case, class cannot be inherited outside itself:
+
+    A
+    {
+        private constructor() {}
+    }
+    
+    B : A;
+    
+    public program()
+    {
+        var b := new B();
+    }
+
+The code will generate an error
+
 ### Methods
 
 ## Developer Documentation

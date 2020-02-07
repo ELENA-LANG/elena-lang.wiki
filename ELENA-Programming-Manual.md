@@ -2680,39 +2680,39 @@ The code will generate an error:
 
 Unlike **sealed** classes, ones with private constructors can be inherited internally:
 
-abstract A
-{
-    abstract printMe() {}
-    
-    private constructor() {}
-    
-    static A Value1 = new A::
+    abstract A
     {
-        printMe()
+        abstract printMe() {}
+        
+        private constructor() {}
+        
+        static A Value1 = new A::
         {
-            console.writeLine("A.Value1")
-        }
-    };
+            printMe()
+            {
+                console.writeLine("A.Value1")
+            }
+        };
+        
+        static A Value2 = new A::
+        {
+            printMe()
+            {
+                console.writeLine("A.Value2")
+            }
+        };
+    }
     
-    static A Value2 = new A::
+    public program()
     {
-        printMe()
-        {
-            console.writeLine("A.Value2")
-        }
-    };
-}
+        var a1 := A.Value1;
+        var a2 := A.Value2;
+        
+        a1.printMe();
+        a2.printMe();
+    }
 
-public program()
-{
-    var a1 := A.Value1;
-    var a2 := A.Value2;
-    
-    a1.printMe();
-    a2.printMe();
-}
-
-The output
+The output will be:
    
     A.Value1
     A.Value2

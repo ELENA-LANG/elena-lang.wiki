@@ -64,6 +64,7 @@ Content
     + [Dynamic size array field](#dynamic-size-array-field)
   + [Constructors](#constructors)
     + [Default constructor](#default-constructor)
+    + [Named constructors](#named-constructors)
   + [Methods](#methods)
 + [Developer Documentation](#developer-documentation)
   + [ELENA Byte Codes](#elena-byte-codes)
@@ -2716,6 +2717,147 @@ The output will be:
    
     A.Value1
     A.Value2
+
+#### Named constructors
+
+Named constructors are constructors with explicitly stated names. In many aspects they are similar to static methods and can be called by sending appropriate messages to class symbols. In contrast to static methods, however, they always return the class instance and automatically call the class default constructor. As a result, a class can have several constructors with the same signature but different names. 
+
+    A
+    {
+        // declaring a default constructor
+        constructor()
+        {
+            console.writeLine("default constructor")
+        }
+        
+        // declaring a named constructor with an integer argument
+        constructor new(int arg)
+        {
+            console.writeLine("A.new<int>[2]")
+        }
+        
+        // declaring a second named constructor with an integer argument
+        constructor load(int arg)
+        {
+            console.writeLine("A.load<int>[2]")
+        }
+    }
+    
+    public program()
+    {
+        // creating a class using a default constructor
+        var a1 := new A();        
+        // creating a class using a named constructor
+        // note that default constructor is auto-called  
+        var a2 := A.new(1);
+        // creating a class using a named constructor
+        // note that default constructor is auto-called  
+        var a3 := A.load(1);
+    }
+
+The output will be:
+
+    default constructor
+    default constructor
+    A.new<int>[2]
+    default constructor
+    A.load<int>[2]
+
+If default constructor is not explicitly declared the protected one is auto-generated. As a result it cannot be called outside the class
+
+    A
+    {
+        constructor new(int arg)
+        {
+            console.writeLine("A.new<int>[2]")
+        }
+    }
+    
+    public program()
+    {
+        // will generate a compile-time error
+        var a1 := new A();    
+    }
+
+We may invoke another named-constructor from a constructor. To do it the resend expression should be declared before the method body. If the method body is an empty it can be omitted.
+
+    A
+    {
+        // declaring a default constructor
+        constructor()
+        {
+            console.writeLine("default constructor")
+        }     
+        
+        // declaring a named constructor with an integer argument
+        constructor new(int arg)
+        {
+            console.writeLine("A.new<int>[2]")
+        }
+        
+        // declaring a second named constructor with an integer argument
+        constructor load(int arg)
+            // declaring a resending expression
+            <= new(arg)
+        {
+            console.writeLine("A.load<int>[2]")
+        }
+    }
+    
+    public program()
+    {
+        var a := A.load(1);    
+    }
+
+And the result will be:
+
+    default constructor
+    A.new<int>[2]
+    A.load<int>[2]
+
+Similar the parent constructor could be called (providing the class does not contain the constructor with the same name and a signature): 
+
+    Base
+    {
+        constructor()
+        {
+            console.writeLine("base default constructor")
+        } 
+        
+        // declaring a named constructor with an integer argument
+        constructor new(int arg)
+        {
+            console.writeLine("Base.new<int>[2]")
+        }
+    }
+    
+    A : Base
+    {
+        // declaring a default constructor
+        constructor()
+        {
+            console.writeLine("A default constructor")
+        } 
+                
+        // declaring a second named constructor with an integer argument
+        constructor load(int arg)
+            // invoking a parent constructor
+            <= new(arg)
+        {
+            console.writeLine("A.load<int>[2]")
+        }
+    }
+    
+    public program()
+    {
+        var a := A.load(1);    
+    }
+
+The output will be:
+
+    A default constructor
+    Base.new<int>[2]
+    A.load<int>[2]
 
 ### Methods
 

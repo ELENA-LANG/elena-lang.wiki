@@ -2366,7 +2366,7 @@ And of course we could use it for initializing class fields right in the code:
     
     public program()
     {
-        var p := new Point::
+        var p := new Point
         {
             this x := 1;
             
@@ -2687,7 +2687,7 @@ Unlike **sealed** classes, ones with private constructors can be inherited inter
         
         private constructor() {}
         
-        static A Value1 = new A::
+        static A Value1 = new A
         {
             printMe()
             {
@@ -2695,7 +2695,7 @@ Unlike **sealed** classes, ones with private constructors can be inherited inter
             }
         };
         
-        static A Value2 = new A::
+        static A Value2 = new A
         {
             printMe()
             {

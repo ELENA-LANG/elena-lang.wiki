@@ -66,6 +66,7 @@ Content
     + [Default constructor](#default-constructor)
     + [Named constructors](#named-constructors)
     + [Conversion constructors](#conversion-constructors)
+    + [Multi-constructors](#multi-constructors)
   + [Methods](#methods)
 + [Developer Documentation](#developer-documentation)
   + [ELENA Byte Codes](#elena-byte-codes)
@@ -2920,7 +2921,9 @@ convert the instance of a specified type if there is a conversion constructor wi
         B b := a;
     }
 
-*NOTE that the conversion constructors do not call the default one.*
+*Note that the conversion constructors do not call the default one. All the class variable initialization should be done here independently.*
+
+#### Multi-constructors
 
 ### Methods
 

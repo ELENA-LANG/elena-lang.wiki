@@ -2925,6 +2925,63 @@ convert the instance of a specified type if there is a conversion constructor wi
 
 #### Multi-constructors
 
+Constructors like normal methods can be dispatched based on the passed arguments both in compile and run-time:
+
+    import extensions;
+    
+    A
+    {
+        constructor new(int arg)
+        {
+            console.printLine("Passing an integer to named constructor")
+        }
+        
+        constructor new(string arg)
+        {
+            console.printLine("Passing a string to named constructor")
+        }
+        
+        constructor(int arg)
+        {
+            console.printLine("Passing an integer to unnamed constructor")
+        }
+        
+        constructor(string arg)
+        {
+            console.printLine("Passing a string to unnamed constructor")
+        }
+    }
+    
+    public program()
+    {
+        // compile-time dispatching
+        A a1 := A.new(1);
+        A a2 := A.new("s");
+        
+        // run-time dispatching
+        var class := A;
+    
+        var arg := 1;   
+        // both the class and an argument are not known at compile-time 
+        var o1 := class.new(arg);
+        // and an argument is not known at compile-time 
+        o1 := new A(arg);
+        arg := "s";    
+        // both the class and an argument are not known at compile-time 
+        var o2 := class.new(arg);
+        // and an argument is not known at compile-time 
+        o2 := new A(arg);    
+    }
+
+And the output is:
+
+    Passing an integer to named constructor
+    Passing a string to named constructor
+    Passing an integer to named constructor
+    Passing an integer to unnamed constructor
+    Passing a string to named constructor
+    Passing a string to unnamed constructor
+
 ### Methods
 
 ## Developer Documentation

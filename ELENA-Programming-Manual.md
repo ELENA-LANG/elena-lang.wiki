@@ -65,6 +65,7 @@ Content
   + [Constructors](#constructors)
     + [Default constructor](#default-constructor)
     + [Named constructors](#named-constructors)
+    + [Conversion constructors](#conversion-constructors)
   + [Methods](#methods)
 + [Developer Documentation](#developer-documentation)
   + [ELENA Byte Codes](#elena-byte-codes)
@@ -2858,6 +2859,66 @@ The output will be:
     A default constructor
     Base.new<int>[2]
     A.load<int>[2]
+
+If we want to call the parent constructor with the same name we have to declare a redirection to itself:
+
+    import extensions;
+    
+    Parent
+    {
+        constructor new()
+        {
+            console.printLine("parent constructor")
+        }
+    }
+    
+    Child : Parent
+    {
+        constructor new()
+            // declaring redirection to itself
+            <= new()
+        {
+            console.printLine("child constructor")
+        }
+    }
+    
+    public program()
+    {
+        Child.new();
+    }
+
+And the output is:
+
+    parent constructor
+    child constructor
+
+#### Conversion constructors
+
+Conversion constructors are implicit (unnamed) constructors with a strong-typed argument. The compiler will automatically 
+convert the instance of a specified type if there is a conversion constructor with this type:
+
+    import extensions;
+    
+    A;
+    
+    B
+    {
+        A a;
+        
+        // declaring a conversion from the type A
+        constructor(A a)
+        {
+            this a := a
+        }
+    }
+    
+    public program()
+    {
+        A a := new A();
+        
+        // automatically converting A to B
+        B b := a;
+    }
 
 ### Methods
 

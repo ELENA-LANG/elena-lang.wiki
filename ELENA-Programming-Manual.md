@@ -2920,6 +2920,8 @@ convert the instance of a specified type if there is a conversion constructor wi
         B b := a;
     }
 
+*NOTE that the conversion constructors do not call the default one.*
+
 ### Methods
 
 ## Developer Documentation

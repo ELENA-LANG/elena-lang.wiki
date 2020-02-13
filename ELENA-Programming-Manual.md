@@ -67,6 +67,7 @@ Content
     + [Named constructors](#named-constructors)
     + [Conversion constructors](#conversion-constructors)
     + [Multi-constructors](#multi-constructors)
+    + [Typecasting constructors](#typecasting-constructors)
   + [Methods](#methods)
 + [Developer Documentation](#developer-documentation)
   + [ELENA Byte Codes](#elena-byte-codes)
@@ -2720,6 +2721,8 @@ The output will be:
     A.Value1
     A.Value2
 
+*Note that **string** classes cannot have default constructor*.
+
 #### Named constructors
 
 Named constructors are constructors with explicitly stated names. In many aspects they are similar to static methods and can be called by sending appropriate messages to class symbols. In contrast to static methods, however, they always return the class instance and automatically call the class default constructor. As a result, a class can have several constructors with the same signature but different names. 
@@ -2981,6 +2984,51 @@ And the output is:
     Passing an integer to unnamed constructor
     Passing a string to named constructor
     Passing a string to unnamed constructor
+
+#### Typecasting constructors
+
+In normal case constructors should not have a returning statement. The exception is a typecasting constructor. 
+Typecasting constructor contains only returning expression and the result is converted to the class type. 
+Similar to conversion constructors, the default one is not called.
+
+    A
+    {
+        // typecasting constructor 
+        constructor load(n)
+        // the returning value should convert itself to the expected value   
+            = n;
+    }
+
+If the appropriate conversion constructor exists it will be used:
+
+    A
+    {
+        // conversion constructor
+        constructor(int n) {}
+
+        // typecasting constructor 
+        constructor load(int n)
+        // the conversion constructor is called
+            = n;
+    }
+
+Typecasting constructor is the only way to create a **string** class (one with variable length), because default one is not allowed:
+
+    MyArray
+    {
+        // declaring a class with variable length - so called string one 
+        __string object[] list;
+        
+        // typecasting constructor 
+        constructor allocate(int n)
+        // the result is automatically boxed into the class A
+            = new object[](n);
+    }
+    
+    public program()
+    {
+        var myArray := MyArray.allocate(3);
+    } 
 
 ### Methods
 

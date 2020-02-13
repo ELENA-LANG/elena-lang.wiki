@@ -3056,7 +3056,9 @@ And the result is:
 
     I'm called
 
-The methods can be resolved both in compile-time (for known arguments and sealed or virtual methods) and run-time.
+Methods may have the same name but different signatures (argument types). In case of weak arguments the dispatching 
+is done in run-time (so called multimethods).
+
 
 ## Developer Documentation
 

@@ -3032,6 +3032,32 @@ Typecasting constructor is the only way to create a **string** class (one with v
 
 ### Methods
 
+Method is a function declared inside the class scope. It is associated with an instance of the class (similar like a static method / constructor is bound with the class itself). To invoke the method we have to send a message. 
+The process of resolving the method based on the incoming message is called dispatching. If no methods are found 
+an exception is raised. The method which implements the method resolving is called a dispatcher.
+
+    A
+    {
+        // declaring a method
+        callMe()
+        {
+            console.writeLine("I'm called")
+        }
+    }
+    
+    public program()
+    {
+        var a := new A();
+        // invoking a method by sending a message
+        a.callMe();
+    }
+
+And the result is:
+
+    I'm called
+
+The methods can be resolved both in compile-time (for known arguments and sealed or virtual methods) and run-time.
+
 ## Developer Documentation
 
 ### ELENA Byte Codes

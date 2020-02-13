@@ -3032,7 +3032,7 @@ Typecasting constructor is the only way to create a **string** class (one with v
 
 ### Methods
 
-Method is a function declared inside the class scope. It is associated with an instance of the class (similar like a static method / constructor is bound with the class itself). To invoke the method we have to send a message. 
+Method is a function declared inside the class scope. It is associated with an instance of the class (similar, a static method / constructor is bound with the class itself). To invoke the method we have to send a message. 
 The process of resolving the method based on the incoming message is called dispatching. If no methods are found 
 an exception is raised. The method which implements the method resolving is called a dispatcher.
 

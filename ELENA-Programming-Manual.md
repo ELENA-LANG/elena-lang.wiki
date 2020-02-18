@@ -3059,7 +3059,7 @@ And the result is:
 
 #### Multi-methods
 
-Methods may have the same name but different signatures (argument types). Correct method can be resolved either in 
+Methods may have the same name but different signatures (argument types). An appropriate method can be resolved in 
 the compile-time (so called method overloading) if all arguments are known. Otherwise it will be resolved in the 
 run-time (so called message dispatching). 
 

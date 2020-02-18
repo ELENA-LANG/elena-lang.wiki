@@ -69,6 +69,7 @@ Content
     + [Multi-constructors](#multi-constructors)
     + [Typecasting constructors](#typecasting-constructors)
   + [Methods](#methods)
+    + [Multi-methods](#multi-methods) 
 + [Developer Documentation](#developer-documentation)
   + [ELENA Byte Codes](#elena-byte-codes)
 
@@ -3056,9 +3057,138 @@ And the result is:
 
     I'm called
 
-Methods may have the same name but different signatures (argument types). In case of weak arguments the dispatching 
-is done in run-time (so called multimethods).
+#### Multi-methods
 
+Methods may have the same name but different signatures (argument types). Correct method can be resolved either in 
+the compile-time (so called method overloading) if all arguments are known. Otherwise it will be resolved in the 
+run-time (so called message dispatching). 
+
+    import extensions;
+    
+    A
+    {
+        // declaring two methods with the same name
+        // but different signatures
+        myMethod(int n)
+        {
+            console.printLine("myMethod<int>(",n,")")
+        }
+        
+        myMethod(string s)
+        {
+            console.printLine("myMethod<string>(",s,")")
+        }
+    }  
+    
+    public program()
+    {
+        auto o := new A();
+        // overloading a message in compile-time
+        o.myMethod(1);
+        o.myMethod("string");
+        
+        // dispatching a message in run-time
+        var v1 := o;
+        var v2 := 1;
+        var v3 := "string";
+        // the argument types are unknown (weak)
+        v1.myMethod(v2);
+        v1.myMethod(v3);
+    }
+
+The output in both cases will be the same:
+
+    myMethod<int>(1)
+    myMethod<string>(string)
+    myMethod<int>(2)
+    myMethod<string>(string)
+
+If no method matches the arguments an exception is invoked: 
+
+    import extensions;
+    
+    A
+    {
+        // declaring two methods with the same name
+        // but different signatures
+        myMethod(int n)
+        {
+            console.printLine("myMethod<int>(",n,")")
+        }
+        
+        myMethod(string s)
+        {
+            console.printLine("myMethod<string>(",s,")")
+        }
+    }  
+    
+    // declaring a dummy class
+    B;
+    
+    public program()
+    {
+        var o := new A();
+        // dispatching a message in run-time
+        var v := new B();
+        o.myMethod(v);
+    }
+
+The program will generate an error:
+
+    mytest'$private'A : Method myMethod[2] not found
+    Call stack:
+    system'Exception#class.new[2]:exceptions.l(79)
+    system'MethodNotFoundException#class.new[2]:exceptions.l(156)
+    system'MethodNotFoundException#class.new[3]:exceptions.l(163)
+    system'$private'entry.#invoke[0]:win32_app.l(41)
+    mytest'program.#invoke[0]:test.l(25)
+    system'$private'entry.#invoke[0]:win32_app.l(37)
+    system'#startUp:win32_app.l(59)
+
+We may declare a default message handler which will be called for any non-resolved argument:
+
+    import extensions;
+    
+    A
+    {
+        // declaring two methods with the same name
+        // but different signatures
+        myMethod(int n)
+        {
+            console.printLine("myMethod<int>(",n,")")
+        }
+        
+        myMethod(string s)
+        {
+            console.printLine("myMethod<string>(",s,")")
+        }
+        
+        // default method
+        myMethod(o)
+        {
+            console.printLine("deault myMethod(",o,")")
+        }    
+    }   
+        
+    // declaring a dummy class
+    B;
+    
+    public program()
+    {
+        var o := new A();
+        // dispatching a message in run-time    
+        var v := new B();
+        var v2 := 2;
+        // default handler will be invoked
+        o.myMethod(v);
+        // a method with int argument will be invoked
+        o.myMethod(v2);
+    }
+
+The output will be:
+
+    deault myMethod('$private'B)
+    myMethod<int>(2)
 
 ## Developer Documentation
 

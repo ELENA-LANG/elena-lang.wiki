@@ -3057,6 +3057,84 @@ And the result is:
 
     I'm called
 
+Methods arguments are enclosed in brackets and separated by a comma. If method has no arguments the brackets are empty.
+The method body is placed after the brackets. In normal cases the code is enclosed inside curly brackets. The statements are separated by a semicolon (except the last one, where the terminator sign is optional). 
+
+    A
+    {
+        methodWithoutArgs()
+        {
+           console.writeLine("A method body is placed here")
+        }
+        
+        methodWithWeakArgs(arg1, arg2)
+        {
+            console.write("methodWithWeakArgs is called with two args:");
+            console.writeLine(arg1);
+            console.writeLine(arg2);
+        }
+        
+        methodWithStrongTypedArgs(int arg1, string arg2)
+        {
+        }
+    }
+
+All methods should return the value. If the return statement is not specified, the method returns itself:
+
+    A
+    {
+        myMethod()
+        {
+            console.writeLine("myMethod is called and return")
+            // the returning value is not specified, so the method returns an instance
+            // to the current class
+        }
+    }
+    
+    public program()
+    {
+        var a := new A();
+        
+        var retVal := a.myMethod();
+        console.write(retVal);
+    }
+
+And the result is:
+
+    myMethod is called and return
+    '$private'A
+
+To return a value from the method we have to use a return operator - **^**. It terminates the code flow and returns the following expression. The operator must be the last one in the scope.
+
+    A
+    {
+        sum(arg1, arg2)
+        {
+            // the returning operator returns the result of its expression 
+            ^ arg1 + arg2
+        }
+    }
+    
+    public program()
+    {
+        var a := new A();
+        
+        var retVal := a.sum(1,2);
+        console.write(retVal);
+    }
+
+The program will print the sum of two numbers:
+
+    3 
+
+If the method body contains only the return operator we may simplify our code:
+
+    // ...
+        sum(arg1, arg2)
+            // returning body is placed after **=** symbol 
+            = arg1 + arg2
+    // ...
+
 #### Multi-methods
 
 Methods may have the same name but different signatures (argument types). An appropriate method can be resolved in 

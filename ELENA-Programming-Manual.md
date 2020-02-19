@@ -3131,9 +3131,20 @@ If the method body contains only the return operator we may simplify our code:
 
     // ...
         sum(arg1, arg2)
-            // returning body is placed after **=** symbol 
+            // returning body is placed after = symbol 
             = arg1 + arg2
     // ...
+
+We may specify the method returning type. Similar to C-like languages it may be placed before the method name:
+
+    // ...
+        // declaring a strong-typed method with explicit returning type
+        int sum(int arg1, int arg2)
+            = arg1 + arg2
+    // ...
+   
+If the returning type is not provided the method result is weak and we may expect any type as a result of 
+the operation.
 
 #### Multi-methods
 

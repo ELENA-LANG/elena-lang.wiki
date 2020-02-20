@@ -3203,7 +3203,7 @@ with the following result:
     system'$private'entry.#invoke[0]:win32_app.l(37)
     system'#startUp:win32_app.l(59)
 
-Private methods are not accessible in the derived classes. If we would like to have a method which accessible fir
+Private methods are not accessible in the derived classes. If we would like to have a method which is available in
 all class children we have to declare **protected** one:
 
 #### Multi-methods

@@ -69,6 +69,7 @@ Content
     + [Multi-constructors](#multi-constructors)
     + [Typecasting constructors](#typecasting-constructors)
   + [Methods](#methods)
+    + [Method Visibility](#method-visibility)
     + [Multi-methods](#multi-methods) 
 + [Developer Documentation](#developer-documentation)
   + [ELENA Byte Codes](#elena-byte-codes)
@@ -3145,6 +3146,65 @@ We may specify the method returning type. Similar to C-like languages it may be 
    
 If the returning type is not provided the method result is weak and we may expect any type as a result of 
 the operation.
+
+#### Method Visibility
+
+By default all methods (as well as constructors / static methods) are public. It means that they are accessible outside the class and its module scope. But in some cases we would like to limit the access by defining the method visibility. 
+ELENA supports private, protected and internal visibility attributes.
+
+Private methods are accessible only inside the class itself. They are used to implement some class-specific 
+functionality. Private methods are resolved in compile-time, so they are relative fast. Moreover the private
+methods can be declared inside closed classes without any restriction. To declare a private method we have to
+declare **private** attribute:
+
+    A
+    {
+        // declaring a private method
+        private myPrivateMethod()
+        { 
+            console.writeLine("private method is fired")
+        } 
+
+        // declaring a public method
+        privateMethodTester()
+        {
+            // private method is called like a normal one
+            self.myPrivateMethod()
+        }   
+    }
+
+    public program()
+    {
+        var a := new A();
+        a.privateMethodTester() 
+    }  
+     
+And the result is:
+
+    private method is fired
+
+If we would like to call it directly, an exception is raised:
+
+    public program()
+    {
+        var a := new A();
+        a.myPrivateMethod() 
+    }  
+
+with the following result:
+
+    mytest'$private'A : Method myPrivateMethod[1] not found
+    Call stack:
+    system'Exception#class.new[2]:exceptions.l(79)
+    system'MethodNotFoundException#class.new[2]:exceptions.l(156)
+    system'MethodNotFoundException#class.new[3]:exceptions.l(163)
+    system'$private'entry.#invoke[0]:win32_app.l(41)
+    mytest'program.#invoke[0]:test.l(55)
+    system'$private'entry.#invoke[0]:win32_app.l(37)
+    system'#startUp:win32_app.l(59)
+
+Private methods are not accessible in the derived classes. If we would like to have a method which accessible fir
+all class children we have to declare **protected** one:
 
 #### Multi-methods
 

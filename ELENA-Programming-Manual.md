@@ -3206,6 +3206,45 @@ with the following result:
 Private methods are not accessible in the derived classes. If we would like to have a method which is available in
 all class children we have to declare **protected** one:
 
+    A
+    {
+        // declaring a protected method
+        protected myProtectedMethod()
+        {
+            console.writeLine("A-secific call")
+        } 
+        
+        // declaring a public method to invoke the protected one
+        protectedMethodTester()
+        {
+            self.myProtectedMethod()
+        }        
+    }
+    
+    B : A
+    {
+        // overridong the protected method
+        protected myProtectedMethod()
+        {
+            console.writeLine("B-secific call")
+        }         
+    }
+    
+    public program()
+    {
+        var a := new A();
+        // calling a protected method from A
+        a.protectedMethodTester();
+        var b := new B();
+        // calling a protected method from B
+        b.protectedMethodTester() 
+    }  
+
+And the result is:
+
+    A-secific call
+    B-secific call
+
 #### Multi-methods
 
 Methods may have the same name but different signatures (argument types). An appropriate method can be resolved in 

@@ -71,6 +71,7 @@ Content
   + [Methods](#methods)
     + [Method Visibility](#method-visibility)
     + [Multi-methods](#multi-methods) 
+    + [Variadic methods](#variadic-methods)
 + [Developer Documentation](#developer-documentation)
   + [ELENA Byte Codes](#elena-byte-codes)
 
@@ -3245,6 +3246,36 @@ And the result is:
     A-secific call
     B-secific call
 
+The last visibility attribute is **internal**. All internal methods are accessible only inside owner module. Usually they are used for operations which are not intended for use outside the module for some reasons, for example unsafe or implementation dependable code.
+
+    A
+    {
+        // declaring internal method  
+        internal myInternalMethod()
+        {
+            console.writeLine("Internal method fired")
+        } 
+    }
+    
+    public program()
+    {
+        auto a := new A();
+    
+        // calling internal method    
+        a.myInternalMethod()
+    }
+
+Note that ELENA is a dynamic language, so in normal case any message can be send. That's why to enforce the method visibility we have to deal only with compile-time dispatching. So for example the same code will not work if the variable is weak:
+
+    public program()
+    {
+        // declaring a weak-typed variable 
+        var a := new A();
+    
+        // MethodNotFound exception is raised!    
+        a.myInternalMethod()
+    }
+
 #### Multi-methods
 
 Methods may have the same name but different signatures (argument types). An appropriate method can be resolved in 
@@ -3377,6 +3408,8 @@ The output will be:
 
     deault myMethod('$private'B)
     myMethod<int>(2)
+
+#### Variadic methods
 
 ## Developer Documentation
 

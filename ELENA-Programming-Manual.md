@@ -3411,6 +3411,49 @@ The output will be:
 
 #### Variadic methods
 
+Variadic functions are functions which take a variable number of arguments. For example **printLine** is a variadic extension method. 
+
+    import extensions;
+    
+    public program()
+    {
+        console.print("variadic function ", "may ", "take ");
+        console.print("any ", "number ", "of ", "arguments ");
+        console.printLine("!")
+    }
+
+Variadic methods may mix normal and variadic arguments. But the variadic argument should be the last one. The Variadic argument starts with **params** attribute and should be an array type.
+
+    import extensions;
+    
+    singleton Ops
+    {
+        // declaring a variadic method
+        // with a normal and a variadic arguments
+        sum(int l, params int[] args)
+        {
+            int sum := l;
+            // variadic argument is considered as a special array type
+            // supporting basic operations, like Length[1], at[2] or setAt[3]
+            int len := args.Length;
+            for (int i := 0, i < len, i += 1)
+            {
+                sum += args[i]
+            };
+            
+            ^ sum
+        }
+    }
+    
+    public program()
+    {
+        // variadic argument can be empty
+        console.printLine(Ops.sum(1));
+        // or contains "any" number of arguments
+        console.printLine(Ops.sum(1,2));
+        console.printLine(Ops.sum(1,2,3,4,5));
+    }
+
 ## Developer Documentation
 
 ### ELENA Byte Codes

@@ -3422,7 +3422,7 @@ Variadic functions are functions which take a variable number of arguments. For 
         console.printLine("!")
     }
 
-Variadic methods may mix normal and variadic arguments. But the variadic argument should be the last one. The Variadic argument starts with **params** attribute and should be an array type.
+Variadic methods can mix normal and variadic arguments. But the variadic argument should be the last one. The variadic argument starts with **params** attribute and should be an array type.
 
     import extensions;
     
@@ -3453,6 +3453,87 @@ Variadic methods may mix normal and variadic arguments. But the variadic argumen
         console.printLine(Ops.sum(1,2));
         console.printLine(Ops.sum(1,2,3,4,5));
     }
+
+The result is:
+
+    1
+    3
+    15
+
+A variadic argument can be boxed into normal array automatically:
+
+    import extensions;
+    
+    singleton Ops
+    {
+        boxVArg(params object[] args)
+        {
+            // an variadic argument is boxed into dynamic array
+            var o := args;
+            
+            // print a boxed variadic argument as a collection 
+            console.printLine(o.asEnumerable())
+        }
+    }
+    
+    public program()
+    {
+        Ops.boxVArg(1,2.0r,"abc");
+    }
+
+The program produces the following result:
+
+    1,2.0,abc
+
+In some cases we have to pass a variadic argument further into another variadic function. It can be done with a help the **params** attribute. Let's summarize and print integers. We will do it by using two variadic function: one to summarize a variadic argument and another to represent it as a string.
+
+    import extensions;
+        
+    singleton Ops
+    {
+        concat(params int[] args)
+        {
+            string ret ;
+            for(int i := 0, i < args.Length, i += 1)
+            {
+                if (ret == nil) {
+                    ret := ""
+                }
+                else ret += ",";
+                
+                ret += args[i].toPrintable()
+            };
+            
+            ^ ret
+        }
+        
+        int sum(params int[] args)
+        {
+            int sum := 0;
+            for(int i := 0, i < args.Length, i += 1)
+            {
+                sum := sum + args[i]
+            };
+            
+            ^ sum
+        }
+        
+        sumAndPrint(params int[] args)
+        {
+            // passing variadic argument further
+            console.printLine("sum(",self.concat(params args),")=",
+                self.sum(params args));
+        }
+    }
+    
+    public program()
+    {
+        Ops.sumAndPrint(1,2,3,4,5);
+    }
+
+As expected, the result is:
+
+    sum(1,2,3,4,5)=15
 
 ## Developer Documentation
 

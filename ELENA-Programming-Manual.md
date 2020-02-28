@@ -72,7 +72,7 @@ Content
     + [Method Visibility](#method-visibility)
     + [Multi-methods](#multi-methods) 
     + [Variadic methods](#variadic-methods)
-    + [Ref Arguments](#ref_arguments)
+    + [Ref Arguments](#ref-arguments)
 + [Developer Documentation](#developer-documentation)
   + [ELENA Byte Codes](#elena-byte-codes)
 

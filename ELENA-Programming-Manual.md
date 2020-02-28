@@ -72,6 +72,7 @@ Content
     + [Method Visibility](#method-visibility)
     + [Multi-methods](#multi-methods) 
     + [Variadic methods](#variadic-methods)
+    + [Ref Arguments](#ref_arguments)
 + [Developer Documentation](#developer-documentation)
   + [ELENA Byte Codes](#elena-byte-codes)
 
@@ -3534,6 +3535,77 @@ In some cases we have to pass a variadic argument further into another variadic 
 As expected, the result is:
 
     sum(1,2,3,4,5)=15
+
+#### Ref Arguments
+
+In ELENA, arguments can be passed either "by value" or "by reference". "By value" parameter cannot be reassigned inside the function, method or a constructor. In the other hand, "by reference" parameters can be changed and these changes will be visible outside the function. As a result, they can be used to return multiple values.
+
+Note that the terms "by value" and "by reference" are misleading. In fact all dynamically allocated objects are passed by reference. So we use them in the sense if they can be reassigned inside the function or not. 
+
+To declare a "by reference" argument it must be preceded by **ref** attribute. Similar this attribute is used to pass the parameter:
+
+    import extensions;
+    
+    // declaring byref arguments
+    exchange(ref v1, ref v2)
+    {
+        var tmp := v1;
+        // byref argument can be changed inside the function
+        v1 := v2;
+        v2 := tmp
+    }
+    
+    public program()
+    {
+        var o1 := 2;
+        var o2 := "abc";
+        
+        console.printLine("before:",o1,",",o2);
+        // passing byref parameters
+        exchange(ref o1, ref o2);
+        console.printLine("after:",o1,",",o2)
+    }
+
+The result is:
+
+    before:2,abc
+    after:abc,2
+ 
+"By reference" arguments can be weak (as in the example above) or strong one:
+
+    import extensions;
+    
+    // declaring a strong-typed function 
+    minMax(ref int min, ref int max, params int[] args)
+    {
+        min := args[0];
+        max := args[0];
+        for (int i := 1, i < args.Length, i += 1)
+        {    
+            if (min > args[i])
+            {
+                min := args[i]
+            };
+            if (max < args[i])
+            {
+                max := args[i]
+            }
+        }
+    }
+    
+    public program()
+    {
+        // we may declare byref arguments just in-place
+        minMax(ref int min, ref int max, 1,3,-4,7);
+        
+        console.printLine("min is ", min);
+        console.printLine("max is ", max);
+    }
+
+The output is:
+
+    min is -4
+    max is 7
 
 ## Developer Documentation
 

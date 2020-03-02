@@ -70,6 +70,7 @@ Content
     + [Typecasting constructors](#typecasting-constructors)
   + [Methods](#methods)
     + [Method Visibility](#method-visibility)
+    + [Method modifiers](#method-modifiers)
     + [Multi-methods](#multi-methods) 
     + [Variadic methods](#variadic-methods)
     + [Ref Arguments](#ref-arguments)
@@ -3276,6 +3277,43 @@ Note that ELENA is a dynamic language, so in normal case any message can be send
         // MethodNotFound exception is raised!    
         a.myInternalMethod()
     }
+
+#### Method modifiers
+
+Method declaration can be accompanied with modifiers. We already know two method modifier types : visibility (such as **public**, **private**, **protected** and **internal**) and instancing (e.g. **static**). Modifiers are used to restrict the method application in one or another way.
+
+**Abstract** modifier is used to declare an abstract method which should overridden in derived classes. Abstract methods can be declared only inside an abstract class. Non-abstract class cannot have abstract methods. As a result **abstract** modifier is used to enforce the method overriding
+
+    // declaring an abstract class 
+    abstract class GraphicObject
+    {
+        // declaring an abstract method
+        // the abstract method must have an empty body
+        abstract draw() {}
+    }
+    
+    class Circle : GraphicObject
+    {
+        // overriding abstract method
+        draw() 
+        {
+            // method implementation
+        }
+    }
+
+Another special case of abstract method is **predefined**. It is used to declare a method returning type in advanced. For example a super class Object has several predefined method to be correctly used in branching statements:
+
+    public class Object
+    {
+        // ...
+        predefined bool less(o) {}
+        predefined bool greater(o) {}
+        predefined bool notless(o) {}
+        predefined bool notgreater(o) {}
+        // ...
+    }
+
+**Predefined** methods can be declared in non-abstract methods. When predefined method is re-declared it should has the same returning type as it was declared.
 
 #### Multi-methods
 

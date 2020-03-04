@@ -74,7 +74,7 @@ Content
     + [Multi-methods](#multi-methods) 
     + [Variadic methods](#variadic-methods)
     + [Ref Arguments](#ref-arguments)
-    + [Re-sending methods](#resending-methods)
+    + [Re-sending methods](#re-sending-methods)
 + [Developer Documentation](#developer-documentation)
   + [ELENA Byte Codes](#elena-byte-codes)
 

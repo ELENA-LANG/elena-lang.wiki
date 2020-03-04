@@ -3666,8 +3666,53 @@ The output is:
 
 #### Re-sending methods
 
+In some cases the method body contains only sending another class methods with different argument list. For example:
 
+    A
+    {
+        trim()
+        {
+            // the method body contain only another method call
+            self.trim(#32)
+        }
+        
+        trim(char ch)
+        {
+        }
+    }
+ 
+In such cases we can simplify our code by using so-called re-sending method body. It is placed after **<=** operator and contain only a message name with parameters enclosed in brackets. The message can be the same (but of course with different argument list) or another one.
 
+    A
+    {
+        // declaring re-sending method
+        trim()
+            <= trim(#32);
+        
+        trim(char ch)
+        {
+        }
+    }
+
+Re-sending methods are especially useful for multi-method default implementation:
+
+    A
+    {
+        // declaring a multi-method accepting an integer argument
+        do(int arg)
+        {
+        }
+        
+        // declaring a multi-method accepting a string argument
+        do(string s)
+        {
+        }
+        
+        // declaring a default multi-method casting an argument to the integer type
+        do(arg)
+            <= do(cast int(arg));
+    } 
+   
 ## Developer Documentation
 
 ### ELENA Byte Codes

@@ -74,6 +74,7 @@ Content
     + [Multi-methods](#multi-methods) 
     + [Variadic methods](#variadic-methods)
     + [Ref Arguments](#ref-arguments)
+    + [Re-sending methods](#resending-methods)
 + [Developer Documentation](#developer-documentation)
   + [ELENA Byte Codes](#elena-byte-codes)
 
@@ -107,7 +108,7 @@ The simplest way to install the language is to use a setup. The zip files are pr
 
 To open, compile or debug the programs and libraries use ELENA GUI IDE (&lt;app root&gt;\bin\elide.exe) or ELENA Command Line Compiler (&lt;app root&gt;\bin\elc.exe).
 
-In ELENA IDE you may select **File->Open->Open Project** option and open an appropriate project file (*.prj). Then select **Project->Compile** option to compile the project, **Debug->Step Over** or **Debug->Step Into** to debug it or **Debug->Run** to execute the program.
+In ELENA IDE you can select **File->Open->Open Project** option and open an appropriate project file (*.prj). Then select **Project->Compile** option to compile the project, **Debug->Step Over** or **Debug->Step Into** to debug it or **Debug->Run** to execute the program.
 
 A number of tutorials with complete source code can be found [here](https://github.com/ELENA-LANG/tutorials)
 
@@ -148,7 +149,7 @@ The output will be:
 
 ### Variables
 
-A variable is a named place in the program memory (more exactly in the function stack) which contains a value. In the simplest case it is a reference to an object or null pointer - **nil** value. A variable name may contain any UTF-8 symbols (except special ones, white-spaces; the leading character cannot be a digit) and is case-sensitive. There are no reserved keywords. Variables with duplicate names (declared in the same scope) are not allowed. 
+A variable is a named place in the program memory (more exactly in the function stack) which contains a value. In the simplest case it is a reference to an object or null pointer - **nil** value. A variable name can contain any UTF-8 symbols (except special ones, white-spaces; the leading character cannot be a digit) and is case-sensitive. There are no reserved keywords. Variables with duplicate names (declared in the same scope) are not allowed. 
 
     public program()
     {
@@ -157,7 +158,7 @@ A variable is a named place in the program memory (more exactly in the function 
     }
 
 The declaration starts with an *attribute* **var**, the bound value are placed after an assigning operator (*NOTE: 
-assigning and equivalent operators are not the same in ELENA*). The value may be the result of the expression as well.
+assigning and equivalent operators are not the same in ELENA*). The value can be the result of the expression as well.
 
 The declaration and assigning can be separated:
 
@@ -270,7 +271,7 @@ ELENA supports the following numeric literals:
     
 #### Numeric conversions
 
-Numbers can be implicitly converted into each other. We may assign an integer to a long integer or a floating-point number. But the opposite is not always possible.
+Numbers can be implicitly converted into each other. We can assign an integer to a long integer or a floating-point number. But the opposite is not always possible.
 
         long l := 123l;
         real r := 123.0r;
@@ -302,7 +303,7 @@ x - y | Subtraction operator
 x * y | Multiplication operator
 x / y | Division operator
 
-The operands may be of different types. The result of the arithmetic operation, in this case, is the biggest operand type (byte < short < int < long < real). E.g. when we sum an integer and a floating-point numbers the result is floating-point. The division of two integer types are always an integer. If one of the operands is a floating-point number the division is floating point one. 
+The operands can be of different types. The result of the arithmetic operation, in this case, is the biggest operand type (byte < short < int < long < real). E.g. when we sum an integer and a floating-point numbers the result is floating-point. The division of two integer types are always an integer. If one of the operands is a floating-point number the division is floating point one. 
 
     console
        .writeLine(3*4)
@@ -417,7 +418,7 @@ Bitwise | &&, \|\|, ^^
 
 #### Numerical Conversions
 
-Numbers can be converted using either implicit or explicit conversions. Implicit conversion is done automatically but part of the information may be lost. Explicit conversions check if the value will be overflown and generate exceptions.
+Numbers can be converted using either implicit or explicit conversions. Implicit conversion is done automatically but part of the information can be lost. Explicit conversions check if the value will be overflown and generate exceptions.
 
 The recommended way is to use conversion extension methods declared in **extensions** module
 
@@ -572,7 +573,7 @@ The result is as expected one:
 
     5 % 2 = 1
 
-Instead of extension method we may use an appropriate function declared in **extensions'math** module
+Instead of extension method we can use an appropriate function declared in **extensions'math** module
 
     import extensions;
     import extensions'math;
@@ -582,7 +583,7 @@ Instead of extension method we may use an appropriate function declared in **ext
         console.printLine("5 % 2 = ", modulo(5, 2))
     }
 
-A fraction of two integer numbers is always an integer. If we need an exact result we may use **realDiv** extension:
+A fraction of two integer numbers is always an integer. If we need an exact result we can use **realDiv** extension:
 
     import extensions;
 
@@ -609,7 +610,7 @@ floor() | floor(operand) | the largest integer that is smaller than or equal to 
 truncate(precision) | truncate(operand,precision) | Rounds the number to the provided precision
 Reciprocal | | returns a number obtained by dividing 1 by operand
 
-We may use either extension methods (declared in **system'math**) or functions (declared in **extensions'math**):
+We can use either extension methods (declared in **system'math**) or functions (declared in **extensions'math**):
 
     import extensions;
     import system'math;
@@ -680,7 +681,7 @@ Degree | Converts to degree
 
 Strings are immutable. To modify its content a new string should be created.
 
-A string can be considered as a partial array of UTF-32 characters. It means that for some indexes no character can be returned (an exception will be generated). The reason is UTF-8 / 16 encoding (the character may take more more than one element in the array). When our text is plain ASCII it makes no difference. But for example Russian (for a string) or Chinese (for a wide string) we have to take this feature into account.
+A string can be considered as a partial array of UTF-32 characters. It means that for some indexes no character can be returned (an exception will be generated). The reason is UTF-8 / 16 encoding (the character can take more more than one element in the array). When our text is plain ASCII it makes no difference. But for example Russian (for a string) or Chinese (for a wide string) we have to take this feature into account.
 
 #### Characters
 
@@ -723,11 +724,11 @@ The string literals are enclosed in double quotes:
 
 If the string itself contains double quote it should be doubled:
 
-    console.printLine("The string may contain a symbol """);
+    console.printLine("The string can contain a symbol """);
 
 The output is:
 
-    The string may contain a symbol "
+    The string can contain a symbol "
 
 Multi-line string is supported as well:
 
@@ -739,7 +740,7 @@ The result:
     This is a string with
     two lines
 
-An empty string may be a string literal without content or a constant **emptyString**:
+An empty string can be a string literal without content or a constant **emptyString**:
 
     console.printLine("");
     console.printLine(emptyString);
@@ -790,7 +791,7 @@ There error is raised for the second element:
 
 Why? Because in UTF-8 a russian character is encoded with two bytes (two elements of String array). It means that the second character must be read from third, and not from the second position.
 
-We may actually fix the problem using UTF-16. Now every symbol is encoded in only one array element.
+We can actually fix the problem using UTF-16. Now every symbol is encoded in only one array element.
 
     auto s := "Привет"w;    
     
@@ -880,9 +881,9 @@ The output is:
 
     Hello World
 
-The first operand is a position in the given string (*note that we may corrupt the string if a sub string will be inserted into multi-element character*). The second one is the length of the sub string for **delete** and a sub string for **insert**.
+The first operand is a position in the given string (*note that we can corrupt the string if a sub string will be inserted into multi-element character*). The second one is the length of the sub string for **delete** and a sub string for **insert**.
 
-We may find a position of a sub string in the given one.
+We can find a position of a sub string in the given one.
 
     console.printLine("Hello World".indexOf(0, " "));
     console.printLine("Hello World".indexOf(0, "!"));
@@ -894,7 +895,7 @@ The result will be
 
 The first operand is starting index and the second one is the sub string to be found. The method will return the index of the first occurrence of the second argument or -1. 
 
-We may return a sub string from the given one:
+We can return a sub string from the given one:
 
     console.printLine("Hello World".Substring(6,5));
 
@@ -946,7 +947,7 @@ with the result:
     12
     23.4
 
-Alternatively we may use **toString()** extension:
+Alternatively we can use **toString()** extension:
 
         console.printLine(12.toString());
         console.printLine(23.4r.toString());
@@ -974,9 +975,9 @@ And the result will be:
 
 ### Functions
 
-In ELENA functions are objects which handle a special message **function** and may be declared as function literals. They are first-class functions and can be passed, stored either as weak or strong typed ones. Functions can be stateless or memory allocated (closures). A special type of functions - extension ones are supported and may handle the data without actually storing them (forming a temporal mix-in).
+In ELENA functions are objects which handle a special message **function** and can be declared as function literals. They are first-class functions and can be passed, stored either as weak or strong typed ones. Functions can be stateless or memory allocated (closures). A special type of functions - extension ones are supported and can handle the data without actually storing them (forming a temporal mix-in).
 
-A function can be named or anonymous. A named one can be public or private. Anonymous (or function literal) one may encapsulate the referred variables. They can be assigned to variables and handled as normal objects.
+A function can be named or anonymous. A named one can be public or private. Anonymous (or function literal) one can encapsulate the referred variables. They can be assigned to variables and handled as normal objects.
 
     import extensions;
     
@@ -1010,12 +1011,12 @@ In general, all functions (and class methods) return a value. If the value is no
 
 #### Shorthand function declaration
 
-A function body is described inside the curly brackets. If the function contains only returning operator the body may be simplified:
+A function body is described inside the curly brackets. If the function contains only returning operator the body can be simplified:
 
     F(x,y)
        = x + y;
 
-Anonymous functions may use **=>** operator:
+Anonymous functions can use **=>** operator:
 
         var f := (x,y => x * y);
 
@@ -1060,7 +1061,7 @@ The result is:
     false
     true
 
-We may use variadic arguments
+We can use variadic arguments
 
     import extensions;
     
@@ -1090,7 +1091,7 @@ The result will be:
     6
     10
  
-When an argument may be changed inside the function it should be passed with **ref** prefix:
+When an argument can be changed inside the function it should be passed with **ref** prefix:
 
     import extensions;
     
@@ -1151,7 +1152,7 @@ The result is:
 
 #### Message names
 
-If the number of arguments can be different we may use the message name function. The message name literal starts with a prefix **subj** and a message name. The argument counter is not included.
+If the number of arguments can be different we can use the message name function. The message name literal starts with a prefix **subj** and a message name. The argument counter is not included.
 
    var m := subj print;
    m(console,"Hello");
@@ -1163,7 +1164,7 @@ The result is:
 
 ### Control Flow
 
-ELENA supports rich set of control flow constructs : branching, looping, exception handling. They are implemented as code-templates and can be easily extended. Branching and looping statements are controlled by boolean expressions. Though branching operator can deal with non-boolean result as well. Exceptions are used to gracefully deal with critical errors. Exceptions may contain a stack trace to identify the error source.
+ELENA supports rich set of control flow constructs : branching, looping, exception handling. They are implemented as code-templates and can be easily extended. Branching and looping statements are controlled by boolean expressions. Though branching operator can deal with non-boolean result as well. Exceptions are used to gracefully deal with critical errors. Exceptions can contain a stack trace to identify the error source.
 
 #### Boolean type
 
@@ -1266,7 +1267,7 @@ the result is
 
     n==2
 
-if we need only true-part, we may skip the else block.
+if we need only true-part, we can skip the else block.
 
     if (n == 2)
     {
@@ -1280,7 +1281,7 @@ Alternatively only else part can be written:
         console.printLine("n!=2")
     }
  
-If the code brackets contains only single statement we may write the statement directly - if it is the last block:
+If the code brackets contains only single statement we can write the statement directly - if it is the last block:
 
     if(n == 2)
        console.printLine("n==2");
@@ -1311,7 +1312,7 @@ The result will be:
     3
     4
 
-Similar if the loop body contains only single statement we may omit the brackets:
+Similar if the loop body contains only single statement we can omit the brackets:
 
     import extensions;
     
@@ -1321,7 +1322,7 @@ Similar if the loop body contains only single statement we may omit the brackets
             console.printLine(i)
     }
 
-If we need to execute an iteration step before the condition check we may skip the last expression. In this case the first expression will both initialize and iterate the loop variable on every step. The condition (second expression) will work similar, the loop continues until a false value is encountered. As a result the iteration step is guarantee to be executed at least once.
+If we need to execute an iteration step before the condition check we can skip the last expression. In this case the first expression will both initialize and iterate the loop variable on every step. The condition (second expression) will work similar, the loop continues until a false value is encountered. As a result the iteration step is guarantee to be executed at least once.
 
     import extensions;
     
@@ -1338,7 +1339,7 @@ If we need to execute an iteration step before the condition check we may skip t
 
 In this example we read numbers from the console until an empty line is encountered, and print the sum. A method **readLine** reads the next line of characters from the console. **emptyString** is an empty string literal constant. An extension method **toInt** converts a string to an integer.
 
-The output may look like this:
+The output looks like this:
 
     1
     3
@@ -1387,7 +1388,7 @@ The output will be:
     7
     2
 
-It is clear that both loop constructs are interchangeable. The choice may depend on rather semantic meanings : to underscore one condition over another one.
+It is clear that both loop constructs are interchangeable. The choice can depend on rather semantic meanings : to underscore one condition over another one.
 
 If we need to execute the loop at least once whatever condition is, we have to use **DO-WHILE** or **DO-UNTIL**. Let's calculate the factorial of 5:
 
@@ -1459,14 +1460,14 @@ The output will be:
     Enter the second number:0
     The second argument cannot be a zero
 
-An anonymous function declared after **catch** token is invoked if the raised exception matches the function argument list. If we want to handle any standard exception we may use a base exception class:
+An anonymous function declared after **catch** token is invoked if the raised exception matches the function argument list. If we want to handle any standard exception we can use a base exception class:
 
         catch(Exception e)
         {
             console.printLine("An operation error")
         };
 
-Several exception handlers may be declared inside the nested class:
+Several exception handlers can be declared inside the nested class:
 
     catch::
     {
@@ -1516,7 +1517,7 @@ If the second line is commented out the output will be:
     Try
     Finally
 
-If we want to execute the code after the operation whenever an exception is raised, we may skip catch part:
+If we want to execute the code after the operation whenever an exception is raised, we can skip catch part:
 
         console.printLine("Try");
         try
@@ -1561,13 +1562,13 @@ A typical symbol use case is a value which can be reused further in the code:
         console.printLine("sin(",PiOver2,")=", sin(PiOver2))
     }
 
-Here we declare a private strong-typed symbol PiOver2. The type may be omitted. In this case it will be a weak typed value. The result is:
+Here we declare a private strong-typed symbol PiOver2. The type can be omitted. In this case it will be a weak typed value. The result is:
 
     sin(1.570796326795)=1.0
 
 If the symbol should be public (be accessible outside the module) **public** attribute should be put before the type and the name.
 
-If the symbol value can be calculated in compile-time we may declare a constant symbol
+If the symbol value can be calculated in compile-time we can declare a constant symbol
 
     import extensions;
     import extensions'math;
@@ -1609,7 +1610,7 @@ In this example the symbol is evaluated only once and the entered value is prese
 
 #### Preloaded symbols
 
-A preloaded symbol is a special symbol which is automatically evaluated on the program start if namespace members are used in the program. So it may be used for module initialization.
+A preloaded symbol is a special symbol which is automatically evaluated on the program start if namespace members are used in the program. So it can be used for module initialization.
 
     import extensions;
     
@@ -1629,11 +1630,11 @@ The output is:
 
 In programming a data type (or simply type) defines the role of data : a number, a text and so on. In object-oriented this concept was extended with a class which encapsulates the data and operations with them. The data is stored in fields and the operations are done via methods. In ELENA both a type and a class means mostly the same and can be used interchangeably without loss of meaning (except primitive types). Classes form a hierarchy based on inheritance. It means every class (except a super one - **system'Object**) has a parent and a single one.
 
-A programming language can have static or dynamic type systems. In OOP classes can be made polymorphic fixing part of the problem with static types. Dynamic languages resolve types in run-time. This affects their performance. Modern programming languages as a result of it try to combine these approaches. In ELENA the types are dynamic and are resolved in run-time. In this sense you may write your program without explicitly specifying types at all. But in most cases the types should be specified to make your code more readable and to improve it performance.
+A programming language can have static or dynamic type systems. In OOP classes can be made polymorphic fixing part of the problem with static types. Dynamic languages resolve types in run-time. This affects their performance. Modern programming languages as a result of it try to combine these approaches. In ELENA the types are dynamic and are resolved in run-time. In this sense you can write your program without explicitly specifying types at all. But in most cases the types should be specified to make your code more readable and to improve its performance.
 
 In dynamic languages the operation to invoke a method is usually called sending a message. The class reacts to the message by calling appropriate method (with the same name and a signature). In normal case it is done via searching the appropriate handler in the method table. And it takes time. To deal with this ELENA allows to declare **sealed** or **closed** classes. Methods of sealed class can be resolved in compile-time and called directly. Methods of closed classes (or interfaces) can be resolved in compile-time via a method table. But the sealed class can not be inherited. Interfaces can be inherited but no new methods can be declared (except private ones).
 
-In ELENA typecasting are implemented via a sending a special methods - conversion handlers. Every class may be converted into another one if it handles this message. Otherwise an exception is raised.
+In ELENA typecasting are implemented via a sending a special methods - conversion handlers. Every class can be converted into another one if it handles this message. Otherwise an exception is raised.
 
 #### Primitive types
 
@@ -1658,7 +1659,7 @@ Primitive types can be used in the program with a help of appropriate wrappers. 
 
 #### Classes
 
-Putting aside primitive types every program object is an instance of a class. A class is a structure encapsulating data (fields) with operations with them (methods). A class may specify constructors to create an object and conversion routines to convert it from another object.
+Putting aside primitive types every program object is an instance of a class. A class is a structure encapsulating data (fields) with operations with them (methods). A class can specify constructors to create an object and conversion routines to convert it from another object.
 
 Declaring and using classes is straightforward for anyone familiar with C-like object-oriented languages:
 
@@ -1696,7 +1697,7 @@ The output is:
 
     Some value
 
-The keyword **class** specifies a normal class. A class body is enclosed in curly brackets. A class name declared right before the class body. A field may be declared in any place inside the class body. It may starts with an attribute **field**. Implicit constructor is named **constructor**. A method may be declared with a keyword **method**. The code could be placed inside curly brackets.
+The keyword **class** specifies a normal class. A class body is enclosed in curly brackets. A class name declared right before the class body. A field can be declared in any place inside the class body. It can starts with an attribute **field**. Implicit constructor is named **constructor**. A method can be declared with a keyword **method**. The code could be placed inside curly brackets.
 
 The classes form an hierarchy. Every one (except the super one) has a parent. If the parent is not specified the class inherits **system'Object** (a super class). A child class can override any non-sealed method of its parent. An instance of a child class is simultaneously of a parent type (so called is-a relation). So we could assign a child to a variable of a parent type. But the overridden methods will be used (polymorphic code). In case of weak types (or type-less) this is true as well (we only assume that all variables are of the super type).
 
@@ -1816,11 +1817,11 @@ Now the class can be accessed either outside the library or by a reference:
         var b := new mylib'B()
     }
 
-A reference (or a full name) consists of a namespace (which in turn may contain sub-namespaces separated by apostrophes) and a proper name separated by an apostrophe.
+A reference (or a full name) consists of a namespace (which in turn can contain sub-namespaces separated by apostrophes) and a proper name separated by an apostrophe.
 
 #### Abstract classes
 
-An abstract class is a special class used as a basis for creating specific classes that conform to its protocol, or the set of operations it supports. Abstract classes are not instantiated directly. It differs from an interface that the children can extend its functionality (declaring new methods). The abstract class may contain both abstract and normal methods. An abstract method must have an empty body (opening and closing curly brackets)
+An abstract class is a special class used as a basis for creating specific classes that conform to its protocol, or the set of operations it supports. Abstract classes are not instantiated directly. It differs from an interface that the children can extend its functionality (declaring new methods). The abstract class can contain both abstract and normal methods. An abstract method must have an empty body (opening and closing curly brackets)
 
     import extensions;
     
@@ -1875,7 +1876,7 @@ Though we could directly inherit the interface:
         }
     }
 
-it is unpractical, because we cannot extends the class functionality. Instead we may use a template named **interface**:
+it is unpractical, because we cannot extends the class functionality. Instead we can use a template named **interface**:
 
     import extensions;
     
@@ -1926,7 +1927,7 @@ The output is:
     I'm doing some work
     I'm notified
 
-The class may implement several interfaces (so we may by-pass a problem with a single inheritance). 
+The class can implement several interfaces (so we can by-pass a problem with a single inheritance). 
 
     import extensions;
     
@@ -1988,7 +1989,7 @@ with the same result:
         
 #### Singletons
 
-Singletons are special classes which cannot be initialized (constructors are not allowed) and only a single instance exists. Singletons are mostly stateless (though they may have static fields). They are always sealed.
+Singletons are special classes which cannot be initialized (constructors are not allowed) and only a single instance exists. Singletons are mostly stateless (though they can have static fields). They are always sealed.
 
 The singleton class is declared with **singleton** attribute. It can be referred directly using a class reference:
 
@@ -2081,7 +2082,7 @@ Strings are special type of classes (both structs and nonstructural classes) whi
         constructor allocate(int size)
             = new byte[](size + 1);
 
-It may contain only a single field marked as **__string** one.
+It can contain only a single field marked as **__string** one.
 
 #### Extensions
 
@@ -2176,7 +2177,7 @@ The output will be:
 
 It is possible to have several extension method with the same name as long as the extension targets are not the same.
    
-The extension may be resolved both in compile and run time. The compiler tries to resolve all extensions directly. But if there are several similar extensions it will generate a run-time dispatcher. 
+The extension can be resolved both in compile and run time. The compiler tries to resolve all extensions directly. But if there are several similar extensions it will generate a run-time dispatcher. 
 
     // declaring classes
     A;
@@ -2220,13 +2221,13 @@ The output will be:
 
 #### Sealed / Closed Classes
 
-**Sealed** and **closed** attributes are used to improve the performance of the operations with the classes. A sealed class cannot be inherited. As a result the compiler may generate direct method calls for this class (of course when the type is known). All structs and singletons are sealed by default. Declaring a sealed class is quite simple:
+**Sealed** and **closed** attributes are used to improve the performance of the operations with the classes. A sealed class cannot be inherited. As a result the compiler can generate direct method calls for this class (of course when the type is known). All structs and singletons are sealed by default. Declaring a sealed class is quite simple:
 
     sealed class MySealedClass
     {
     }
 
-Closed classes can be inherited but no new methods (private ones or new fields are allowed). All interfaces are closed. When the type is closed, the compiler may use a method table to resolve the method call.
+Closed classes can be inherited but no new methods (private ones or new fields are allowed). All interfaces are closed. When the type is closed, the compiler can use a method table to resolve the method call.
 
     closed class MyBaseClass
     {
@@ -2242,7 +2243,7 @@ Closed classes can be inherited but no new methods (private ones or new fields a
 
 ### Fields
 
-A field is a variable that is declared in a class or struct. Fields are class members and used to hold its state. Fields can be weak (or of system'Object type) or strong ones. Struct fields may be primitive or another structs. They cannot be weak. Both fixed size and dynamic arrays are supported. All fields are private ones. They cannot be accessed outside its class.
+A field is a variable that is declared in a class or struct. Fields are class members and used to hold its state. Fields can be weak (or of system'Object type) or strong ones. Struct fields can be primitive or another structs. They cannot be weak. Both fixed size and dynamic arrays are supported. All fields are private ones. They cannot be accessed outside its class.
 
 #### Class Fields
 
@@ -2296,7 +2297,7 @@ The output will be:
 
     MyClass.x=2
 
-If a local variable and a field names are the same we may use **this** prefix to tell a field apart:
+If a local variable and a field names are the same we can use **this** prefix to tell a field apart:
 
     class MyClass
     {
@@ -2456,7 +2457,7 @@ The output will be:
 
     I'm a singleton
 
-Static singleton (declared with **singleton** attribute) may have static fields as well:
+Static singleton (declared with **singleton** attribute) can have static fields as well:
 
     singleton MySingleton
     {
@@ -2479,7 +2480,7 @@ And the result should be:
 
 #### Class Constants
 
-Class constants are the special case of static fields which value are inherited by the children. Class constants may be initialized only by in-place initializers (in compile-time). They can be used to provide class meta information. For example using so-called accumulator constants we may extend the class meta information in the derived classes:
+Class constants are the special case of static fields which value are inherited by the children. Class constants can be initialized only by in-place initializers (in compile-time). They can be used to provide class meta information. For example using so-called accumulator constants we can extend the class meta information in the derived classes:
 
     import extensions;
     
@@ -2589,7 +2590,7 @@ Constructors are special routines to create and initialize objects. ELENA suppor
 
 #### Default constructor
 
-A default constructor is an implicit (unnamed) constructor without arguments. A class may have only one default constructor. To declare default constructor we have to do following:
+A default constructor is an implicit (unnamed) constructor without arguments. A class can have only one default constructor. To declare default constructor we have to do following:
 
     import extensions;
     
@@ -2789,7 +2790,7 @@ If default constructor is not explicitly declared the protected one is auto-gene
         var a1 := new A();    
     }
 
-We may invoke another named-constructor from a constructor. To do it the resend expression should be declared before the method body. If the method body is an empty it can be omitted.
+We can invoke another named-constructor from a constructor. To do it the resend expression should be declared before the method body. If the method body is an empty it can be omitted.
 
     A
     {
@@ -3131,7 +3132,7 @@ The program will print the sum of two numbers:
 
     3 
 
-If the method body contains only the return operator we may simplify our code:
+If the method body contains only the return operator we can simplify our code:
 
     // ...
         sum(arg1, arg2)
@@ -3139,7 +3140,7 @@ If the method body contains only the return operator we may simplify our code:
             = arg1 + arg2
     // ...
 
-We may specify the method returning type. Similar to C-like languages it may be placed before the method name:
+We can specify the method returning type. Similar to C-like languages it can be placed before the method name:
 
     // ...
         // declaring a strong-typed method with explicit returning type
@@ -3147,7 +3148,7 @@ We may specify the method returning type. Similar to C-like languages it may be 
             = arg1 + arg2
     // ...
    
-If the returning type is not provided the method result is weak and we may expect any type as a result of 
+If the returning type is not provided the method result is weak and we can expect any type as a result of 
 the operation.
 
 #### Method Visibility
@@ -3315,9 +3316,27 @@ Another special case of abstract method is **predefined**. It is used to declare
 
 **Predefined** methods can be declared in non-abstract methods. When predefined method is re-declared it should has the same returning type as it was declared.
 
+**Sealed** modifier is used to prevent the method from overriding. The compiler can use this information to generate more optimized invoke code.
+
+    Base
+    {
+        // declaring a sealed method 
+        sealed mySealedMethod()
+        {
+        }
+    }
+    
+    A : Base
+    {
+        // an error is raised : method cannot be overriden
+        sealed mySealedMethod()
+        {
+        }
+    }
+
 #### Multi-methods
 
-Methods may have the same name but different signatures (argument types). An appropriate method can be resolved in 
+Methods can have the same name but different signatures (argument types). An appropriate method can be resolved in 
 the compile-time (so called method overloading) if all arguments are known. Otherwise it will be resolved in the 
 run-time (so called message dispatching). 
 
@@ -3403,7 +3422,7 @@ The program will generate an error:
     system'$private'entry.#invoke[0]:win32_app.l(37)
     system'#startUp:win32_app.l(59)
 
-We may declare a default message handler which will be called for any non-resolved argument:
+We can declare a default message handler which will be called for any non-resolved argument:
 
     import extensions;
     
@@ -3456,7 +3475,7 @@ Variadic functions are functions which take a variable number of arguments. For 
     
     public program()
     {
-        console.print("variadic function ", "may ", "take ");
+        console.print("variadic function ", "can ", "take ");
         console.print("any ", "number ", "of ", "arguments ");
         console.printLine("!")
     }
@@ -3633,7 +3652,7 @@ The result is:
     
     public program()
     {
-        // we may declare byref arguments just in-place
+        // we can declare byref arguments just in-place
         minMax(ref int min, ref int max, 1,3,-4,7);
         
         console.printLine("min is ", min);
@@ -3644,6 +3663,10 @@ The output is:
 
     min is -4
     max is 7
+
+#### Re-sending methods
+
+
 
 ## Developer Documentation
 

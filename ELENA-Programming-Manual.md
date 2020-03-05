@@ -75,6 +75,8 @@ Content
     + [Variadic methods](#variadic-methods)
     + [Ref Arguments](#ref-arguments)
     + [Re-sending methods](#re-sending-methods)
+    + [Dispatch methods](#dispatch-methods)
+    + [Custom dispatcher](#custom-dispatcher)
 + [Developer Documentation](#developer-documentation)
   + [ELENA Byte Codes](#elena-byte-codes)
 
@@ -3666,22 +3668,23 @@ The output is:
 
 #### Re-sending methods
 
-In some cases the method body contains only sending another class methods with different argument list. For example:
+In some cases the method body contains only a single statement which sends another method to itself. For example we may simulate an optional argument with the code below:
 
     A
     {
         trim()
         {
-            // the method body contain only another method call
+            // the method body contains only another method call
             self.trim(#32)
         }
         
         trim(char ch)
         {
+            // ... 
         }
     }
  
-In such cases we can simplify our code by using so-called re-sending method body. It is placed after **<=** operator and contain only a message name with parameters enclosed in brackets. The message can be the same (but of course with different argument list) or another one.
+In such cases we can simplify our code by using so-called re-sending method body. It is placed after **<=** operator and contains only a message name with parameters enclosed in brackets. The message can be the same (but of course with different argument list) or another one.
 
     A
     {
@@ -3691,6 +3694,7 @@ In such cases we can simplify our code by using so-called re-sending method body
         
         trim(char ch)
         {
+           // ...
         }
     }
 
@@ -3701,17 +3705,59 @@ Re-sending methods are especially useful for multi-method default implementation
         // declaring a multi-method accepting an integer argument
         do(int arg)
         {
+            // ... 
         }
         
         // declaring a multi-method accepting a string argument
         do(string s)
         {
+            // ... 
         }
         
         // declaring a default multi-method casting an argument to the integer type
         do(arg)
             <= do(cast int(arg));
     } 
+
+#### Dispatch methods
+
+Resend methods send a message to the same class. In contrast, a dispatch method dispatches an incoming message to another object. For example the following code:
+
+    Variable
+    {
+        field value;
+        
+        constructor(value)
+        {
+            this value := value
+        }
+        
+        add(v)
+        {
+            // dispatching the message to another object
+            ^ value.add(v)
+        }
+    }
+
+can be simplified using a dispatch method:
+
+    Variable
+    {
+        field value;
+        
+        constructor(value)
+        {
+            this value := value
+        }
+        
+        // a dispatch method contains only redirect statement
+        add(v)
+            => value;
+    }
+
+The dispatch method target is placed after **=>** symbol and can be an expression itself.
+
+#### Custom dispatcher
    
 ## Developer Documentation
 

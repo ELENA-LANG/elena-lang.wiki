@@ -3759,6 +3759,8 @@ The dispatch method target is placed after **=>** symbol and can be an expressio
 
 #### Custom dispatcher
    
+A custom dispatcher is a special case of a dispatch method. A class dispatcher is invoked every time when the message handler has to be resolved in compile-time. **system'Object** contains the default implementation which looks through a method table and invoke the appropriate method or raises an exception of no match is found. It is possible to override the class dispatcher to implement some dynamic features, such as mix-ins.
+
 ## Developer Documentation
 
 ### ELENA Byte Codes

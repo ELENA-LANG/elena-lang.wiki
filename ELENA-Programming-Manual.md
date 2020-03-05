@@ -3759,7 +3759,47 @@ The dispatch method target is placed after **=>** symbol and can be an expressio
 
 #### Custom dispatcher
    
-A custom dispatcher is a special case of a dispatch method. A class dispatcher is invoked every time when the message handler has to be resolved in compile-time. **system'Object** contains the default implementation which looks through a method table and invoke the appropriate method or raises an exception of no match is found. It is possible to override the class dispatcher to implement some dynamic features, such as mix-ins.
+A custom dispatcher is a special case of a dispatch method. A class dispatcher is invoked every time when the message handler has to be resolved in compile-time. **system'Object** contains the default implementation which looks through a method table and invoke the appropriate method or raises an exception of no match is found. It is possible to override the class dispatcher to implement some dynamic features, such as mixins. 
+
+A custom dispatcher is a dispatch method named **dispatch** without arguments and an output type.
+
+Let's implement mixin classes to simulate multiple-inheritance. A mixin is a class that can be used as a part of a special group object, which functionality consists of several not related with each other classes. We will implement a group object with a help of a custom dispatcher:
+
+    // declaring a mixin 
+    singleton CameraFeature
+    {
+        cameraMsg
+            = "camera";
+    }
+     
+    // declaring a mixin 
+    class MobilePhone
+    {
+        mobileMsg
+            = "phone";
+    }
+    
+    // declaring a group object
+    class CameraPhone : MobilePhone
+    {
+        // declaring a custom dispatcher
+        dispatch() => CameraFeature;
+    }
+     
+    public program()
+    {
+       var cp := new CameraPhone();
+     
+       console.writeLine(cp.cameraMsg);
+       console.writeLine(cp.mobileMsg)
+    }
+
+And the result is:
+
+    camera
+    phone
+
+A custom dispatcher redirects all not resolved by the class messages to its target. 
 
 ## Developer Documentation
 

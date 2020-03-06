@@ -77,6 +77,7 @@ Content
     + [Re-sending methods](#re-sending-methods)
     + [Dispatch methods](#dispatch-methods)
     + [Custom dispatcher](#custom-dispatcher)
+    + [Generic methods](#generic-methods)
 + [Developer Documentation](#developer-documentation)
   + [ELENA Byte Codes](#elena-byte-codes)
 
@@ -3800,6 +3801,73 @@ And the result is:
     phone
 
 A custom dispatcher redirects all not resolved by the class messages to its target. 
+
+#### Generic methods
+
+A Generic method is a special type of the methods which accepts any incoming message with matching number of arguments:
+
+    import extensions;
+    
+    A
+    {
+        // declaring a generic method accepting any method with a single argument 
+        generic(n)
+        {
+            console.printLine("generic[2]")
+        }
+        
+        // declaring a generic method accepting any method with two arguments 
+        generic(n1,n2)
+        {
+            console.printLine("generic[3]")
+        }
+    }
+    
+    public program()
+    {
+        var a := new A();
+        a.testMe(2);
+        a.andMeTo("abc");
+        a.testWithTwoArguments(2,"abc");
+    }
+
+the result is:
+
+    generic[2]
+    generic[2]
+    generic[3]
+
+It is possible to identify the incoming message using built-in variable **__received**:
+
+    import extensions;
+    
+    A
+    {
+        generic(n)
+        {
+            // __received refers to the current message
+            console.printLine("message ",__received," is invoked")
+        }
+        
+        generic(n1,n2)
+        {
+            console.printLine("message ",__received," is invoked")
+        }
+    }
+    
+    public program()
+    {
+        var a := new A();
+        a.testMe(2);
+        a.andMeTo("abc");
+        a.testWithTwoArguments(2,"abc");
+    }
+
+The program result is:
+
+    message testMe[2] is invoked
+    message andMeTo[2] is invoked
+    message testWithTwoArguments[3] is invoked
 
 ## Developer Documentation
 

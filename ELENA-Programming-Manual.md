@@ -70,6 +70,7 @@ Content
     + [Typecasting constructors](#typecasting-constructors)
   + [Methods](#methods)
     + [Method Visibility](#method-visibility)
+    + [Built-in method variables](#built-in-method-variables)
     + [Method modifiers](#method-modifiers)
     + [Multi-methods](#multi-methods) 
     + [Variadic methods](#variadic-methods)
@@ -3281,6 +3282,68 @@ Note that ELENA is a dynamic language, so in normal case any message can be send
         // MethodNotFound exception is raised!    
         a.myInternalMethod()
     }
+
+#### Built-in method variables
+
+There are two built-in method variables in every class method : **self** and **super**.
+
+**self** variable refers to the incoming message target. Note that the message target is not always the same as the method owner (for examples it refers to the group object for mixins). 
+
+    import extensions;
+    
+    A
+    {
+        whoAmI()
+        {
+            // self refers to the message target - 
+            // an instance of class A
+            console.printLine(self)
+        }
+    }
+    
+    public program()
+    {
+        var a := new A();
+        
+        // send a message
+        a.whoAmI()
+    }
+
+And the result is:
+
+    '$private'A
+
+We have to use **self** variable if we want to invoke another method of the same class:
+
+    import extensions;
+    
+    A
+    {
+        whoAmI()
+        {
+            // self refers to the message target - 
+            // an instance of class A
+            console.printLine(self)
+        }
+        
+        invokeWhoAmI()
+        {
+            // invoking the class method  
+            self.whoAmI()
+        }
+    }
+    
+    public program()
+    {
+        var a := new A();
+        
+        // send a message
+        a.invokeWhoAmI()
+    }
+    
+The result is the same:
+
+    '$private'A
 
 #### Method modifiers
 

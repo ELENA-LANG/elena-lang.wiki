@@ -79,6 +79,7 @@ Content
     + [Dispatch methods](#dispatch-methods)
     + [Custom dispatcher](#custom-dispatcher)
     + [Generic methods](#generic-methods)
+  + [Properties](#properties)
 + [Developer Documentation](#developer-documentation)
   + [ELENA Byte Codes](#elena-byte-codes)
 
@@ -3966,6 +3967,8 @@ The program result is:
     message testMe[2] is invoked
     message andMeTo[2] is invoked
     message testWithTwoArguments[3] is invoked
+
+## Properties
 
 ## Developer Documentation
 

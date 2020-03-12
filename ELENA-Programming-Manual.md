@@ -3970,6 +3970,23 @@ The program result is:
 
 ## Properties
 
+In ELENA class fields cannot be directly accessed outside their classes. So we have to provide special methods to work with them - **properties**.
+
+Properties are special sort of class members used to mimic field-like syntax. Though the operations with properties look like direct ones (similar to C), "under the hood" special access methods are used : **get** and **set**. 
+
+    import extensions;
+    
+    public program()
+    {
+        var s := "MyString";
+        // accessing a class property is quite straight-forward
+        console.printLine("s.Length=",s.Length);
+    }
+
+The output is:
+
+    s.Length=8
+
 ## Developer Documentation
 
 ### ELENA Byte Codes

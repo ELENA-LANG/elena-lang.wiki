@@ -3345,6 +3345,41 @@ The result is the same:
 
     '$private'A
 
+**super** built-in variable is used to invoke the parent method:
+
+    import extensions;
+    
+    Base
+    {
+        test()
+        {
+            console.printLine("Base.test()")
+        }
+    } 
+    
+    A : Base
+    {
+        test()
+        {
+            // calling the parent method
+            super.test();
+            
+            console.printLine("A.test()");        
+        }
+    }
+    
+    public program()
+    {
+        var a := new A();
+        
+        a.test()
+    }
+
+And the result is:
+
+    Base.test()
+    A.test()
+
 #### Method modifiers
 
 Method declaration can be accompanied with modifiers. We already know two method modifier types : visibility (such as **public**, **private**, **protected** and **internal**) and instancing (e.g. **static**). Modifiers are used to restrict the method application in one or another way.

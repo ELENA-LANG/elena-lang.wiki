@@ -3970,7 +3970,7 @@ The program result is:
 
 ## Properties
 
-In ELENA class fields cannot be directly accessed outside their classes. So we have to provide special methods to work with them - **properties**.
+In ELENA class fields cannot be directly accessed outside their classes. So we have to provide special means to work with them - **properties**.
 
 Properties are special sort of class members used to mimic field-like syntax. Though the operations with properties look like direct ones (similar to C), "under the hood" special access methods are used : **get** and **set**. 
 
@@ -3986,6 +3986,92 @@ Properties are special sort of class members used to mimic field-like syntax. Th
 The output is:
 
     s.Length=8
+
+In simplest case the property declaration is quite straight-forward and consists of only a get-method (so-called read-only property):
+
+    import extensions;
+    
+    A
+    {
+        // declaring a field 
+        x := 2;
+        
+        // declaring a read-only property consisting of get-method 
+        X = x;
+    }
+    
+    public program()
+    {
+        var a := new A();
+        
+        console.printLine("a.X=",a.X);
+    }
+
+The result is:
+
+    a.X=2
+
+In case the get-method requires several code lines, the full get-method declaration should be used:
+
+    import extensions;
+    
+    A
+    {
+        // declaring a field 
+        x := 2;
+        
+        // a normal get-method should start with get attribute
+        get RealX()
+        {
+            var r := x.toReal();
+            
+            ^ r
+        }
+    }
+    
+    public program()
+    {
+        var a := new A();
+        
+        console.printLine("a.RealX=",a.RealX);
+    }
+
+with the following result:
+
+    a.RealX=2.0
+
+If we need to set a property value, set-method should be declared as well:
+
+    import extensions;
+    
+    A
+    {
+        // declaring a field 
+        x := 2;
+        
+        // declaring a simple get-method
+        X = x;
+        
+        // declaring a set-method
+        set X(val)
+        {
+            x := val
+        }
+    }
+    
+    public program()
+    {
+        var a := new A();
+        
+        // setting a property value
+        a.X := 3;
+        
+        console.printLine("a.X=",a.X);
+    }
+
+The result is:
+
+    a.X=3
 
 ## Developer Documentation
 

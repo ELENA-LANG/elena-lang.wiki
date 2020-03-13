@@ -4073,6 +4073,30 @@ The result is:
 
     a.X=3
 
+Another way to declare a property is to use so-called explicit property declaration:
+
+    A
+    {
+        // declaring a field 
+        int x := 2;
+        
+        // declaring an explicit property
+        int X
+        {
+            // get-method
+            get()
+                = x;
+                
+            // set-method
+            set(int x)
+            {
+                this x := x
+            }
+        }
+    }
+
+The property can be either weak or strong-typed one (as in the example above).
+
 ## Developer Documentation
 
 ### ELENA Byte Codes

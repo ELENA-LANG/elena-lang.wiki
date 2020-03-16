@@ -80,6 +80,7 @@ Content
     + [Custom dispatcher](#custom-dispatcher)
     + [Generic methods](#generic-methods)
   + [Properties](#properties)
+  + [Nested classes](#nested-classes) 
 + [Developer Documentation](#developer-documentation)
   + [ELENA Byte Codes](#elena-byte-codes)
 
@@ -4133,6 +4134,8 @@ Both weak and strong-typed properties are supported
         // declaring a strong-typed property 
         prop int X;
     // ... 
+
+## Nested classes
 
 ## Developer Documentation
 

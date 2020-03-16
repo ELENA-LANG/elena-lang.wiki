@@ -4097,6 +4097,43 @@ Another way to declare a property is to use so-called explicit property declarat
 
 The property can be either weak or strong-typed one (as in the example above).
 
+We can use **prop** property templates to simplify our code:
+
+    import extensions;
+    
+    A
+    {
+        // declaring a property using prop template
+        prop X;
+        
+        printMe()
+        {
+            // we can use the field directly
+            console.printLine("A.X=",X)
+        }
+    }
+    
+    public program()
+    {
+        // outside the class the appropriate property can be used
+        var a := new A();
+        a.X := 2;
+        
+        a.printMe()
+    }
+  
+The result is:
+
+    A.X=2
+  
+Both weak and strong-typed properties are supported
+
+    A
+    {
+        // declaring a strong-typed property 
+        prop int X;
+    // ... 
+
 ## Developer Documentation
 
 ### ELENA Byte Codes

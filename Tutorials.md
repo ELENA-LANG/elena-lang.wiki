@@ -2,6 +2,7 @@ A list of ELENA tutorials
 
 Tutorial | Description | Level
 -------- | ----------- | ----------
+[DuckTyping](https://github.com/ELENA-LANG/tutorials/blob/master/DuckTyping/README.md) | Duck typing in ELENA | Beginner 
 [VariadicArgument](https://github.com/ELENA-LANG/tutorials/blob/master/VariadicArgument/README.md) | Using variadic functions / methods in ELENA | Beginner 
 [UserDefinedLiteral](https://github.com/ELENA-LANG/tutorials/tree/master/UserDefinedLiteral) | Declaring a user-defined literal constants | Beginner
 [ModuleInitializer](https://github.com/ELENA-LANG/tutorials/tree/master/ModuleInitializer) | Declaring a module initialization code | Beginner

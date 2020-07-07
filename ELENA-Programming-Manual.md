@@ -85,7 +85,7 @@ Content
   + [ELENA Byte Codes](#elena-byte-codes)
 
 ## Overview
-A programming language is a huge task to develop and to learn. So encountering a new language you may ask: why another
+A programming language is a formidable task to develop and to learn. So encountering a new language you may ask: why another
 programming language? The short answer is to try it a little differently. Why not to treat the message like a normal
 language element with which different operations are possible : loading, passing, modifying, dispatching? Could we do it without using reflection all the way? This was my motivation. ELENA is designed to facilitate writing dynamic, polymorphic code, combing elements of dynamic and static languages.
 
@@ -94,7 +94,7 @@ ELENA is a general-purpose language with late binding. It is multi-paradigm, com
 To summarize all of the above, let's name some functions of ELENA:
   * Free and open source (MIT licensed)
   * Complete source code
-  * Unicode support (utf-8)
+  * Unicode support (utf-8 / utf-16 / utf-32)
   * GUI IDE & Debugger
   * Optional types
   * Multiple dispatching / multi-methods

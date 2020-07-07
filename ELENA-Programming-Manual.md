@@ -134,9 +134,9 @@ The project should contain at least one source file - **File->New->Source File**
 
 ### Entry point
 
-A program entry is a main program code which is called at the program startup (after some preparations). When the last statement is executed the program is terminated. Any exception happens in the main code (or in nested one) will be catched by the system handler allowing graceful program exit.
+A program entry is a main program code which is called at the program startup (after some preparations). When the last statement is executed the program is terminated. Any exception happens in the main code (or in nested one) will be caught by the system handler allowing graceful program exit.
 
-To create an entry point we have to declare a public function (or to put it more exactly - a closure) with a name **program** and no arguments in the project root namespace (in the simplest case in any of the project source files). Writing a function is quite straightforward for anyone familiar with C-like languages:
+To create an entry point we have to declare a public function with a name **program** and no arguments in the project root namespace (in the simplest case in any of the project source files). Writing a function is quite straightforward for anyone familiar with C-like languages:
 
     public program()
     {
@@ -163,16 +163,16 @@ A variable is a named place in the program memory (more exactly in the function 
         var Δ := 1;
     }
 
-The declaration starts with an *attribute* **var**, the bound value are placed after an assigning operator (*NOTE: 
+The new variable declaration starts with an *attribute* **var**, the bound value are placed after an assigning operator (*NOTE: 
 assigning and equivalent operators are not the same in ELENA*). The value can be the result of the expression as well.
 
 The declaration and assigning can be separated:
 
     public program()
     {
-        var myFirstVariable;
-        myFirstVariable := "Hello";
-        var Δ := 1;
+        var myFirstVariable;         // declaring a new variable myFirstVariable
+        myFirstVariable := "Hello";  // assigning a value
+        var Δ := 1;                  // declaring and assigning in the same statement
         Δ := Δ + 1;
     }
 

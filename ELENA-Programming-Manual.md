@@ -155,7 +155,7 @@ The output will be:
 
 ### Variables
 
-A variable is a named place in the program memory (more exactly in the function stack) which contains a value. In the simplest case it is a reference to an object or null pointer - **nil** value. A variable name can contain any UTF-8 symbols (except special ones, white-spaces; the leading character cannot be a digit) and is case-sensitive. There are no reserved keywords. Variables with duplicate names (declared in the same scope) are not allowed. 
+A variable is a named place in the program memory (for example in the function stack) which contains a value. In the simplest case it is a reference to an object or null pointer - **nil** value. A variable name can contain any UTF-8 symbols (except special ones, white-spaces; the leading character cannot be a digit) and is case-sensitive. There are no reserved keywords. Variables with duplicate names (declared in the same scope) are not allowed. 
 
     public program()
     {
@@ -269,7 +269,8 @@ ELENA supports the following numeric literals:
 
        int  n1  := 2;             // a 32bit integer literals
        int  n2 := -23; 
-       uint x  := 0Fh;            // an unsigned 32bit hexadecimal integer        
+       int  x1 := 0Fh;            // a signed 32bit hexadecimal integer        
+       uint x2 := 0FH;            // an unsigned 32bit hexadecimal integer        
        long l1 := 1234567890123l; // a 64bit integer literals
        long l2 := -23354436l345l;
        real r1 := 23.2r;          // a floating-point literals
@@ -287,7 +288,7 @@ Numbers can be implicitly converted into each other. We can assign an integer to
 
 For unsigned, short or byte integers, both conversions are possible with a loss of information in some cases.
 
-        uint x := 0FFFFFFFEh;
+        uint x := 0FFFFFFFEH;
         int  n := 300;
         
         short s := n; // works
@@ -337,8 +338,8 @@ Expression | Name
 x && y | bitwise **and** operator
 x \|\| y | bitwise **or** operator
 x ^^ y | bitwise **xor** operator
-x $shl y | bitwise shift left operator
-x $shr y | bitwise shift right operator
+x $shl y | bitwise **shift left** operator
+x $shr y | bitwise **shift right** operator
 
 Similar the different integer types can be used and the result is the biggest operand type.
 

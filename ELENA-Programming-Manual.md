@@ -525,7 +525,7 @@ The result is:
     -123.Negative = 123
     -123.Absolute = 123
 
-When we have to check if our number is positive, negative, zero, odd and so on, these extension methods will be useful:
+When we have to check if our number is positive, negative, zero, odd and so on, these extension methods can be useful:
 
 Method | Description
 ------ | -----------

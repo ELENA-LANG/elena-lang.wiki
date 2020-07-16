@@ -188,7 +188,7 @@ E.g.
 
 test1.l and test2.l files are declared in *mytest* namespace.
 
-_NOTE : By default all source files are UTF8 encoded. The project file is an XML document with **configuration** root node. In the current
+_NOTE : All source files are UTF8 encoded. The project file is an XML document with **configuration** root node. In the current
 implementation the project file contains no xml namespace attributes_
 
 Typically the project compilation produces a single module file (.nl). But it is possible to specify multi-library output:

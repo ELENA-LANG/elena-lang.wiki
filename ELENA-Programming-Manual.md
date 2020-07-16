@@ -114,7 +114,7 @@ To summarize all of the above, let's name some functions of ELENA:
 ELENA Project provides the rich set of tools to develop, debug and examine the code written in the language:
 
 Executable | Description
----------- | - ----------
+---------- | -----------
 elc.exe (Win32) / elena-lc (Linux I386) | Command-line compiler
 elide.exe (Win32) | IDE & debugger
 ecv.exe (Win32) | Byte-code disassembler

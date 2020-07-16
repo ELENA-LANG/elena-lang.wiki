@@ -170,7 +170,7 @@ The project should contain at least one source file - **File->New->Source File**
 
 ### Program Structure
 
-A typical ELENA project consists of a project file (.prj) and source files (.l) located in the project root and sub folders.
+A typical ELENA project consists of a project file (.prj / .project) and source files (.l) located in the project root and sub folders.
 
 Root source files are declared in the project root namespace, ones in sub folders - in nested namespaces.
 
@@ -207,7 +207,7 @@ Typically the project compilation produces a single module file (.nl). But it is
         </module>
     </files>
 
-In this case several libraries will be generated - mytest.nl and mytest\sub1.nl
+In this case several libraries will be generated - mytest.nl and mytest.sub1.nl
 
 A project file contains the project settings, source files, forwards and so on. The project may be based on a project template. 
 In this case it inherits all the parent settings except the overloaded ones. The template may be based on another one and so on.

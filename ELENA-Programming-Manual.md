@@ -122,6 +122,7 @@ elt.exe (Win32) | Virtual machine console
 asm2binx.exe (Win32) / elena-asm2binx (Linux I386) | Machine / byte code assembler 
 elenavm.dll  (Win32) / libelenavm.so (Linux I386) | Virtual machine 
 elenart.dll  (Win32) / libelenart.so (Linux I386) | Run-time library
+elenasm.dll  (Win32) / libelenasm.so (Linux I386) | Script engine
 
 ## Supported platforms
 

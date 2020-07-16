@@ -170,11 +170,9 @@ The project should contain at least one source file - **File->New->Source File**
 
 ### Program Structure
 
-A typical ELENA project consists of a project file (.prj / .project) and source files (.l) located in the project root and sub folders.
+A simplest ELENA project consists of a source file located in the project root folder.
 
-By default source files are declared in the project root namespace.
-
-E.g.
+E.g. the following project
 
     <configuration>
         <project>
@@ -182,15 +180,14 @@ E.g.
         </project>
         <files>
             <module>
-                <include>file1.l</include>
-                <include>file2.l</include>
+                <include>mysource.l</include>
             </module>
         </files>
     </configuration>
 
-file1.l and file2.l files are declared in *myproject* namespace.
+will produce *myproject.nl* module.
 
-_NOTE : All source files are UTF8 encoded. The project file is an XML document with **configuration** root node. In the current
+_NOTE : Source files are UTF8 encoded. The project file is an XML document with **configuration** root node. In the current
 implementation the project file contains no xml namespace attributes_
 
 Typically the project compilation produces a single module file (.nl). But it is possible to specify multi-library output:

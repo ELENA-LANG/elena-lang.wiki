@@ -6,6 +6,7 @@ Content
 + [Supported platforms](#supported-platforms)
 + [Installing](#installing)
 + [Language Elements](#language-elements)
+  + [Program Structure](#program-structure)
   + [Entry point](#entry-point)
   + [Variables](#variables)
   + [Numbers](#numbers)
@@ -166,6 +167,50 @@ The easiest way to generate a new project is to use IDE. Let's select **File->Ne
 We have to choose the project type - console, enter the root namespace - example1 and specify the target file name - example1.
 
 The project should contain at least one source file - **File->New->Source File**. After saving the project we are ready to write our first program.
+
+### Program Structure
+
+A typical ELENA project consists of a project file (.prj) and source files (.l) located in the project root and sub folders.
+
+Root source files are declared in the project root namespace, ones in sub folders - in nested namespaces.
+
+E.g.
+
+    <project>
+        <namespace>mytest</namespace>
+    </project>
+    <files>
+        <module>
+            <include>test.l</include>
+            <include>subns\test.l</include>
+        </module>
+    </files>
+
+test.l file is declared in *mytest* namespace, subns\test.l one in *mytest'subns*.
+
+_NOTE : By default all source files are UTF8 encoded. The project file is an XML document with **configuration** root node. In the current
+implementation the project file contains no xml namespace attributes_
+
+Typically the project compilation produces a single module file (.nl). But it is possible to specify multi-library output:
+
+    <project>
+        <namespace>mytest</namespace>
+    </project>
+    <files>
+        <module>
+            <include>test.l</include>
+            <include>subns\test.l</include>
+        </module>
+        <module name="sub1">
+            <include>sub1\op.l</include>
+            <include>sub1\sub2\op2.l</include>
+        </module>
+    </files>
+
+In this case several libraries will be generated - mytest.nl and mytest\sub1.nl
+
+A project file contains the project settings, source files, forwards and so on. The project may be based on a project template. 
+In this case it inherits all the parent settings except the overloaded ones. The template may be based on another one and so on.
 
 ### Entry point
 

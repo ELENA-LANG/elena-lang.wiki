@@ -176,36 +176,40 @@ By default source files are declared in the project root namespace.
 
 E.g.
 
-    <project>
-        <namespace>mytest</namespace>
-    </project>
-    <files>
-        <module>
-            <include>test1.l</include>
-            <include>test2.l</include>
-        </module>
-    </files>
+    <configuration>
+        <project>
+            <namespace>myproject</namespace>
+        </project>
+        <files>
+            <module>
+                <include>file1.l</include>
+                <include>file2.l</include>
+            </module>
+        </files>
+    </configuration>
 
-test1.l and test2.l files are declared in *mytest* namespace.
+file1.l and file2.l files are declared in *myproject* namespace.
 
 _NOTE : All source files are UTF8 encoded. The project file is an XML document with **configuration** root node. In the current
 implementation the project file contains no xml namespace attributes_
 
 Typically the project compilation produces a single module file (.nl). But it is possible to specify multi-library output:
 
-    <project>
-        <namespace>mytest</namespace>
-    </project>
-    <files>
-        <module>
-            <include>test.l</include>
-        </module>
-        <module name="sub1">
-            <include>sub1\op.l</include>
-        </module>
-    </files>
+    <configuration>
+        <project>
+            <namespace>myproject</namespace>
+        </project>
+        <files>
+            <module>
+                <include>file1.l</include>
+            </module>
+            <module name="subproject">
+                <include>subproject\file2.l</include>
+            </module>
+        </files>
+    </configuration>
 
-In this case several libraries will be generated - mytest.nl and mytest.sub1.nl
+In this case two libraries will be generated - myproject.nl and myproject.subproject.nl
 
 A project file contains the project settings, source files, forwards and so on. The project may be based on a project template. 
 In this case it inherits all the parent settings except the overloaded ones. The template may be based on another one and so on.

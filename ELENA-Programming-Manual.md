@@ -164,7 +164,7 @@ The easiest way to generate a new project is to use IDE. Let's select **File->Ne
 
 ![New Project Dialog](https://user-images.githubusercontent.com/5677187/65635302-5c8e2a80-dfe0-11e9-9059-376a9ec779fb.PNG)
 
-We have to choose the project type - console, enter the root namespace - example1 and specify the target file name - example1.
+We have to choose the project type - console, enter the root namespace - example1 and specify the target executable name - example1.
 
 The project should contain at least one source file - **File->New->Source File**. After saving the project we are ready to write our first program.
 
@@ -176,16 +176,18 @@ E.g. the following project
 
     <configuration>
         <project>
-            <namespace>myproject</namespace>
+            <template>console</template>
+            <namespace>example1</namespace>
+            <executable>example1.exe</executable>
         </project>
         <files>
             <module>
-                <include>mysource.l</include>
+                <include>myprogram.l</include>
             </module>
         </files>
     </configuration>
 
-will produce *myproject.nl* module.
+will produce *example1.nl* module.
 
 _NOTE : Source files are UTF8 encoded. The project file is an XML document with **configuration** root node. In the current
 implementation the project file contains no xml namespace attributes_
@@ -194,11 +196,13 @@ Typically the project compilation produces a single module file (.nl). But it is
 
     <configuration>
         <project>
+            <template>console</template>
             <namespace>myproject</namespace>
+            <executable>example1.exe</executable>
         </project>
         <files>
             <module>
-                <include>file1.l</include>
+                <include>myprogram.l</include>
             </module>
             <module name="subproject">
                 <include>subproject\file2.l</include>

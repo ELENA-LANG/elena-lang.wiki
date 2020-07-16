@@ -3,6 +3,7 @@ Content
 
 + [Overview](#overview)
 + [Language Environment](#language-environment)
++ [Supported platforms](#supported-platforms)
 + [Installing](#installing)
 + [Language Elements](#language-elements)
   + [Entry point](#entry-point)
@@ -120,6 +121,23 @@ elt.exe (Win32) | Interpreter console
 asm2binx.exe (Win32) / elena-asm2binx (Linux I386) | Machine / byte code assembler 
 elenavm.dll  (Win32) / libelenavm.so (Linux I386) | Virtual machine 
 elenart.dll  (Win32) / libelenart.so (Linux I386) | Run-time library
+
+## Supported platforms
+
+- **Windows** 
+- **Linux**
+
+For time being only x86 (32-bit) architecture is supported.
+
+The following target platforms are supported:
+
+lib| a library
+console | Win32 / Linux I386 CUI (console user interface) stand-alone STA
+gui | Win32 GUI (graphical user interface) stand-alone STA
+vm_console | Win32 / Linux I386 CUI (console user interface) virtual machine client STA
+mta_console | Win32 CUI (console user interface) stand-alone MTA
+
+*where STA means single-thread application, MTA - multi-thread application*
 
 ## Installing
 

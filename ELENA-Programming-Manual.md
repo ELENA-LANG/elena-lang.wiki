@@ -109,12 +109,17 @@ To summarize all of the above, let's name some functions of ELENA:
 
 ## Language Environment
 
-ELENA provides the rich set of tools to develop, debug and examine the code written in the language:
+ELENA Project provides the rich set of tools to develop, debug and examine the code written in the language:
 
 Executable | Description
 ---------- | -----------
-elc (Win32) / elena-lc | ELENA command-line compiler
-elide (Win32) | ELENA IDA
+elc.exe (Win32) / elena-lc (Linux I386) | Command-line compiler
+elide.exe (Win32) | IDE & debugger
+ecv.exe (Win32) | Byte-code disassembler
+elt.exe (Win32) | Interpreter console
+asm2binx.exe (Win32) / elena-asm2binx (Linux I386) | Machine / byte code assembler 
+elenavm.dll  (Win32) / libelenavm.so (Linux I386) | Virtual machine 
+elenart.dll  (Win32) / libelenart.so (Linux I386) | Run-time library
 
 ## Installing
 

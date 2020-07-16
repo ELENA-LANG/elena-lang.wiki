@@ -113,11 +113,11 @@ To summarize all of the above, let's name some functions of ELENA:
 ELENA Project provides the rich set of tools to develop, debug and examine the code written in the language:
 
 Executable | Description
----------- | -----------
+---------- | - ----------
 elc.exe (Win32) / elena-lc (Linux I386) | Command-line compiler
 elide.exe (Win32) | IDE & debugger
 ecv.exe (Win32) | Byte-code disassembler
-elt.exe (Win32) | Interpreter console
+elt.exe (Win32) | Virtual machine console
 asm2binx.exe (Win32) / elena-asm2binx (Linux I386) | Machine / byte code assembler 
 elenavm.dll  (Win32) / libelenavm.so (Linux I386) | Virtual machine 
 elenart.dll  (Win32) / libelenart.so (Linux I386) | Run-time library
@@ -129,7 +129,7 @@ elenart.dll  (Win32) / libelenart.so (Linux I386) | Run-time library
 
 For time being only x86 (32-bit) architecture is supported.
 
-The following target platforms are supported:
+The following project targets are supported:
 
 Target platform | Description
 ---------- | -----------

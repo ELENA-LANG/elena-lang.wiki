@@ -2,6 +2,7 @@ Content
 ========
 
 + [Overview](#overview)
++ [Language Environment](#language-environment)
 + [Installing](#installing)
 + [Language Elements](#language-elements)
   + [Entry point](#entry-point)
@@ -105,6 +106,15 @@ To summarize all of the above, let's name some functions of ELENA:
   * Type interfaces / conversions
   * Class / code templates 
   * Script Engine
+
+## Language Environment
+
+ELENA provides the rich set of tools to develop, debug and examine the code written in the language:
+
+Executable | Description
+---------- | -----------
+elc (Win32) / elena-lc | ELENA command-line compiler
+elide (Win32) | ELENA IDA
 
 ## Installing
 

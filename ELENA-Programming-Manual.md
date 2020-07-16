@@ -172,6 +172,9 @@ The project should contain at least one source file - **File->New->Source File**
 
 A simplest ELENA project consists of a source file located in the project root folder.
 
+_NOTE : Source files are UTF8 encoded. The project file is an XML document with **configuration** root node. In the current
+implementation the project file contains no xml namespace attributes_
+
 E.g. the following project
 
     <configuration>
@@ -188,9 +191,6 @@ E.g. the following project
     </configuration>
 
 will produce *example1.nl* module.
-
-_NOTE : Source files are UTF8 encoded. The project file is an XML document with **configuration** root node. In the current
-implementation the project file contains no xml namespace attributes_
 
 Typically the project compilation produces a single module file (.nl). But it is possible to specify multi-library output:
 

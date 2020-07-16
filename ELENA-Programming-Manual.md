@@ -172,7 +172,7 @@ The project should contain at least one source file - **File->New->Source File**
 
 A typical ELENA project consists of a project file (.prj / .project) and source files (.l) located in the project root and sub folders.
 
-Root source files are declared in the project root namespace, ones in sub folders - in nested namespaces.
+By default source files are declared in the project root namespace.
 
 E.g.
 
@@ -181,12 +181,12 @@ E.g.
     </project>
     <files>
         <module>
-            <include>test.l</include>
-            <include>subns\test.l</include>
+            <include>test1.l</include>
+            <include>test2.l</include>
         </module>
     </files>
 
-test.l file is declared in *mytest* namespace, subns\test.l one in *mytest'subns*.
+test1.l and test2.l files are declared in *mytest* namespace.
 
 _NOTE : By default all source files are UTF8 encoded. The project file is an XML document with **configuration** root node. In the current
 implementation the project file contains no xml namespace attributes_
@@ -199,11 +199,9 @@ Typically the project compilation produces a single module file (.nl). But it is
     <files>
         <module>
             <include>test.l</include>
-            <include>subns\test.l</include>
         </module>
         <module name="sub1">
             <include>sub1\op.l</include>
-            <include>sub1\sub2\op2.l</include>
         </module>
     </files>
 

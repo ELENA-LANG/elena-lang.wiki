@@ -131,6 +131,8 @@ For time being only x86 (32-bit) architecture is supported.
 
 The following target platforms are supported:
 
+Target platform | Description
+---------- | -----------
 lib| a library
 console | Win32 / Linux I386 CUI (console user interface) stand-alone STA
 gui | Win32 GUI (graphical user interface) stand-alone STA

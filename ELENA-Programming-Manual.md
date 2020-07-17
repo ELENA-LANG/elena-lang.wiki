@@ -278,7 +278,7 @@ where **string** is an alias of **system'String** class.
 
         string v := "Hello";
 
-The variable type restricts the possible values of the variable. The biggest difference with statically-typed languages that the type-check happens in **run-time** (though the compiler will warn that no conversion routine was found). So for example the following code can be compiled but will generate a run-time error:
+The variable type restricts the possible values of the variable. The biggest difference with statically-typed languages that the type-check happens in **run-time** (though the compiler will warn that no conversion routine was found if both variables are strong-typed). So for example the following code can be compiled but will generate a run-time error:
 
     public program()
     {

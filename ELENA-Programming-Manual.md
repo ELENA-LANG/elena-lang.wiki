@@ -1002,21 +1002,21 @@ There is a number of extension methods for padding and trimming strings
 
 Extension | Description
 --------- | -----------
-trimLeft | Removes all leading occurrences of the given character
-trimRight | Removes all tailing occurrences of the given character
-trim | Removes all leading and tailing occurrences of the given character
-padLeft | Returns a new string of a specified length in which the beginning of the current string is padded with the given character
-padRight | Returns a new string of a specified length in which the end of the current string is padded with the given character
+trimLeft() | Removes all leading occurrences of the given character
+trimRight() | Removes all tailing occurrences of the given character
+trim() | Removes all leading and tailing occurrences of the given character
+padLeft() | Returns a new string of a specified length in which the beginning of the current string is padded with the given character
+padRight() | Returns a new string of a specified length in which the end of the current string is padded with the given character
 
 #### Conversion to and from strings
 
-Every ELENA class supports **Printable** property which returns a string that represents the object. By default it is a class name:
+Every ELENA class supports **toPrintable()** method which returns a string that represents the object. By default it is a class name:
 
     import extensions;
     
     public program()
     {
-        console.printLine(console.Printable);
+        console.printLine(console.toPrintable());
     }
 
 The output will be the full class name:
@@ -1029,8 +1029,8 @@ Basic types override this method and return its text value:
     
     public program()
     {
-        console.printLine(12.Printable);
-        console.printLine(23.4r.Printable);
+        console.printLine(12.toPrintable());
+        console.printLine(23.4r.toPrintable());
     }
 
 with the result:

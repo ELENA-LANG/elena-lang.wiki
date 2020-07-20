@@ -1019,9 +1019,9 @@ Every ELENA class supports **toPrintable()** method which returns a string that 
         console.printLine(console.toPrintable());
     }
 
-The output will be the full class name:
+The output will be the class name (*$private prefix indicates the class is private*):
 
-    system'$private'Console
+    '$private'Console
 
 Basic types override this method and return its text value:
 

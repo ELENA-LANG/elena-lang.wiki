@@ -941,9 +941,9 @@ The output is
 
 You can compare two strings:
 
-    console.print("""string1"" < ""string1""=", "string1" < "string2");
-    console.print("""string1"" > ""string1""=", "string1" > "string2");
-    console.print("""string1"" == ""string1""=", "string1" == "string2");
+    console.printLine("""string1"" < ""string2""=", "string1" < "string2");
+    console.printLine("""string1"" > ""string2""=", "string1" > "string2");
+    console.printLine("""string1"" == ""string2""=", "string1" == "string2");
 
 with the following result:
 

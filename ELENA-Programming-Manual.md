@@ -1096,7 +1096,7 @@ The result is:
 
 #### Returning operator
 
-**^** operator is used to terminate the code flow and returns the given expression. The operator must be the last one in the scope.
+**^** operator terminates the code flow and returns the given expression. The operator must be the last one in the scope.
 
 In general, all functions (and class methods) return a value. If the value is not specified, built-in variable **self** (referring an instance of a method owner) is returned.
 

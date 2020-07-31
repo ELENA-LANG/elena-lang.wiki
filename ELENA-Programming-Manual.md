@@ -1230,7 +1230,7 @@ The result is:
 
 #### Extension messages
 
-An extension message is invoked by **system'ExtensionMssage**. It contains the message value and a reference to the extension class. Similar extension literal  consists of a prefix attribute **mssg**, the message name, the extension reference in angle brackets and the number of parameters enclosed in the square brackets:
+An extension message is invoked by **system'ExtensionMessage**. It contains the message value and a reference to the extension class. Similar extension literal  consists of a prefix attribute **mssg**, the message name, the extension reference in angle brackets and the number of parameters enclosed in the square brackets:
 
     var n := RealNumber.Pi / 2;
     var f := mssg sin<system'math'mathOp>[0];

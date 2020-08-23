@@ -85,7 +85,8 @@ Content
   + [Properties](#properties)
   + [Nested classes](#nested-classes) 
 + [Developer Documentation](#developer-documentation)
-  + [Producing a code in run-time](#producing) 
+  + [Producing a code in run-time](#producing-a-code-in-run-time) 
+    + [Evaluation tape](#evaluation-tape)
   + [ELENA Byte Codes](#elena-byte-codes)
 
 ## Overview
@@ -4226,6 +4227,45 @@ Both weak and strong-typed properties are supported
 ## Developer Documentation
 
 ### Producing a code in run-time
+
+#### Evaluation tape
+
+In general we could generate a code in run-time either by just-in-time compilation into some temporal binaries or interpreting.
+
+Instead we could use tree-like data structures to build our code as an expression tree.
+
+The created expression tree should be somehow executed. Here again we could use an reflection or run-time compilation. Alternatively the expression tree can be turned into an evaluation tape containing an array of functions. 
+
+The logic of an evaluation tape is quite simple. It executes every tape function with a reference to the process stack as a variadic argument. The result of the function is put into the stack. If the function has fixed arguments they are removed from the stack. The process stops when the last function is executed and the object at the stack top is returned as a process result. The current tape element index is placed into the stack as well, so it is possible to implement branching and looping.
+
+Let's execute the following code:
+
+    console.writeLine("Hello")
+
+Which can be declared as a following tree:
+
+    new system'dynamic'expressions'MessageCallExpression ( 
+       new system'dynamic'expressions'SymbolExpression ( 
+          "console"
+       ), 
+       "writeLine",
+       new system'dynamic'expressions'ConstantExpression ( 
+         "Hello"
+       ) 
+    ) 
+
+The tree can be turned into the following evaluation tape:
+
+    new FunctionTape (
+       new ConstantFunction("Hello"),
+       new ConstantFunction(console),
+       new MessageFunction("writeLine[2]"),
+       new ReleaseFunction()
+    )
+
+After the execution the first two functions the process stack contains : { console, "Hello"  }. The next function will send a message "writeLine[2]" to the element at the stack top - console. After the operation two elements will be removed from the process stack and the message result will be placed back: { console }. The last function will remove a top element from the stack.
+
+So it is quite easy. The evaluation tree can be easily generated and relatively fast executed. 
 
 ### ELENA Byte Codes
 

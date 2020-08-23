@@ -85,6 +85,7 @@ Content
   + [Properties](#properties)
   + [Nested classes](#nested-classes) 
 + [Developer Documentation](#developer-documentation)
+  + [Producing a code in run-time](#producing) 
   + [ELENA Byte Codes](#elena-byte-codes)
 
 ## Overview
@@ -4223,6 +4224,8 @@ Both weak and strong-typed properties are supported
 ## Nested classes
 
 ## Developer Documentation
+
+### Producing a code in run-time
 
 ### ELENA Byte Codes
 

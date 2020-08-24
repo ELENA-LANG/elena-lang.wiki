@@ -4232,7 +4232,7 @@ Both weak and strong-typed properties are supported
 
 In general we could generate a code in run-time either by just-in-time compilation into some temporal binaries or interpreting.
 
-Instead we could use tree-like data structures to build our code as an expression tree.
+Instead tree-like data structures can be used to build our code as an expression tree.
 
 The created expression tree should be somehow executed. Here again we could use an reflection or run-time compilation. Alternatively the expression tree can be turned into an evaluation tape containing an array of functions. 
 

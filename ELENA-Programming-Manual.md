@@ -1914,13 +1914,13 @@ A reference (or a full name) consists of a namespace (which in turn can contain 
 
 #### Abstract classes
 
-An abstract class is a special class used as a basis for creating specific classes that conform to its protocol, or the set of operations it supports. Abstract classes are not instantiated directly. It differs from an interface that the children can extend its functionality (declaring new methods). The abstract class can contain both abstract and normal methods. An abstract method must have an empty body (opening and closing curly brackets)
+An abstract class is a special class used as a basis for creating specific classes that conform to its protocol, or the set of operations it supports. Abstract classes are not instantiated directly. It differs from an interface that the children can extend its functionality (declaring new methods). The abstract class can contain both abstract and normal methods. An abstract method must have an empty body (semicolon)
 
     import extensions;
     
     abstract class Bike
     {  
-        abstract run() {}  
+        abstract run(); 
     }
       
     class Honda4 : Bike
@@ -1946,7 +1946,7 @@ Classes based on an abstract class must implement all the parent abstract method
 
     abstract class BikeWithTrolley : Bike
     {
-        abstract pack() {}
+        abstract pack();
     }
 
 #### Interfaces
@@ -1956,7 +1956,7 @@ An interface is a special case of an abstract class. For performance reason a ne
     interface IObserver
     {
         // declaring an interface abstract method
-        abstract notify() {} 
+        abstract notify();
     }
 
 Though we could directly inherit the interface:
@@ -1977,7 +1977,7 @@ it is unpractical, because we cannot extends the class functionality. Instead we
     interface IObserver
     {
         // declaring an interface method to be implemented
-        abstract notify() {}
+        abstract notify();
     }
     
     // creating a class supporting an interface
@@ -2028,13 +2028,13 @@ The class can implement several interfaces (so we can by-pass a problem with a s
     interface IObserver
     {
         // declaring an interface method to be implemented
-        abstract notify() {}
+        abstract notify();
     }
     
     // declaring the second interface
     interface IWork
     {
-        abstract doSomework() {}
+        abstract doSomework();
     }
     
     // creating a class supporting both interfaces
@@ -2785,7 +2785,7 @@ Unlike **sealed** classes, ones with private constructors can be inherited inter
 
     abstract A
     {
-        abstract printMe() {}
+        abstract printMe();
         
         private constructor() {}
         
@@ -3480,7 +3480,7 @@ Method declaration can be accompanied with modifiers. We already know two method
     {
         // declaring an abstract method
         // the abstract method must have an empty body
-        abstract draw() {}
+        abstract draw();
     }
     
     class Circle : GraphicObject

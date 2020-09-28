@@ -13,4 +13,29 @@ To create a simple program in ELENA we have to create a source file (with an ext
 
 We may compile it without creating a project file (where **elc** is a command-line compiler):
 
-    elc program.l
+    elc program1.l
+
+The output is:
+
+    ELENA Command-line compiler 5.2.404 (C)2005-2020 by Alex Rakov
+    
+    Project : program1, Platform: STA Win32 Console
+    Cleaning up...
+    Compiling...
+    Parsing unnamed
+    Compiling unnamed
+    
+    Successfully compiled
+    
+    Linking...
+    Successfully linked
+
+It will create **program1.exe** file which we can execute:
+
+    program1
+
+with the following result:
+
+    Here my first program in ELENA!
+
+

@@ -101,3 +101,5 @@ movr r | assigns a constant to the object accumulator
 peeksi i | loads an object from the function stack at specified relative position to the object accumulator
 movm m | assigns a message constant to the data accumulator
 callrm r m | invokes a method **m** in **r** class
+
+Once again let's look at our code. Now it is quite clear. We put **console** symbol and a string literal constant into the function stack and directly invokes **console.writeLine<system'String>[2]** method.

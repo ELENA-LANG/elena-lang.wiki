@@ -38,14 +38,14 @@ with the following result:
 
     Here my first program in ELENA!
 
-Beside the executable file a module **unnamed.nl** was created. Let's look what inside. We could use Bycode Viewer:
+Beside the executable file a module **program1.nl** was created. Let's look what inside. We could use Bycode Viewer:
 
-    ecv unnamed.nl
+    ecv program1.nl
 
 The output will be:
 
     ELENA command line ByteCode Viewer 5.2.81 (C)2011-2020 by Alexei Rakov
-    unnamed.nl module loaded
+    program1.nl module loaded
 
     >
 

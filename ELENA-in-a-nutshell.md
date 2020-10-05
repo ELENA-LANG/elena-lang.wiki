@@ -118,4 +118,4 @@ where SYSTEM_ENTRY is defined as:
 
     constexpr auto SYSTEM_ENTRY               = "$system_entry";                // the system entry
 
-So the answer is no. There is a special entry which executes initialization code and invokes our program. The system entry is (a symbol)[https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Programming-Manual#symbols]     
+So the answer is no. There is a special entry which executes initialization code and invokes our program. The system entry is [a symbol](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Programming-Manual#symbols).

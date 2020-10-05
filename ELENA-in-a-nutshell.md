@@ -118,6 +118,32 @@ where SYSTEM_ENTRY is defined as:
 
     constexpr auto SYSTEM_ENTRY               = "$system_entry";                // the system entry
 
-So the answer is no. There is a special entry which executes initialization code and invokes our program. The system entry is [a symbol](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Programming-Manual#symbols). Can I redefine it? Yes of course. Let's look at our code once again: **$system_entry** is resolved as a forward. What is a forward. In ELENA the forward reference is a reference which is resolved in linking-time. It means that this information should be provided when we compile our project. Let's do it!
+So the answer is no. There is a special entry which executes initialization code and invokes our program. The system entry is [a symbol](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Programming-Manual#symbols). Can I redefine it? Yes of course. Let's look at our code once again: **$system_entry** is resolved as a forward. What is a forward. In ELENA the forward reference is a reference which is resolved in linking-time. It means that this information should be provided when we compile our project. 
+
+Let's do it! We will provide a default exception handler to gracefully end the program in case of an error:
+
+    // system entry
+    public mySystemEntry = startUp();
+    
+    // system boot code
+    startUp()
+    {
+       try
+       {
+          // invoking a program entry
+          program()
+       }
+       catch(Expression ex)
+       {
+          console.writeLine(ex.toPrintable())
+       }
+    }
+    
+    // a program entry
+    public program()
+    {
+       console.writeLine("Here my first program in ELENA!")
+    } 
+ 
 
  

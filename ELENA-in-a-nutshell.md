@@ -103,3 +103,19 @@ movm m | assigns a message constant to the data accumulator
 callrm r m | invokes a method **m** in **r** class
 
 Once again let's look at our code. Now it is quite clear. We put **console** symbol and a string literal constant into the function stack and directly invokes **system'$private'Console.writeLine<system'String>[2]** method.
+
+## System and Program Entries
+
+Is our program executed at the executable start? Let's look into the linker code:
+
+    // create the image
+    ident_t entryName = project->resolveForward(SYSTEM_ENTRY);
+    _entryPoint = emptystr(entryName) ? LOADER_NOTLOADED : linker.resolve(entryName, mskSymbolRef, true);
+    if(_entryPoint == LOADER_NOTLOADED)
+        throw JITUnresolvedException(ReferenceInfo(SYSTEM_ENTRY));
+
+where SYSTEM_ENTRY is defined as:
+
+    constexpr auto SYSTEM_ENTRY               = "$system_entry";                // the system entry
+
+So the answer is no. There is a special entry which executes initialization code and invokes our program. The system entry is (a symbol)[https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Programming-Manual#symbols]     

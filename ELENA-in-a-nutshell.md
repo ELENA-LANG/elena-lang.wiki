@@ -120,6 +120,8 @@ where SYSTEM_ENTRY is defined as:
 
 So the answer is no. There is a special entry which executes initialization code and invokes our program. The system entry is [a symbol](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Programming-Manual#symbols). Can I redefine it? Yes of course. Let's look at our code once again: **$system_entry** is resolved as a forward. What is a forward. In ELENA the forward reference is a reference which is resolved in linking-time. It means that this information should be provided when we compile our project. 
 
+Where **$system_entry** is defined? To find it out we have to look into how the project settings are configured in ELENA.
+
 Let's do it! We will provide a default exception handler to gracefully end the program in case of an error:
 
     // system entry

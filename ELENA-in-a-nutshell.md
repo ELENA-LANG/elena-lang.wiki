@@ -180,7 +180,7 @@ Here we are : **$system_entry*** is resolved as **system'core_routines'sta_start
     
     >
 
-The relevant part of the code is invoking InitializeSTA function. This function will initialize system environment and calls another forward symbol - **$forwards'$program**. Let's look once again into *win32_console.cfg*. **$forwards'$program** is resolved as **system'startUp**. It is already manageable code. If it is redefined we will have our own system entry. Let's do it! We will provide a default exception handler to gracefully end the program in case of an error and wait until the user press any key
+The relevant part of the code is invoking InitializeSTA function. This function initializes system environments and calls another forward symbol - **$forwards'$program**. Let's look once again into *win32_console.cfg*. **$forwards'$program** is defined as **system'startUp**. It is already manageable code. If it is redefined we will have our own system entry. Let's do it! We will provide a default exception handler to gracefully end the program in case of an error and wait until the user press any key
 
     // system entry
     public mySystemEntry = startUp();
@@ -212,6 +212,6 @@ Now we could compile the program:
 
     elc program2.l -f$program=program2'mySystemEntry
 
-When we execute the program it will wait until a user will press any key. 
+When we execute the program it will wait until a user presses any key. 
 
  

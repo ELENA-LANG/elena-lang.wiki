@@ -120,9 +120,70 @@ where SYSTEM_ENTRY is defined as:
 
 So the answer is no. There is a special entry which executes initialization code and invokes our program. The system entry is [a symbol](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Programming-Manual#symbols). Can I redefine it? Yes of course. Let's look at our code once again: **$system_entry** is resolved as a forward. What is a forward. In ELENA the forward reference is a reference which is resolved in linking-time. It means that this information should be provided when we compile our project. 
 
-Where **$system_entry** is defined? To find it out we have to look into how the project settings are configured in ELENA.
+Where **$system_entry** is defined? To find it out we have to look into how the project settings are configured in ELENA. When we compile our project once again we will see that the following info:
 
-Let's do it! We will provide a default exception handler to gracefully end the program in case of an error:
+    ELENA Command-line compiler 5.2.408 (C)2005-2020 by Alex Rakov
+    
+    Project : program1, Platform: STA Win32 Console
+
+**STA Win32 Console** is a project template which settings we are copying from. This template can be based on another one and so on. The available templates are listed in *elc.cfg* configuration file:
+
+    <templates>
+       <template key="console">templates\win32_console.cfg</template>
+       <template key="mta_console">templates\win32_consolex.cfg</template>
+       <template key="gui">templates\win32_gui.cfg</template>
+       <template key="mta_gui">templates\win32_guix.cfg</template>
+       <template key="vm_console">templates\vm_win32_console.cfg</template>
+       <template key="lib">templates\lib.cfg</template>
+    </templates> 
+
+So let's look into the forward section of *win32_console.cfg* :
+
+    <forwards>
+       <forward key="$program">system'startUp</forward>
+       <forward key="$system_entry">system'core_routines'sta_start</forward>
+       <forward key="program">$elena'@rootnamespace'program</forward>
+       <forward key="program'arguments">extensions'program_arguments</forward>
+       <forward key="program'output">system'console</forward>
+       <forward key="newLine">system'newLine</forward>
+       <forward key="onStart">system'onConsoleStart</forward>
+    </forwards>
+
+Here we are : **$system_entry*** is resolved as **system'core_routines'sta_start** reference. Let's look what inside:
+
+    >ecv system'core_routines
+    ELENA command line ByteCode Viewer 5.2.81 (C)2011-2020 by Alexei Rakov
+    C:\Alex\ELENA\lib50\system.core_routines.nl module loaded
+    
+    >symbol mta_start
+    symbol sta_start
+    symbol vm_sta_start
+    
+    >@symbol sta_start
+        pushs      0
+        callextr   extern : PrepareEM
+        freei      1h
+        open       1h
+        reserve    5h
+        pushs      -2
+        callextr   $native'coreapi'initProgramHeader
+        pushr      $forwards'$program
+        pushr      $native'coreapi'seh_handler
+        pushr      $native'coreapi'default_handler
+        alloci     1h
+        loadenv    
+        savesi     0
+        movf       -1
+        callextr   extern : InitializeSTA
+        freei      4h
+        restore    7h
+        close      
+        quit       
+    @end
+    
+    >
+
+The relevant part of the code is invoking InitializeSTA function. This function will initialize system environment and calls another forward symbol - **$forwards'$program**. Let's look once again into *win32_console.cfg*. **$forwards'$program** is resolved as **system'startUp**. It is already manageable code. If we redefine it then we will have our own system entry. Let's do it! We will provide a default exception handler to gracefully end the program in case of an error and wait until the user press any key
 
     // system entry
     public mySystemEntry = startUp();
@@ -138,7 +199,10 @@ Let's do it! We will provide a default exception handler to gracefully end the p
        catch(Expression ex)
        {
           console.writeLine(ex.toPrintable())
-       }
+       };
+
+       // wait for any key
+       console.readChar()       
     }
     
     // a program entry
@@ -147,5 +211,10 @@ Let's do it! We will provide a default exception handler to gracefully end the p
        console.writeLine("Here my first program in ELENA!")
     } 
  
+Now we could compile the program:
+
+    elc program2.l -f$program=program2'mySystemEntry
+
+When we execute the program it will wait until a user will press any key. 
 
  

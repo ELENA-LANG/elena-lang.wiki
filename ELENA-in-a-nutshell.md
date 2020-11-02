@@ -214,4 +214,56 @@ Now we could compile the program:
 
 When we execute the program it will wait until a user presses any key. 
 
- 
+## Defining a forward
+
+Let's look into the system entry code:
+
+    >ecv program2.nl
+    ELENA command line ByteCode Viewer 5.2.82 (C)2011-2020 by Alexei Rakov
+    program2.nl module loaded
+    
+    >$private'startUp.1
+    @method $private'startUp.#invoke
+        open       1h
+        pusha      
+        hook       Lab00
+        movr       const : 'program
+        movm       mssgconst : "#invoke"
+        callrm     'program mssgconst : "#invoke"
+        unhook     
+        jump       Lab01
+        Lab00:     nop
+        popa       
+        flag       
+        and        200000h
+        ifn        Lab02 0h
+        load       
+        peeksi     0
+        callvi     0
+        Lab02:     nop
+        unhook     
+        pushr      0
+        pushr      0
+        storesi    0
+        movr       const : '$inline0
+        storesi    1
+        peeksi     0
+        movm       mssgconst : "on[2]"
+        callvi     0
+        Lab01:     nop
+        callr      system'console
+        pusha      
+        movm       mssgconst : "readChar[1]"
+        callrm     system'$private'Console mssgconst : "readChar[1]"
+        peekfi     1
+        close      
+        quit       
+    @end
+
+The part we are interested in is the following:
+
+        movr       const : 'program
+        movm       mssgconst : "#invoke"
+        callrm     'program mssgconst : "#invoke"
+
+

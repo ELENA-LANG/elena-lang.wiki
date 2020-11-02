@@ -260,10 +260,56 @@ Let's look into the system entry code:
         quit       
     @end
 
-The part we are interested in is the following:
+The part, we are interested in, is the following:
 
         movr       const : 'program
         movm       mssgconst : "#invoke"
         callrm     'program mssgconst : "#invoke"
 
+As you see the reference is resolved directly. This is not practical if we would like to reuse the system entry in different projects.
+
+This is a typical use-case for a forward. First we have to rewrite the code slightly - by adding a forward attribute to the program reference :
+
+    // ...
+    startUp()
+    {
+       try
+       {
+          // invoking a program entry
+          forward program()
+    // ...
+
+When we compile the code the result will be the same as before. Let's look once again in startUp:
+
+    @method $private'startUp.#invoke
+        open       1h
+        pusha      
+        hook       Lab00
+        callr      $forwards'program
+        movm       mssgconst : "#invoke"
+        callvi     0
+
+As you see the reference was changed. It is no longer the direct one. But I do not define the forward. Why there was no error? The trick is in *win32_console.cfg* forward section. Look:
+
+    <forwards>
+       <forward key="$program">system'startUp</forward>
+       <forward key="$system_entry">system'core_routines'sta_start</forward>
+       <forward key="program">$elena'@rootnamespace'program</forward>
+
+First of all, **program** forward is already defined, it refers to **$elena'@rootnamespace'program**. Here comes the compiler magic - the namespace **$elena'@rootnamespace** is automatically replaced with the current project default namespace. In our case it is **program2**. Still we could easily redefine it. Let's implement alternative program: 
+
+    public alt_program()
+    {
+       console.writeLine("Here my second program in ELENA!")
+    } 
+
+And compile the project as follow:
+
+    elc program2.l -f$program=program2'mySystemEntry -fprogram=program2'alt_program
+
+After the successful compilation the program will generate the following output:
+
+    Here my second program in ELENA!
+
+Here we are. As you see it is quite easy to declare and resolve forward references in any ELENA program!
 

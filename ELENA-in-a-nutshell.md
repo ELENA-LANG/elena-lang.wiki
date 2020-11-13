@@ -313,3 +313,101 @@ After the successful compilation the program will generate the following output:
 
 Here we are. As you see it is quite easy to declare and resolve forward references in any ELENA program!
 
+## Object interactions
+
+In dynamic programming languages the process of invoking a method is called a message sending. We can define a message as some numeric number which is mapped to an address of some code which should be called to handle it. The mapping is called a method table. In normal case the method table is defined for a class. Let's look how all of these are organized in ELENA. 
+
+A dynamically allocated object consists of a body and a header. The header contains several special fields, one of them is a reference to an object class. In ELENA the class is an object itself and has a body as well. The class body is in fact a method table. So to send a message to the object we have to get its class, look into its method table to find matched method address and call it. To speed up this process the method table can be sorted so a binary search can be used. It makes sense to provide a special method (usually called a **dispatcher**) which will do it to simplify the operation. The compiler will guarantee that the dispatcher is always the first entry in the method table. So now our operation looks like this: take the object class and call the first method in its method table passing a message as an extra parameter. 
+
+So let's look into an example:
+
+    A
+    {
+       foo(param)
+       {
+           console.writeLine(param)
+       }
+    }
+    
+    public program()
+    {
+       var a := new A();
+       a.foo("bar")
+    }
+
+We can compile the code:
+ 
+    elc program3.l 
+
+and look into the generated code:
+ 
+    >ecv program3.nl
+
+    ELENA command line ByteCode Viewer 5.2.82 (C)2011-2020 by Alexei Rakov
+    program3.nl module loaded
+
+    >program.1
+    @method program.#invoke
+        open       1h
+        pusha      
+        pushr      0
+        movr       class : '$private'A
+        pusha      
+        movm       mssgconst : "#constructor[1]"
+        callrm     '$private'A#class mssgconst : "#constructor[1]"
+        storefi    2
+        pushr      const : "bar"
+        pushfi     2
+        peeksi     0
+        movm       mssgconst : "foo[2]"
+        callvi     0
+        peekfi     1
+        close      
+        quit       
+    @end
+    
+    >
+
+We will look into the second line for a simplicity:
+
+        pushr      const : "bar"
+        pushfi     2
+        peeksi     0
+        movm       mssgconst : "foo[2]"
+        callvi     0
+
+The first two line is straight-forward: we put into the call stack the message parameter and the message target. Then we load a message target to the VM accumulator. The last two lines are more interesting: we put into an indexer register a message id and calls the first method in the object method table.
+
+Could we look into the dispatcher code? Sure. The default dispatcher is declared in the super class - system'Object.
+
+    >ecv system
+
+    ELENA command line ByteCode Viewer 5.2.82 (C)2011-2020 by Alexei Rakov
+    system module loaded
+
+    >Object
+    @classinfo a common ancestor
+    @method Object.equal[2] of 'BoolValue;;o|Returns true if the specified object is equal to the current object; otherwise, false. By default compares the object references.
+    @method Object.notequal[2] of 'BoolValue;;o|Returns true if the specified object is not equal to the current object; otherwise, false. By default it inverts the result of equal[2].
+    @method Object.toPrintable[1] of 'String;;Returns the string representation. By default it returns the class name.
+    @method Object.#dispatch[1];;Implements a message dispatching in VMT
+
+We are interested in the last one, so
+
+    >Object.4
+    @method Object.#dispatch[1]
+        bsredirect 
+        open       4h
+        reserve    2h
+        savesi     3
+        pushs      -3
+        pusha      
+        movr       class : system'Message
+        pushr      class : system'MethodNotFoundException
+        storesi    5
+        peeksi     0
+        pushr      mssgconst : "new[3]"
+        throw      
+    @end
+
+The first opcode is the most important one - it looks into the accumulator method table, searches for a message in the index register and jumps to the corresponding method. So when the invoked method will return the control, the next opcode after **callvi** will be executed by-passing the rest of the dispatcher code. But if no corresponding method will be found the rest of the dispatcher will be executed - throwing MethodNotFoundException exception.

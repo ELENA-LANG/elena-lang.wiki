@@ -319,7 +319,7 @@ In dynamic programming languages the process of invoking a method is called a me
 
 A dynamically allocated object consists of a body and a header. The header contains several special fields, one of them is a reference to an object class. In ELENA the class is an object itself and has a body as well. The class body is in fact a method table. So to send a message to the object we have to get its class, look into its method table to find matched method address and call it. To speed up this process the method table can be sorted so a binary search can be used. It makes sense to provide a special method (usually called a **dispatcher**) which will do it to simplify the operation. The compiler will guarantee that the dispatcher is always the first entry in the method table. So now our operation looks like this: take the object class and call the first method in its method table passing a message as an extra parameter. 
 
-So let's look into an example:
+So let's write an example. We will declare a class and defines the method **foo** which will accept a parameter. The method will print the parameter. The main program will declare a weak variable which is assigned to an instance of class A. We will send a message **foo** with a string literal as a parameter to the declared variable:
 
     A
     {
@@ -368,7 +368,7 @@ and look into the generated code:
     
     >
 
-We will look into the second line for a simplicity:
+We will look into the code corresponding to the second source line:
 
         pushr      const : "bar"
         pushfi     2
@@ -411,3 +411,9 @@ We are interested in the last one, so
     @end
 
 The first opcode is the most important one - it looks into the accumulator method table, searches for a message in the index register and jumps to the corresponding method. So when the invoked method will return the control, the next opcode after **callvi** will be executed by-passing the rest of the dispatcher code. But if no corresponding method will be found the rest of the dispatcher will be executed - throwing MethodNotFoundException exception.
+
+So now let's executed our program:
+
+    >program3
+    bar
+

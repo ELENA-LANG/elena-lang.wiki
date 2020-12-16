@@ -501,3 +501,68 @@ And the result is:
     '$private'B:foo
 
 The problem is that it will not work for mixings for examples. And in general it is far from being an elegant solution.
+
+    import extensions;
+    import extensions'scripting;
+    
+    A
+    {
+        bar()
+        {
+            console.printLine("bar")
+        }
+        
+        reactToC(c)
+        {
+            c.proceedA(self)
+        }
+    }
+    
+    B
+    {
+        foo()
+        {
+            console.printLine("foo")
+        }
+        
+        reactToC(c)
+        {
+            c.proceedB(self)
+        }
+    }
+    
+    singleton C
+    {
+        proceedA(a)
+        {
+            a.bar()
+        }
+        
+        proceedB(b)
+        {
+            b.foo()
+        }
+        
+        proceed(o)
+        {
+            console.print(o,":");
+            o.reactToC(self)
+        }
+    }
+    
+    public program() 
+    {
+        var a := new A();
+        var b := new B();
+        
+        var cloneOfA := lscript.interpret(
+        "{
+            bar() { system'console.writeLine(""bar:clone""); }      
+            
+            reactToC(c) { c.proceedA(self); }  
+        }");
+        
+        C.proceed(a);
+        C.proceed(b);
+        C.proceed(cloneOfA);
+    }

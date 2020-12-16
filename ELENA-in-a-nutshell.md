@@ -417,3 +417,87 @@ So now let's executed our program:
     >program3
     bar
 
+## Multimethods
+
+In dynamic language you may always ignore types and pass any object as you wish.
+
+    import extensions;
+    
+    A
+    {
+        bar()
+        {
+            console.printLine("bar")
+        }
+    }
+        
+    singleton C
+    {
+        proceed(o)
+        {     
+            console.print(o,":");
+            o.bar()
+        }
+    }
+    
+    public program() 
+    {
+        var a := new A();
+        C.proceed(a)
+    }
+
+The result will be:
+
+    '$private'A:bar
+
+But in many cases we do need to implement different routines for the different objects. The simplest way would
+be of course to check the object type:
+
+    import extensions;
+    
+    A
+    {
+        bar()
+        {
+            console.printLine("bar")
+        }
+    }
+        
+    B
+    {
+        foo()
+        {
+            console.printLine("foo")
+        }
+    }
+    
+    singleton C
+    {
+        proceed(o)
+        {
+            console.print(o,":");
+            if (o.instanceOf(A))
+            {
+                o.bar()
+            }
+            else if (o.instanceOf(B))
+            {
+                o.foo()
+            }        
+        }
+    }
+    
+    public program() 
+    {
+        var a := new A();
+        var b := new B();
+        C.proceed(a);
+        C.proceed(b);
+    }
+
+And the result is:
+
+    '$private'A:bar
+    '$private'B:foo
+
+The problem is that it will not work for mixings for examples. And in general it is far from being an elegant solution.

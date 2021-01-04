@@ -502,6 +502,20 @@ And the result is:
 
 The problem is that it will not work for mixings for examples. And in general it is far from being an elegant solution.
 
+Alternatively we could resolve request by clarifying the required operation. For example :
+
+    program                        C                              A
+    |
+    +--------- proceed(A) -------->+
+                                   |
+                                   +------- reactToC(C) --------->+
+                                                                  |
+                                   +<-------- proceedA(A) --------+
+                                   |
+                                   ...
+
+This approach can be used with mixins as well:
+
     import extensions;
     import extensions'scripting;
     
@@ -557,7 +571,7 @@ The problem is that it will not work for mixings for examples. And in general it
         
         var cloneOfA := lscript.interpret(
         "{
-            bar() { system'console.writeLine(""bar:clone""); }      
+            bar() { system'console.writeLine(""bar from clone""); }      
             
             reactToC(c) { c.proceedA(self); }  
         }");
@@ -566,3 +580,11 @@ The problem is that it will not work for mixings for examples. And in general it
         C.proceed(b);
         C.proceed(cloneOfA);
     }
+
+The result will be:
+
+    '$private'A:bar
+    '$private'B:foo
+    'DynamicClass:bar from clone
+
+Unfortunately this approach cannot be easily scaled up even for two arguments.

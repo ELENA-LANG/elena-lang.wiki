@@ -646,37 +646,37 @@ in compile-time if there is enough information. Then the argument type is not kn
 
 The result will be:
 
-   '$private'A:bar
-   '$private'B:foo
+    '$private'A:bar
+    '$private'B:foo
 
 Let's look at singleton C:
 
-   > ecv program7a.nl
-   ELENA command line ByteCode Viewer 5.7.92 (C)2011-2021 by Alexei Rakov
-   program7a.nl module loaded
+    > ecv program7a.nl
+    ELENA command line ByteCode Viewer 5.7.92 (C)2011-2021 by Alexei Rakov
+    program7a.nl module loaded
     
-   >$private'C
-   @parent system'Object
-   @flag elSealed
-   @flag elStateless
-   @flag elRole
-   @method $private'C.proceed<'$private'A>[2];;a|
-   @method $private'C.proceed<'$private'B>[2];;b|
-   @method @multidispatcher $private'C.proceed[2];;o|
-   
+    >$private'C
+    @parent system'Object
+    @flag elSealed
+    @flag elStateless
+    @flag elRole
+    @method $private'C.proceed<'$private'A>[2];;a|
+    @method $private'C.proceed<'$private'B>[2];;b|
+    @method @multidispatcher $private'C.proceed[2];;o|
+    
 As we see a special multi-dispatcher was generated. Let's look at it:
 
-   >$private'C.3
-   
-   @method $private'C.proceed[2]
-       xmtredirect'proceed$inline0 mssgconst : "proceed[2]"
-       open       0h
-       pusha      
-       // ... 
-       peekfi     1
-       close      
-       quitn      2h
-   @end
+    >$private'C.3
+    
+    @method $private'C.proceed[2]
+        xmtredirect'proceed$inline0 mssgconst : "proceed[2]"
+        open       0h
+        pusha      
+        // ... 
+        peekfi     1
+        close      
+        quitn      2h
+    @end
 
 The important part is **xmtredirect** opcode. It will try to dispatch the incoming message based on the argument types. If no match was found, 
 the default code will be executed.
@@ -694,7 +694,7 @@ for example **decorator** pattern.
         abstract foo();    
     }
     
-    class A    
+    class A : IA    
     {
         bar()
         {
@@ -841,10 +841,21 @@ So our final code will look like this:
         var a := new A();
         var b := new B();
         var decA := cast IA(new Decorator(a));
-        var decB := cast IA(new Decorator(b));
+        var decB := cast IB(new Decorator(b));
     
         C.proceed(a);
         C.proceed(b);
         C.proceed(decA);
         C.proceed(decB);
     }
+
+And the output is:
+
+    '$private'A:bar
+    '$private'B:foo
+    '$1:decorating bar
+    '$2:decorating foo
+
+Using this approach we can use mixins to implement various types of mockups and decorators.
+
+ 

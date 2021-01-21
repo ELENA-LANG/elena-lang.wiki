@@ -829,7 +829,22 @@ The method will be invoked every time we have to typecast the decorator. We can 
 
     var type := __received.__getFirstSignatureMember();
 
- When we can dynamically inherit this interface and create a proxy class:
+ After this we can dynamically inherit this interface and create a proxy class:
 
     var proxyType := type.__inheritProxy();
     var proxy := proxyType.__newProxy(self);
+
+So our final code will look like this:
+
+    public program()
+    {
+        var a := new A();
+        var b := new B();
+        var decA := cast IA(new Decorator(a));
+        var decB := cast IA(new Decorator(b));
+    
+        C.proceed(a);
+        C.proceed(b);
+        C.proceed(decA);
+        C.proceed(decB);
+    }

@@ -119,12 +119,15 @@ Executable | Description
 ---------- | -----------
 elc.exe (Win32) / elena-lc (Linux I386) | Command-line compiler
 elide.exe (Win32) | IDE & debugger
+elide64.exe (Win64) | IDE & debugger
 ecv.exe (Win32) | Byte-code disassembler
 elt.exe (Win32) | Virtual machine console
 asm2binx.exe (Win32) / elena-asm2binx (Linux I386) | Machine / byte code assembler 
 elenavm.dll  (Win32) / libelenavm.so (Linux I386) | Virtual machine 
 elenart.dll  (Win32) / libelenart.so (Linux I386) | Run-time library
 elenasm.dll  (Win32) / libelenasm.so (Linux I386) | Script engine
+elenavm64.dll  (Win64) | Virtual machine 
+elenart64.dll  (Win64) | Run-time library
 
 ## Supported platforms
 

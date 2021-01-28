@@ -131,16 +131,19 @@ elenasm.dll  (Win32) / libelenasm.so (Linux I386) | Script engine
 - **Windows** 
 - **Linux**
 
-For time being only x86 (32-bit) architecture is supported.
+Both x86 (32-bit) and x86-64 (64-bit) architectures are supported.
 
 The following project targets are supported:
 
 Target platform | Description
 ---------- | -----------
 lib| a library
+lib_64| a 64 bit library
 console | Win32 / Linux I386 CUI (console user interface) stand-alone STA
+console_64 | Win64 CUI (console user interface) stand-alone STA
 gui | Win32 GUI (graphical user interface) stand-alone STA
 vm_console | Win32 / Linux I386 CUI (console user interface) virtual machine client STA
+vm_console_64 | Win64 CUI (console user interface) virtual machine client STA
 mta_console | Win32 CUI (console user interface) stand-alone MTA
 
 *where STA means single-thread application, MTA - multi-thread application*

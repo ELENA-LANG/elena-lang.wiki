@@ -3,6 +3,7 @@ Content
 
 + [Overview](#overview)
 + [Language Environment](#language-environment)
++ [Supported CPUs](#supported-cpus)
 + [Supported platforms](#supported-platforms)
 + [Installing](#installing)
 + [Language Elements](#language-elements)
@@ -128,6 +129,10 @@ elenart.dll  (Win32) / libelenart.so (Linux I386) | Run-time library
 elenasm.dll  (Win32) / libelenasm.so (Linux I386) | Script engine
 elenavm64.dll  (Win64) | Virtual machine 
 elenart64.dll  (Win64) | Run-time library
+
+## Supported CPUs
+
+Currently *x86* and *x86-64* are supported. The work on POWER8 and ARM 32/64 is going on.
 
 ## Supported platforms
 

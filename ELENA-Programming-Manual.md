@@ -136,10 +136,12 @@ Currently *x86* and *x86-64* are supported. The work on PPC64le and ARM 32/64 is
 
 ## Supported platforms
 
-- **Windows** 
-- **Linux**
-
-Both x86 (32-bit) and x86-64 (64-bit) architectures are supported.
+CPU | OS
+---------- | -----------
+x86 | Windows / Linux
+x86-64 | Windows / Linux
+Aarch64 | Linux
+PPC64le | Linux
 
 The following project targets are supported:
 

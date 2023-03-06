@@ -132,7 +132,7 @@ elenart64.dll  (Win64) | Run-time library
 
 ## Supported CPUs
 
-Currently *x86* and *x86-64* are supported. The work on PPC64le and ARM 32/64 is going on.
+Currently *x86*, *x86-64*, *Aarch64* and *PPC64le* are supported.
 
 ## Supported platforms
 

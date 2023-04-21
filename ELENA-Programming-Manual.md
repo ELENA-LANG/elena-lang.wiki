@@ -241,7 +241,7 @@ To create an entry point we have to declare a public function with a name **prog
     {
     }
 
-The code is written inside curly brackets and consists of statements. A statement has to be terminated with semicolon (except the last one, where the semicolon is optional). A typical statement is a method call (a massage sending), an operation or a control-flow statement. In our case we will print a text on the system console using **console** symbol. The message argument is a string literal (enclosed in double quotes):
+The code is written inside curly brackets and consists of statements. A statement has to be terminated with semicolon (except the last one, where the semicolon is optional). A typical statement is a method call (a message sending), an operation or a control-flow statement. In our case we will print a text on the system console using **console** symbol. The message argument is a string literal (enclosed in double quotes):
 
     public program()
     {

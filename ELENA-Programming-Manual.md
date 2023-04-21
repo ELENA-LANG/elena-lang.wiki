@@ -664,7 +664,7 @@ with the following result:
 Method | Function | Description
 ------ | -------- | -----------
 mod(operand) | modulo(loperand,roperand) | An Integer remainder
-realDiv(operand) | A float-based division 
+realDiv(operand) | - | A float-based division 
 
 A modulo operation is implemented in ELENA with a help of an extension method **mod**
 
@@ -711,10 +711,10 @@ RoundedInt | | Returns the rounded integer number
 Integer | | Truncates the fraction part
 IntegerInt | | Truncates the fraction part and returns an integer 
 frac() | frac(operand) | Returns only the fraction part
-ceil() | ceil(operand) |  returns the smallest integer that is greater than or equal to the operand
-floor() | floor(operand) | the largest integer that is smaller than or equal to the operand
+ceil() | ceil(operand) |  Returns the smallest integer that is greater than or equal to the operand
+floor() | floor(operand) | Returns the largest integer that is smaller than or equal to the operand
 truncate(precision) | truncate(operand,precision) | Rounds the number to the provided precision
-Reciprocal | | returns a number obtained by dividing 1 by operand
+Reciprocal | | Returns a number obtained by dividing 1 by operand
 
 We can use either extension methods (declared in **system'math**) or functions (declared in **extensions'math**):
 

@@ -1672,7 +1672,7 @@ Here we declare a private strong-typed symbol PiOver2. The type can be omitted. 
 
     sin(1.570796326795)=1.0
 
-If the symbol should be public (be accessible outside the module) **public** attribute should be put before the type and the name.
+If the symbol should be public (be accessible outside the module), **public** attribute should be put before the type and the name.
 
 If the symbol value can be calculated in compile-time we can declare a constant symbol
 

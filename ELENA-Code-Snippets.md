@@ -54,7 +54,7 @@
     x := 6 * 3;                        // multiplication
     x := 5 / 3;                        // integer divide
     x := 5.mod:3;                      // integer remainder
-    x := 5.realDiv:3;                  // division with float result"
+    x := 5.realDiv:3;                  // division with float result
     x := -5;                           // unary minus
     x := 5.Negative;                   // negate receiver
     x := 6 * 3.1r;                     // auto convert to float

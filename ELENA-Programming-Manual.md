@@ -111,7 +111,7 @@ To summarize all of the above, let's name some functions of ELENA:
   * Type interfaces / conversions
   * Class / code templates 
   * Script Engine
-  * cross-platform tools set (x86, x86-64, PPC64le and AARCH64)
+  * Cross-platform tool set (x86, x86-64, PPC64le and AARCH64)
 
 ## Language Environment
 
@@ -119,17 +119,14 @@ ELENA Project provides the rich set of tools to develop, debug and examine the c
 
 Executable | Description
 ---------- | -----------
-elc.exe (Win32) / elena-lc (Linux I386) | Command-line compiler
-elide.exe (Win32) | IDE & debugger
-elide64.exe (Win64) | IDE & debugger
-ecv.exe (Win32) | Byte-code disassembler
+elena-cli (32bit) / elena64-cli (64bit) | Command-line compiler
+elena-ide (32bit) / elena64-ide (64bit) | IDE & debugger
+ecv-cli (32bit) / ecv64-cli (64bit) | Byte-code disassembler
+asm-cli (32bit) / asm64-cli (64bit) | Machine / byte code assembler 
+elenavm60.dll / libelenavm60.so (32bit) /  elenavm60_64.dll / libelenavm60_64.so (64bit) | Virtual machine 
+elenart60.dll / libelenart60.so (32bit) /  elenart60_64.dll / libelenart60_64.so (64bit) | Run-time library
+elenasm60.dll / libelenasm60.so (32bit) /  elenasm60_64.dll / libelenasm60_64.so (64bit) | Script engine
 elt.exe (Win32) | Virtual machine console
-asm2binx.exe (Win32) / elena-asm2binx (Linux I386) | Machine / byte code assembler 
-elenavm.dll  (Win32) / libelenavm.so (Linux I386) | Virtual machine 
-elenart.dll  (Win32) / libelenart.so (Linux I386) | Run-time library
-elenasm.dll  (Win32) / libelenasm.so (Linux I386) | Script engine
-elenavm64.dll  (Win64) | Virtual machine 
-elenart64.dll  (Win64) | Run-time library
 
 ## Supported CPUs
 

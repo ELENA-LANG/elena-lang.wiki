@@ -160,9 +160,9 @@ mta_console | Win32 CUI (console user interface) stand-alone MTA
 
 The latest version of the language can be always found at [GitHub](https://github.com/ELENA-LANG/elena-lang/releases) or [Sourceforge](https://sourceforge.net/projects/elenalang/files/). 
 
-The simplest way to install the language is to use a setup. The zip files are provided as well. To install from them, just unzip all the files into a directory you want. You will need to add a path to BIN folder to system environment (e.g. &lt;app root&gt;\bin). The language requires Visual C++ Redistributable for VS 2017.
+The simplest way to install the language is to use a setup. The zip files are provided as well. To install from them, just unzip all the files into a directory you want. You will need to add a path to BIN folder to system environment (e.g. &lt;app root&gt;\bin). The language requires Visual C++ Redistributable for VS 2019.
 
-To open, compile or debug the programs and libraries use ELENA GUI IDE (&lt;app root&gt;\bin\elide.exe) or ELENA Command Line Compiler (&lt;app root&gt;\bin\elc.exe).
+To open, compile or debug the programs and libraries use ELENA GUI IDE (&lt;app root&gt;\bin\elena-ide.exe) or ELENA Command Line Compiler (&lt;app root&gt;\bin\elena-cli.exe).
 
 In ELENA IDE you can select **File->Open->Open Project** option and open an appropriate project file (*.prj). Then select **Project->Compile** option to compile the project, **Debug->Step Over** or **Debug->Step Into** to debug it or **Debug->Run** to execute the program.
 

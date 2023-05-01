@@ -111,6 +111,7 @@ To summarize all of the above, let's name some functions of ELENA:
   * Type interfaces / conversions
   * Class / code templates 
   * Script Engine
+  * cross-platform tools set (x86, x86-64, PPC64le and AARCH64)
 
 ## Language Environment
 

@@ -318,7 +318,7 @@ The variable type can be automatically deduced from its initializer using **auto
 
     auto r := 1.2;
 
-the variable type, **system'RealNumber** (or **real**), is defined by an assigned value - a numeric literal - **1.2r**
+the variable type, **system'RealNumber** (or **real**), is defined by an assigned value - a numeric literal - **1.2**
 
 ### Numbers
 

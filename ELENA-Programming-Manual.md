@@ -316,7 +316,7 @@ In this case **system'IntNumber** class supports a conversion to **system'RealNu
 
 The variable type can be automatically deduced from its initializer using **auto** attribute:
 
-    auto r := 1.2r;
+    auto r := 1.2;
 
 the variable type, **system'RealNumber** (or **real**), is defined by an assigned value - a numeric literal - **1.2r**
 

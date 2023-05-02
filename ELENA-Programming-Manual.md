@@ -366,8 +366,8 @@ ELENA supports the following numeric literals:
        uint x2 := 0FH;            // an unsigned 32bit hexadecimal integer        
        long l1 := 1234567890123l; // a 64bit integer literals
        long l2 := -23354436l345l;
-       real r1 := 23.2r;          // a floating-point literals
-       real r2 := 1.2e+11r;
+       real r1 := 23.2;          // a floating-point literals
+       real r2 := 1.2e+11;
     
 #### Numeric conversions
 

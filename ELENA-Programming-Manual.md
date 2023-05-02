@@ -301,15 +301,11 @@ The variable type restricts the possible values of the variable. The biggest dif
   
 and the output is:
 
-    system'IntNumber : Method #cast[0] not found
+    system'IntNumber : Method typecast:#cast[1] not found
     Call stack:
-    system'Exception#class.new[1]:exceptions.l(96)
-    system'MethodNotFoundException#class.new[1]:exceptions.l(1)
-    system'MethodNotFoundException#class.new[2]:exceptions.l(190)
-    system'$private'entry.#invoke[0]:win32_app.l(42)
-    mytest'program.#invoke[0]:test.l(6)
-    system'$private'entry.#invoke[0]:win32_app.l(37)
-    system'#startUp:win32_app.l(55)
+    sandbox'program.function:#invoke:sandbox.l(4)
+    system'$private'entry.function:#invoke:app.l(5)
+    system'$private'entrySymbol#sym:app.l(13)
 
 The value can be successfully converted if an appropriate conversion method is declared:
 

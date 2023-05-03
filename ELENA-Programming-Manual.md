@@ -437,9 +437,9 @@ x $shr y | bitwise **shift right** operator
 Similar the different integer types can be used and the result is the biggest operand type.
 
     console
-       .writeLine(4 && 2)
-       .writeLine(3 || 10000000000l)
-       .writeLine(5 ^^ 3)
+       .writeLine(4 & 2)
+       .writeLine(3 | 10000000000l)
+       .writeLine(5 ^ 3)
        .writeLine(5 $shl 2)
        .writeLine(5 $shr 1);
 

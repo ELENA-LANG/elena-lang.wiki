@@ -374,7 +374,7 @@ ELENA supports the following numeric literals:
 Numbers can be implicitly converted into each other. We can assign an integer to a long integer or a floating-point number. But the opposite is not always possible.
 
         long l := 123l;
-        real r := 123.0r;
+        real r := 123.0;
         
         int n1 := l; // works
         int n2 := r; // fails        

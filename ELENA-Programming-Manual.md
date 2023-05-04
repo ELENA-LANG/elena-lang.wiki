@@ -607,7 +607,7 @@ These properties can be used to return negative, positive or inverted values:
         int r := -123;
         
         console
-            .printLine(r,".Inverted = ", r.Inverted)
+            .printLine(r,".Inverted = ", r.BInverted)
             .printLine(r,".Negative = ", r.Negative)
             .printLine(r,".Absolute = ", r.Absolute)
     }

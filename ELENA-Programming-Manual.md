@@ -555,13 +555,13 @@ The output will be:
 
     An index is out of range
     Call stack:
-    system'Exception#class.new[1]:exceptions.l(96)
-    system'OutOfRangeException#class.new[1]:exceptions.l(126)
-    system'OutOfRangeException#class.new[0]:exceptions.l(126)
-    extensions'convertorOp.auto#toByte[1]:convertors.l(383)
-    mytest'program.#invoke[0]:test.l(16)
-    system'$private'entry.#invoke[0]:win32_app.l(37)
-    system'#startUp:win32_app.l(55)
+    system'Exception#class.raise[1]:exceptions.l(25)
+    system'byteConvertor.static:convert<'IntNumber,'$auto'system@Reference#1&system@ByteNumber>[3]:convertors.l(40)
+    system'byteConvertor.static:convert<'IntNumber,'$auto'system@Reference#1&system@ByteNumber>[3]:convertors.l(47)
+    extensions'byteConvertOp.function:toByte<system'Object>[1]:convertors.l(142)
+    sandbox'program.function:#invoke:sandbox.l(6)
+    system'$private'entry.function:#invoke:app.l(5)
+    system'$private'entrySymbol#sym:app.l(13)
 
 #### Methods and functions
 

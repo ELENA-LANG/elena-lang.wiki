@@ -879,15 +879,16 @@ Let's try it with Russian word:
 There error is raised for the second element:
 
     П
-    An index is out of range
+    Invalid operation
     Call stack:
-    system'Exception#class.new[1]:exceptions.l(96)
-    system'OutOfRangeException#class.new[1]:exceptions.l(126)
-    system'OutOfRangeException#class.new[0]:exceptions.l(126)
-    system'String.at[1]:memory.l(1356)
-    mytest'program.#invoke[0]:test.l(8)
-    system'$private'entry.#invoke[0]:win32_app.l(37)
-    system'#startUp:win32_app.l(55)
+    system'Exception#class.raise[1]:exceptions.l(25)
+    system'$intern'PrimitiveOperations.static:readUTF32<'$auto'system@Array#1&system@ByteNumber,'IntNumber,'$auto'system@Reference#1&system@IntNumber>   [4]:primitives.l(70)
+    system'$intern'PrimitiveOperations.static:readUTF32<'$auto'system@Array#1&system@ByteNumber,'IntNumber,'$auto'system@Reference#1&system@IntNumber>[4]:primitives.l(139)
+    system'String.static:at<'IntNumber,'$auto'system@Reference#1&system@CharValue>[3]:strings.l(326)
+    system'String.static:at<'IntNumber,'$auto'system@Reference#1&system@CharValue>[3]:strings.l(326)
+    sandbox'program.function:#invoke:sandbox.l(8)
+    system'$private'entry.function:#invoke:app.l(5)
+    system'$private'entrySymbol#sym:app.l(13)
 
 Why? Because in UTF-8 a russian character is encoded with two bytes (two elements of String array). It means that the second character must be read from third, and not from the second position.
 

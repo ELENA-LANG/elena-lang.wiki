@@ -1031,7 +1031,7 @@ Every ELENA class supports **toPrintable()** method which returns a string that 
 
 The output will be the class name (*$private prefix indicates the class is private*):
 
-    '$private'Console
+    system'$private'Console
 
 Basic types override this method and return its text value:
 

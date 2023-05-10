@@ -922,9 +922,9 @@ Enumerators can be used to simplify the task:
     auto it := s.enumerator();   // creating a string enumerator
 
     it.next();                   // going to the first element
-    console.printLine(it.get()); // printing the current element  
+    console.printLine(*it); // printing the current element  
     it.next();                   // going to the second element
-    console.printLine(it.get()); // printing the current element  
+    console.printLine(*it); // printing the current element  
 
 The output as expected:
 

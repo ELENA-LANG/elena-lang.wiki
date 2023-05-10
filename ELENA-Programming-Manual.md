@@ -1255,13 +1255,12 @@ The result is:
 
 If the number of arguments can be different we can use the message name function. The message name literal starts with a prefix **subj** and a message name. The argument counter is not included.
 
-    var m := subj print;
+    var m := mssg writeLine;
     m(console,"Hello");
-    m(console," ","World","!");
 
 The result is:
 
-    Hello World! 
+    Hello
 
 ### Control Flow
 

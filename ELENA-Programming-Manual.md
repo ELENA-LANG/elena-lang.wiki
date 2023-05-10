@@ -1227,11 +1227,11 @@ First class messages are special type of functions. They are used to dynamically
 #### Messages
 
 In ELENA a message can be invoked using a special function **system'Message**. The first parameter is the message target. 
-The rest is a message argument list. The number of arguments should match the message parameter counter. The function returns the result of invoked operation. If no handler is found the exception is raise.
+The rest is a message argument list. The number of arguments should match the message parameter counter minus one (the first argument is *self* reference). The function returns the result of invoked operation. If no handler is found the exception is raise.
 
 The message function can be created dynamically or using a message literal. The message literal consists of a prefix attribute **mssg**, the message name and the number of parameters enclosed in the square brackets:
 
-    var message := mssg writeLine[1];
+    var message := mssg writeLine[2];
     message(console,"Hello");
 
 The result is:

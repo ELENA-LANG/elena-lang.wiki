@@ -1460,7 +1460,7 @@ The output looks like this:
         auto s := "♥♦♣♠";
         auto e := s.enumerator();
         while (e.next()) {
-            console.printLine(e.get())
+            console.printLine(*e)
         }
     }
 

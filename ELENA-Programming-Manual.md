@@ -957,9 +957,9 @@ You can compare two strings:
 
 with the following result:
 
-    "string1" < "string1"=true
-    "string1" > "string1"=false
-    "string1" == "string1"=false
+    "string1" < "string2"=true
+    "string1" > "string2"=false
+    "string1" == "string2"=false
 
 Several strings or a string and a char can be concatenated. The result of the operation is always a new string.
 

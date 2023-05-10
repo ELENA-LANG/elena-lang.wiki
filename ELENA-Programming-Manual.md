@@ -1289,6 +1289,10 @@ A boolean inversion is implemented via **Inverted** property:
 
     console.printLine("not ",true,"=",true.Inverted)
 
+or using the operator:
+
+    console.printLine("not ",true,"=",!true)
+
 and the result is:
 
     not true=false

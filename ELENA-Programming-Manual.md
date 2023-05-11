@@ -1588,7 +1588,7 @@ Several exception handlers can be declared inside the nested class:
 
 In our case both handlers are matched to InvalidArgumentException exception (because InvalidArgumentException is a child of Exception) but the proper exception handler will be raised because it is described early.
 
-If we need to execute the code whenever an exception is raised or the code works correctly we have to use **TRY-FINALLY-CATCH** construct. The typical use-case is a resource freeing.
+If we need to execute the code whenever an exception is raised or the code works correctly we have to use **TRY-CATCH-FINALLY** construct. The typical use-case is a resource freeing.
 
     import extensions;
     
@@ -1600,21 +1600,21 @@ If we need to execute the code whenever an exception is raised or the code works
             var o := new Object();
             o.fail();
         }
-        finally
-        {
-            console.printLine("Finally");
-        }
         catch(Exception e)
         {
             console.printLine("Error!");
+        }
+        finally
+        {
+            console.printLine("Finally");
         }
     }
 
 The output will be:
 
     Try
-    Finally
     Error!
+    Finally
 
 If the second line is commented out the output will be:
 

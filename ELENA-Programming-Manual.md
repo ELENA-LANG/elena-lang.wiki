@@ -1638,15 +1638,11 @@ And the result is:
 
     Try
     Finally
-    system'Object : Method fail[0] not found
+    system'Object : Method fail[1] not found
     Call stack:
-    system'Exception#class.new[1]:exceptions.l(96)
-    system'MethodNotFoundException#class.new[1]:exceptions.l(1)
-    system'MethodNotFoundException#class.new[2]:exceptions.l(190)
-    mytest'program.#invoke[0]:test.l(14)
-    mytest'program.#invoke[0]:test.l(9)
-    system'$private'entry.#invoke[0]:win32_app.l(37)
-    system'#startUp:win32_app.l(55)
+    sandbox'program.function:#invoke:sandbox.l(9)
+    system'$private'entry.function:#invoke:app.l(5)
+    system'$private'entrySymbol#sym:app.l(13)
 
 ### Symbols
 

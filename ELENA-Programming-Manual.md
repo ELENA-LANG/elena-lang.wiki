@@ -1714,7 +1714,7 @@ A preloaded symbol is a special symbol which is automatically evaluated on the p
 
     import extensions;
     
-    preloaded onModuleUse = console.printLine("Starting");
+    onModuleUse : preloaded = console.printLine("Starting");
     
     public program()
     {

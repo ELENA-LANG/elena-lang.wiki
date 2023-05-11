@@ -2387,7 +2387,7 @@ The fields can be accessed in the method by their name.
         printX()
         {
             // field is referred by its name
-            console.printLine("MyClass.x="x)
+            console.printLine("MyClass.x=",x)
         }    
     }    
     

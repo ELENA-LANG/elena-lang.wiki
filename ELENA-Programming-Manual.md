@@ -1820,6 +1820,11 @@ The classes form an hierarchy. Every one (except the super one) has a parent. If
     
     class Child : Parent
     {
+        constructor()
+        {
+            f := "some value"
+        }
+
         printMe()
         {
             console.printLine("child:",f)

@@ -2990,8 +2990,8 @@ If we want to call the parent constructor with the same name we have to declare 
     Child : Parent
     {
         constructor new()
-            // declaring redirection to itself
-            <= new()
+            // declaring redirection to the parent
+            <= super new()
         {
             console.printLine("child constructor")
         }

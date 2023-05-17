@@ -3565,7 +3565,7 @@ run-time (so called message dispatching).
         
         // dispatching a message in run-time
         var v1 := o;
-        var v2 := 1;
+        var v2 := 2;
         var v3 := "string";
         // the argument types are unknown (weak)
         v1.myMethod(v2);

@@ -2958,7 +2958,7 @@ Similar the parent constructor could be called (providing the class does not con
         // declaring a second named constructor with an integer argument
         constructor load(int arg)
             // invoking a parent constructor
-            <= parent new(arg)
+            <= super new(arg)
         {
             console.writeLine("A.load<int>[2]")
         }

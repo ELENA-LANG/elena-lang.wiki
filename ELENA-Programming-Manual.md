@@ -3611,15 +3611,11 @@ If no method matches the arguments an exception is invoked:
 
 The program will generate an error:
 
-    mytest'$private'A : Method myMethod[2] not found
+    sandbox'$private'A : Method myMethod[2] not found
     Call stack:
-    system'Exception#class.new[2]:exceptions.l(79)
-    system'MethodNotFoundException#class.new[2]:exceptions.l(156)
-    system'MethodNotFoundException#class.new[3]:exceptions.l(163)
-    system'$private'entry.#invoke[0]:win32_app.l(41)
-    mytest'program.#invoke[0]:test.l(25)
-    system'$private'entry.#invoke[0]:win32_app.l(37)
-    system'#startUp:win32_app.l(59)
+    sandbox'program.function:#invoke:sandbox.l(26)
+    system'$private'entry.function:#invoke:app.l(5)
+    system'$private'entrySymbol#sym:app.l(13)
 
 We can declare a default message handler which will be called for any non-resolved argument:
 

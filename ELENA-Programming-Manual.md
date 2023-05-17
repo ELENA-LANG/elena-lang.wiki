@@ -3302,15 +3302,12 @@ If we would like to call it directly, an exception is raised:
 
 with the following result:
 
-    mytest'$private'A : Method myPrivateMethod[1] not found
+    sandbox'$private'A : Method myPrivateMethod[1] not found
     Call stack:
-    system'Exception#class.new[2]:exceptions.l(79)
-    system'MethodNotFoundException#class.new[2]:exceptions.l(156)
-    system'MethodNotFoundException#class.new[3]:exceptions.l(163)
-    system'$private'entry.#invoke[0]:win32_app.l(41)
-    mytest'program.#invoke[0]:test.l(55)
-    system'$private'entry.#invoke[0]:win32_app.l(37)
-    system'#startUp:win32_app.l(59)
+    sandbox'program.function:#invoke:sandbox.l(20)
+    system'$private'entry.function:#invoke:app.l(5)
+    system'$private'entrySymbol#sym:app.l(13)
+
 
 Private methods are not accessible in the derived classes. If we would like to have a method which is available in
 all class children we have to declare **protected** one:

@@ -2914,7 +2914,7 @@ We can invoke another named-constructor from a constructor. To do it the resend 
         // declaring a second named constructor with an integer argument
         constructor load(int arg)
             // declaring a resending expression
-            <= new(arg)
+            <= super new(arg)
         {
             console.writeLine("A.load<int>[2]")
         }

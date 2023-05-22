@@ -4197,7 +4197,7 @@ We can use **prop** property templates to simplify our code:
     A
     {
         // declaring a property using prop template
-        prop X;
+        field X:prop;
         
         printMe()
         {

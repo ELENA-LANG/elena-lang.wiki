@@ -64,10 +64,10 @@
     //* Bitwise Manipulation:                                                *
     //************************************************************************
     x := 0;
-    x := 0FFh.and: 0Fh;                // and bits
-    x := 0F0h.or: 0Fh;                 // or bits
-    x := 0FFh.xor: 0Fh;                // xor bits
-    x := 0FFh.Inverted;                // invert bits
+    x := 0FFh.band: 0Fh;                // and bits
+    x := 0F0h.bor: 0Fh;                 // or bits
+    x := 0FFh.bxor: 0Fh;                // xor bits
+    x := 0FFh.BInverted;                // invert bits
     x := 0Fh.shiftLeft:-4;             // left shift
     x := 0F0h.shiftRight:4;            // right shift
     b := 0FFh.allMask:0Fh;             // test if all bits set in mask set in receiver

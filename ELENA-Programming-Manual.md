@@ -2585,7 +2585,25 @@ And the result should be:
 
 #### Class Constants
 
-Class constants are the special case of static fields which value are inherited by the children. Class constants can be initialized only by in-place initializers (in compile-time). They can be used to provide class meta information. For example using so-called accumulator constants we can extend the class meta information in the derived classes:
+Class constants are constants declared on the level of the class. They can be inherited and accessed in the normal and static methods. Class constants can be initialized only by in-place initializers (in compile-time).
+
+    class A
+    {
+       const string nickName := "first";
+    
+       printNickname()
+       {
+          console.printLine(nickName);
+       }
+    }
+    
+    public program()
+    {
+       var a := new A();
+       a.printNickname();
+    }
+
+There is a special case of the class constants: accumulators. They can be used to provide class meta information. For example we can extend the class meta information in the derived classes:
 
     import extensions;
     

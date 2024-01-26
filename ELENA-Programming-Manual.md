@@ -1333,7 +1333,7 @@ ELENA supports built-in branching operator **?**. It requires that an loperand i
         var n := 2;
         
         (n == 2) ? { console.printLine("n==2") };
-        (n == 3) ? { console.printLine("n==3") } : { console.printLine("n!=3") }
+        (n == 3) ? { console.printLine("n==3") } ! { console.printLine("n!=3") }
     }
 
 The following result will be printed:
@@ -1394,13 +1394,13 @@ If the code brackets contains only single statement we can write the statement d
 
 ELENA provides several type of loop constructs : for, while, until, do-until, do-while.
 
-**FOR** loops is used to execute the loop body for the specified iteration. It consists of initialization, condition and iteration expressions separated by commas and the main loop body:
+**FOR** loops is used to execute the loop body for the specified iteration. It consists of initialization, condition and iteration expressions separated by semicolon and the main loop body:
 
     import extensions;
     
     public program()
     {
-        for (var i := 0, i < 5, i += 1)
+        for (var i := 0; i < 5; i++)
         {
             console.printLine(i)
         }
@@ -1422,7 +1422,7 @@ Similar if the loop body contains only single statement we can omit the brackets
     
     public program()
     {
-        for (var i := 0, i < 5, i += 1)
+        for (var i := 0; i < 5; i += 1)
             console.printLine(i)
     }
 

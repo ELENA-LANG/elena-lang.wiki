@@ -1433,7 +1433,7 @@ If we need to execute an iteration step before the condition check we can skip t
     public program()
     {
         var sum := 0;
-        for(var line := console.readLine(), line != emptyString)
+        for(var line := console.readLine(); line != emptyString)
         {
             sum += line.toInt()
         };

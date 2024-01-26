@@ -1169,7 +1169,7 @@ We can use variadic arguments
     Sum(params int[] args)
     {
         int sum := 0;
-        for (int i := 0, i < args.Length, i += 1)
+        for (int i := 0; i < args.Length; i++)
         {
             sum += args[i]
         };

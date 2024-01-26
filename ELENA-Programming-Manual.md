@@ -126,7 +126,7 @@ asm-cli (32bit) / asm64-cli (64bit) | Machine / byte code assembler
 elenavm60.dll / libelenavm60.so (32bit) /  elenavm60_64.dll / libelenavm60_64.so (64bit) | Virtual machine 
 elenart60.dll / libelenart60.so (32bit) /  elenart60_64.dll / libelenart60_64.so (64bit) | Run-time library
 elenasm60.dll / libelenasm60.so (32bit) /  elenasm60_64.dll / libelenasm60_64.so (64bit) | Script engine
-elt.exe (Win32) | Virtual machine console
+elt-cli.exe (Win32) / elt64-cli.exe (64bit) | Virtual machine console
 
 ## Supported CPUs
 

@@ -1422,7 +1422,7 @@ Similar if the loop body contains only single statement we can omit the brackets
     
     public program()
     {
-        for (var i := 0; i < 5; i += 1)
+        for (var i := 0; i < 5; i++)
             console.printLine(i)
     }
 
@@ -1677,7 +1677,7 @@ If the symbol value can be calculated in compile-time we can declare a constant 
     
     public program()
     {
-        for (int i := 0, i < N, i += 1)
+        for (int i := 0; i < N; i++)
         {
             console.printLine(i,"^2=", sqr(i))
         }
@@ -3707,7 +3707,7 @@ Variadic methods can mix normal and variadic arguments. But the variadic argumen
             // variadic argument is considered as a special array type
             // supporting basic operations, like Length[1], at[2] or setAt[3]
             int len := args.Length;
-            for (int i := 0, i < len, i += 1)
+            for (int i := 0; i < len; i++)
             {
                 sum += args[i]
             };
@@ -3850,7 +3850,7 @@ The result is:
     {
         min := args[0];
         max := args[0];
-        for (int i := 1, i < args.Length, i += 1)
+        for (int i := 1; i < args.Length; i++)
         {    
             if (min > args[i])
             {

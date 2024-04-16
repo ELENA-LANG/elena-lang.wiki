@@ -82,41 +82,41 @@ and the output will be following:
 
 To see the main program let's type:
 
-   >program
-
-   @parent  system'Object
-   @flag  elClosed
-   @flag  elFinal
-   @flag  elRole
-   @flag  elSealed
-   @flag  elStateless
-   #1: @function program.function:#invoke
+    >program
+    
+    @parent  system'Object
+    @flag  elClosed
+    @flag  elFinal
+    @flag  elRole
+    @flag  elSealed
+    @flag  elStateless
+    #1: @function program.function:#invoke
 
 As it was said above, we see that the function is in fact a class. Flag **elStateless** indicates that it is a singleton.
 And it contains a special method - **function[0]**
 
 We can print its content as well:
 
-   >program.1
-
-   >@function program.function:#invoke
-              xflush       sp:0
-              open           :4, :0
-              store        fp:1
-              call     symbol:system'console
-              store        fp:2
-              xstore       sp:1, strconst:Here my first program in ELENA!
-              peek         fp:2
-              store        sp:0
-              mov        mssg:writeLine[2]
-              call       mssg:writeLine[2], class:system'Console
-              peek         fp:1
-   Lab00:     nop
-              close          :0
-              quit           
-   @end
+    >program.1
+    
+    >@function program.function:#invoke
+               xflush       sp:0
+               open           :4, :0
+               store        fp:1
+               call     symbol:system'console
+               store        fp:2
+               xstore       sp:1, strconst:Here my first program in ELENA!
+               peek         fp:2
+               store        sp:0
+               mov        mssg:writeLine[2]
+               call       mssg:writeLine[2], class:system'Console
+               peek         fp:1
+    Lab00:     nop
+               close          :0
+               quit           
+    @end
    
-   >
+    >
 
 The program is encoded with byte-code - intermediate code which is translated by JIT compiler either during the program linkage or on the fly 
 by the virtual machine. Here is a list of some of them:

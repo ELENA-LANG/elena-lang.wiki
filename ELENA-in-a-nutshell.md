@@ -1,108 +1,139 @@
-ELENA is a general-purpose language with late binding. It is multi-paradigm, combining features of functional and object-oriented programming. It supports both strong and weak types, run-time conversions, boxing and unboxing primitive types, direct usage of external libraries. Rich set of tools are provided to deal with message dispatching : multi-methods, message qualifying, generic message handlers. Multiple-inheritance can be simulated using mixins and type interfaces. Built-in script engine allows to incorporate custom defined scripts into your applications. Both stand-alone applications and Virtual machine clients are supported.
+ELENA is a general-purpose language with late binding. It is multi-paradigm, combining features of functional and object-oriented programming. 
+It supports both strong and weak types, run-time conversions, boxing and unboxing primitive types, direct usage of external libraries. 
+Rich set of tools are provided to deal with message dispatching : multi-methods, message qualifying, generic message handlers. 
+Multiple-inheritance can be simulated using mixins and type interfaces. Built-in script engine allows to incorporate custom defined scripts 
+into your applications. Both stand-alone applications and Virtual machine clients are supported.
 
-Here we will learn ELENA in details. Let's start!
+In this series of posts we will learn ELENA in details. Let's start!
 
-## Simple program
+*Hello world example*
 
-To create a simple program in ELENA we have to create a source file (with an extension **.l**) and write the following code:
+We will begin with "Hello, World!" program. To do it let's create a source file (e.g. "sample1.l") and write the following code: 
 
     public program()
     {
-        console.writeLine("Here my first program in ELENA!")
+       console.writeLine("Here my first program in ELENA!")
     } 
 
-We may compile it without creating a project file (where **elc** is a command-line compiler):
+To compile the program we can use ELENA command-line compiler **elena-cli** or **elena64-cli** (for 64 bit version). For our simplest case
+we need only to provide a path to the source file, like this:
 
-    elc program1.l
+    elena-cli.exe sample1.l
 
-The output is:
+If everything is setup correctly, the compiler will generate the following output:
 
-    ELENA Command-line compiler 5.2.404 (C)2005-2020 by Alex Rakov
-    
-    Project : program1, Platform: STA Win32 Console
-    Cleaning up...
-    Compiling...
-    Parsing unnamed
-    Compiling unnamed
-    
+    ELENA Command-line compiler 6.0.595 (C)2005-2024 by Aleksey Rakov
+    Project: sample1, Platform: Win_x86, Target type: STA Console
+    Cleaning up
+    Parsing sample1.l
+    Compiling sample1.
+    saving sample1
+
     Successfully compiled
-    
-    Linking...
+    Linking..
     Successfully linked
 
-It will create **program1.exe** file which we can execute:
+As you can see the output contains the compiler version (it is important to provide this version by reporting any bug), the project name
+(in our case it coincides with the source file name), the platform (Win_x86 - is windows 32 bit version) and the type of the application
+(STA Console stands for "single thread console application"). If the code contains no error and the module was created (sample1.nl in our case), 
+the message "Successfully compiled" is printed. "Successfully linked" indicates that our project has generated an executable file with a name
+"sample1.exe".
 
-    program1
+And now it can be executed:
 
-with the following result:
-
+    >sample1.exe
     Here my first program in ELENA!
 
-Beside the executable file a module **program1.nl** was created. Let's look what inside. We could use Bycode Viewer:
+The source code is quite simple and easy to understand. For the console application the main program must be declared inside 
+a public function with a name **program**. In our case the program prints a string to the screen. **console** is a special object
+implementing basic operations with a console (we call it a symbol). The method **writeLine** does exactly what we are expecting : prints 
+the string and moves the cursor to the new line. 
 
-    ecv program1.nl
+As it was mentioned above the compiler generates a special file (with **.nl** extension) which in its turn is used by the linker 
+to generate the program. This module contains the list of compiled classes (in our case the function is a special case of a class).
+So let's look inside it. For this a special tool - ecv-cli (Byte-code viewer) - can be used.
 
-The output will be:
+Type the following command:
 
-    ELENA command line ByteCode Viewer 5.2.81 (C)2011-2020 by Alexei Rakov
-    program1.nl module loaded
+    ecv-cli sample1.nl
 
+and the output will be following:
+
+    ELENA command line ByteCode Viewer 6.0.81 (C)2011-2023 by Aleksey Rakov
+    module sample1 loaded
+    namespace : sample1
+    name      : 
+    version   : 
+    author    : 
+    
+    list of commands
+    ?                       - list all classes
+    <class>                 - view class members
+    <class>.<message>       - view a method byte codes
+    <class>.<index>         - view a method specified by an index byte codes
+    #<symbol>               - view symbol byte codes
+    -b                      - toggle bytecode mode
+    -h                      - toggle method hints mode
+    -p                      - toggle pagination mode
+    -q                      - quit
+    -t                      - toggle ignore-breakpoint mode
+    
     >
 
-Now let's look at the generated classes:
+To see the main program let's type:
 
-    >?
-    class program
+   >program
 
-    >
+   @parent  system'Object
+   @flag  elClosed
+   @flag  elFinal
+   @flag  elRole
+   @flag  elSealed
+   @flag  elStateless
+   #1: @function program.function:#invoke
 
-As you can see the program entry was compiled as a class. Let's look inside:
+As it was said above, we see that the function is in fact a class. Flag **elStateless** indicates that it is a singleton.
+And it contains a special method - **function[0]**
 
-    >program
-    @parent system'Object
-    @flag elSealed
-    @flag elStateless
-    @flag elRole
-    @method @function program.#invoke
+We can print its content as well:
 
-    >
+   >program.1
 
-Our function was compiled as a singleton with a single anonymous method **#invoke**. Let's dive more deep:
+   >@function program.function:#invoke
+              xflush       sp:0
+              open           :4, :0
+              store        fp:1
+              call     symbol:system'console
+              store        fp:2
+              xstore       sp:1, strconst:Here my first program in ELENA!
+              peek         fp:2
+              store        sp:0
+              mov        mssg:writeLine[2]
+              call       mssg:writeLine[2], class:system'Console
+              peek         fp:1
+   Lab00:     nop
+              close          :0
+              quit           
+   @end
+   
+   >
 
-    >program.1
-    @method program.#invoke
-        open       1h
-        pusha
-        pushr      0
-        pushr      0
-        callr      system'console
-        storesi    0
-        movr       const : "Here my first program in ELENA!"
-        storesi    1
-        peeksi     0
-        movm       mssgconst : "writeLine<system'String>[2]"
-        callrm     system'$private'Console mssgconst : "writeLine<system'String>[2]"
-        peekfi     1
-        close
-        quit
-    @end
-
-    >
- 
-What do we see? ELENA byte-codes are quite simple. Let's review some of them
+The program is encoded with byte-code - intermediate code which is translated by JIT compiler either during the program linkage or on the fly 
+by the virtual machine. Here is a list of some of them:
 
 opcode| Description
 -------- | -----------
-pusha |  puts the object accumulator on the top of the function stack  
-pushr r | puts a constant on the top of the function stack   
-callr r | invokes a symbol
-storesi i | saves an object accumulator in the function stack at specified relative position  
-movr r | assigns a constant to the object accumulator
-peeksi i | loads an object from the function stack at specified relative position to the object accumulator
-movm m | assigns a message constant to the data accumulator
-callrm r m | invokes a method **m** in **r** class
+open  |  opens a new procedure frame
+store | saves an object accumulator into the stack
+call  | calls a function
+mov   | assigns a constant to the data accumulator
+peek  | loads an object from the stack
+close | closes the current procedure frame and restore the previous
+quit | exits the procedure
 
-Once again let's look at our code. Now it is quite clear. We put **console** symbol and a string literal constant into the function stack and directly invokes **system'$private'Console.writeLine<system'String>[2]** method.
+At the moment we don't need to understand it exactly, it is enough to take a first look at it. The code is simple. The **console** symbol and
+a literal constant are stored into the stack. After that the message **writeLine[2]** is send to the console (inside the square brackets is
+the number of arguments including a target class).
 
 ## System and Program Entries
 

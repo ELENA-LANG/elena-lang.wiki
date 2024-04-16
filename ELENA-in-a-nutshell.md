@@ -46,7 +46,7 @@ And now it can be executed:
 
 The source code is quite simple and easy to understand. For the console application the main program must be declared inside 
 a public function with a name **program**. In our case the program prints a string to the screen. **console** is a special object
-implementing basic operations with a console (we call it a symbol). The method **writeLine** does exactly what we are expecting : prints 
+implementing basic operations with a console (we call it a symbol). The method **writeLine** does exactly what we expect : prints 
 the string and moves the cursor to the new line. 
 
 As it was mentioned above the compiler generates a special file (with **.nl** extension) which in its turn is used by the linker 

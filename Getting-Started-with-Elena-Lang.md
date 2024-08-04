@@ -60,7 +60,7 @@ Open PowerShell and navigate to the project directory:
 
 Run the recompiler.bat file to build the project:
 
-".\recompiler.bat"
+".\recompiler60.bat"
 
 if everything is working you should get in the end:
 

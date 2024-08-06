@@ -213,6 +213,9 @@ Produces syntax60.dat, which is used by the compiler’s parser.
 
 ## Compiler Flow (elc)
 
+![image](https://github.com/user-attachments/assets/2f43b9fa-2390-41f4-9873-a5426cd3cfa0)
+
+
 1.	{source code}: The starting point is the ELENA source code.
 
 2.	[elena_lang::Parser]: Parses the source code to generate a syntax tree. 

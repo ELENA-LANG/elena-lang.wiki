@@ -137,212 +137,90 @@ the number of arguments including a target class).
 
 ## System and Program Entries
 
-Is our program executed at the executable start? Let's look into the linker code:
+To proper set up the environment a program prologue must be called. Often after the program is done, the resources have to be freed, that's
+why we need a program epilogue. All this done in ELENA with introducing a system entry. A system entry is a special symbol which executes
+all preparation work, invokes the program entry and unwind the system aftermath.
 
-    // create the image
-    ident_t entryName = project->resolveForward(SYSTEM_ENTRY);
-    _entryPoint = emptystr(entryName) ? LOADER_NOTLOADED : linker.resolve(entryName, mskSymbolRef, true);
-    if(_entryPoint == LOADER_NOTLOADED)
-        throw JITUnresolvedException(ReferenceInfo(SYSTEM_ENTRY));
+The program entry itself is a symbol. For simplicity we can say that a symbol is a named expression. For the console application the 
+program entry invokes the wrapper code which put our main program entry inside try-catch block to allow graceful exit even if the program fails.
 
-where SYSTEM_ENTRY is defined as:
+Where is the program entry symbol is defined? When our program was compiled the compiler generates the following info:
 
-    constexpr auto SYSTEM_ENTRY               = "$system_entry";                // the system entry
+    ELENA Command-line compiler 6.0.552 (C)2005-2023 by Aleksey Rakov
+    Project: program1, Platform: Win_x86, Target type: STA Console
 
-So the answer is no. There is a special entry which executes initialization code and invokes our program. The system entry is [a symbol](https://github.com/ELENA-LANG/elena-lang/wiki/ELENA-Programming-Manual#symbols). Can I redefine it? Yes of course. Let's look at our code once again: **$system_entry** is resolved as a forward. What is a forward? In ELENA the forward reference is a reference which is resolved in linking-time. It means that this information should be provided when we compile the project. 
+**STA Console** is a project template used to compile the console application. The template can be based on another one and so on. The available 
+templates are listed in *elc60.cfg* configuration file:
 
-Where **$system_entry** is defined? To find it out we have to look into how the project settings are configured in ELENA. When we compile it once again we will see that the following info:
+     <templates>
+        <template key="console">templates\win_console60.cfg</template>
+        <template key="gui">templates\win_gui60.cfg</template>
+        <template key="lib60">templates\lib60.cfg</template>
+        <template key="vm_console">templates\vm_win_console60.cfg</template>
+        <template key="mt_console">templates\mt_win_console60.cfg</template>
+     </templates>
 
-    ELENA Command-line compiler 5.2.408 (C)2005-2020 by Alex Rakov
-    
-    Project : program1, Platform: STA Win32 Console
+So let's look into the forward section of *win_console60.cfg* :
 
-**STA Win32 Console** is a project template which settings we are copying from. This template can be based on another one and so on. The available templates are listed in *elc.cfg* configuration file:
+     <forwards>
+        <forward key="$system_entry">system'core_routines'sta_start</forward>
+        <forward key="$symbol_entry">system'$private'entrySymbol</forward>
+        <forward key="program">$rootnamespace'program</forward>
+     </forwards>
 
-    <templates>
-       <template key="console">templates\win32_console.cfg</template>
-       <template key="mta_console">templates\win32_consolex.cfg</template>
-       <template key="gui">templates\win32_gui.cfg</template>
-       <template key="mta_gui">templates\win32_guix.cfg</template>
-       <template key="vm_console">templates\vm_win32_console.cfg</template>
-       <template key="lib">templates\lib.cfg</template>
-    </templates> 
+**$symbol_entry** is used by the compiler to resolve the program entry. We can find the code inside **app.l** source:
 
-So let's look into the forward section of *win32_console.cfg* :
-
-    <forwards>
-       <forward key="$program">system'startUp</forward>
-       <forward key="$system_entry">system'core_routines'sta_start</forward>
-       <forward key="program">$elena'@rootnamespace'program</forward>
-       <forward key="program'arguments">extensions'program_arguments</forward>
-       <forward key="program'output">system'console</forward>
-       <forward key="newLine">system'newLine</forward>
-       <forward key="onStart">system'onConsoleStart</forward>
-    </forwards>
-
-Here we are : **$system_entry*** is resolved as **system'core_routines'sta_start** reference. Let's look what inside:
-
-    >ecv system'core_routines
-    ELENA command line ByteCode Viewer 5.2.81 (C)2011-2020 by Alexei Rakov
-    C:\Alex\ELENA\lib50\system.core_routines.nl module loaded
-    
-    >#sta_start    
-    >@symbol sta_start
-        pushs      0
-        callextr   extern : PrepareEM
-        freei      1h
-        open       1h
-        reserve    5h
-        pushs      -2
-        callextr   $native'coreapi'initProgramHeader
-        pushr      $forwards'$program
-        pushr      $native'coreapi'seh_handler
-        pushr      $native'coreapi'default_handler
-        alloci     1h
-        loadenv    
-        savesi     0
-        movf       -1
-        callextr   extern : InitializeSTA
-        freei      4h
-        restore    7h
-        close      
-        quit       
-    @end
-    
-    >
-
-The relevant part of the code is invoking InitializeSTA function. This function initializes system environments and calls another forward symbol - **$forwards'$program**. Let's look once again into *win32_console.cfg*. **$forwards'$program** is defined as **system'startUp**. It is already manageable code. If it is redefined we will have our own system entry. Let's do it! We will provide a default exception handler to gracefully end the program in case of an error and wait until the user press any key
-
-    // system entry
-    public mySystemEntry = startUp();
-    
-    // system boot code
-    startUp()
+    entry()
     {
        try
        {
-          // invoking a program entry
-          program()
+          forward program();
        }
-       catch(Expression ex)
+       catch::
        {
-          console.writeLine(ex.toPrintable())
-       };
-
-       // wait for any key
-       console.readChar()       
+          function(AbortException e)
+          {
+          }
+        
+          function(Exception err)
+          {
+             console.writeLine(err);
+    
+             extern ExitLA(-1);
+          }
+       }
     }
-    
-    // a program entry
+
+    private entrySymbol
+       = entry();
+
+As you see the entry symbol invokes the function **entry**. Inside the function we can see try-catch block around the proper program entry call:
+
+    forward program();
+
+With a help of the compiler magic, **forward program** is resolved automatically. All we need is to declare a function named **program** inside
+the program main namespace. 
+
+Is it possible to override the program entry? Yes. We can easily define our own entry wrapper. Let's do it. For example we can define the
+entry which will print the result of the main program.
+
+First our main program has to be modified to return a result.
+
     public program()
-    {
-       console.writeLine("Here my first program in ELENA!")
-    } 
- 
-Now we could compile the program:
+       = "the program result";
 
-    elc program2.l -f$program=program2'mySystemEntry
+Then we define the private symbol which executes the program and prints the result
 
-When we execute the program it will wait until a user presses any key. 
+    public mySystemEntry =
+       console.printLine("My program returns ", forward program());
 
-## Defining a forward
+And we have to tell the compiler that we have a new program entry:
 
-Let's look into the system entry code:
+    elena-cli program2.l -f$symbol_entry=program2'mySystemEntry
 
-    >ecv program2.nl
-    ELENA command line ByteCode Viewer 5.2.82 (C)2011-2020 by Alexei Rakov
-    program2.nl module loaded
-    
-    >$private'startUp.1
-    @method $private'startUp.#invoke
-        open       1h
-        pusha      
-        hook       Lab00
-        movr       const : 'program
-        movm       mssgconst : "#invoke"
-        callrm     'program mssgconst : "#invoke"
-        unhook     
-        jump       Lab01
-        Lab00:     nop
-        popa       
-        flag       
-        and        200000h
-        ifn        Lab02 0h
-        load       
-        peeksi     0
-        callvi     0
-        Lab02:     nop
-        unhook     
-        pushr      0
-        pushr      0
-        storesi    0
-        movr       const : '$inline0
-        storesi    1
-        peeksi     0
-        movm       mssgconst : "on[2]"
-        callvi     0
-        Lab01:     nop
-        callr      system'console
-        pusha      
-        movm       mssgconst : "readChar[1]"
-        callrm     system'$private'Console mssgconst : "readChar[1]"
-        peekfi     1
-        close      
-        quit       
-    @end
+And the output is
 
-The part, we are interested in, is the following:
-
-        movr       const : 'program
-        movm       mssgconst : "#invoke"
-        callrm     'program mssgconst : "#invoke"
-
-As you see the reference is resolved directly. This is not practical if we would like to reuse the system entry in different projects.
-
-This is a typical use-case for a forward. First we have to rewrite the code slightly - by adding a forward attribute to the program reference :
-
-    // ...
-    startUp()
-    {
-       try
-       {
-          // invoking a program entry
-          forward program()
-    // ...
-
-When we compile the code the result will be the same as before. Let's look once again in startUp:
-
-    @method $private'startUp.#invoke
-        open       1h
-        pusha      
-        hook       Lab00
-        callr      $forwards'program
-        movm       mssgconst : "#invoke"
-        callvi     0
-
-As you see the reference was changed. It is no longer the direct one. But I do not define the forward. Why there was no error? The trick is in *win32_console.cfg* forward section. Look:
-
-    <forwards>
-       <forward key="$program">system'startUp</forward>
-       <forward key="$system_entry">system'core_routines'sta_start</forward>
-       <forward key="program">$elena'@rootnamespace'program</forward>
-
-First of all, **program** forward is already defined, it refers to **$elena'@rootnamespace'program**. Here comes the compiler magic - the namespace **$elena'@rootnamespace** is automatically replaced with the current project default namespace. In our case it is **program2**. Still we could easily redefine it. Let's implement alternative program: 
-
-    public alt_program()
-    {
-       console.writeLine("Here my second program in ELENA!")
-    } 
-
-And compile the project as follow:
-
-    elc program2.l -f$program=program2'mySystemEntry -fprogram=program2'alt_program
-
-After the successful compilation the program will generate the following output:
-
-    Here my second program in ELENA!
-
-Here we are. As you see it is quite easy to declare and resolve forward references in any ELENA program!
+    My program returns the program result
 
 ## Object interactions
 

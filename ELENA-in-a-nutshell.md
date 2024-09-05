@@ -222,6 +222,106 @@ And the output is
 
     My program returns the program result
 
+#Variable declaration
+
+A variable is a named place in the program memory (for example in the function stack). We can assign a value to it,
+read this value or change it. In the simplest case to declare variable we have to use **var** attribute:
+
+    var myFirstName;
+
+We can assign a value to it:
+
+    myFirstName := console.readLine();
+
+*Note that it is a first point where ELENA syntax diverges from C-style one and follows in footsteps of Pascal and Smalltalk. The difference
+between **:=** (assignment) and **=** (equivalence) does play a role in the language.*
+
+We can make both a declaration and an assignment in one line:
+
+    var mySecondName := console.readLine();
+
+The variables are used to store some values for further use in the code. So let's do it:
+
+    import extensions;
+    
+    public program()
+    {
+       console.write("Enter your first name:");
+       var myFirstName;
+       myFirstName := console.readLine();
+    
+       console.write("Enter your last name:");
+       var myLastName := console.readLine();
+    
+       console.printLine("Hello, ", myFirstName, " ", myLastName);
+    }    
+
+#Classes and functions
+
+ELENA is an object-oriented programming language. So the code must be declared inside one or another class.
+A class is a combination of a data (class variables or fields) and a code (class methods). For the language with late binding
+another concept is important - a message. The message is an request sent to an object (an instance of the class) to perform
+an operation (a class method). It is done with a help of a special method - the message dispatcher. The default dispatcher resolves 
+the request with a help of a method table - a list of mapping between the message and the code.
+
+So our operation
+
+    console.write("Enter your first name:");
+
+can be interpreted as an operation of sending a message **write[2]** (where a number inside the square brackets indicate a number of
+arguments plus the message target) to the object **console**.
+
+*Note: it is important to take this into account when considering how the method call is implemented in ELENA, in the most generic case
+the actual code which is invoked are defined inside the target dispatcher. The message is passed as a special constant and it is possible
+to perform some manipulation with it*
+
+So how we can declare a class. It is quite straight-forward:
+
+    class MyFirstClass
+    { 
+       field myFirstField;
+       
+       method doMyFirstOperation()
+       {
+          console.writeLine("My first method is invoked"); 
+       }
+    }
+
+An attribute **class** indicates that we declare a class. **field** marks the class variable - a field named myFirstField. And **method**
+myFirstMethod() contains the method code which prints the greeting from our first class.
+
+To use the object we have to create an instance of it by calling a constructor.
+
+    public program()
+    {
+       var myFirstObject := new MyFirstClass();
+
+       myFirstObject.doMyFirstOperation();
+    }
+
+The output will be:
+
+    My first method is invoked
+
+A function in ELENA is a special case of an object which contains only one method and cannot have fields (it is called stateless or a singleton).
+
+**program** is an example of a function containing the maid body of the program. A function as well as method can have arguments. The arguments
+are placed inside brackets and are comma separated:
+
+    function invokeMyClass(myObject)
+    {
+       myObject.doMyFirstOperation();
+    }
+
+*Note: an optional attribute **function** can be used*
+
+To call a function all we need is to write a function name placing arguments inside brackets:
+
+    public program()
+    {
+       invokeMyClass(new MyFirstClass());  
+    }
+
 ## Object interactions
 
 In dynamic programming languages the process of invoking a method is called a message sending. We can define a message as some numeric number which is mapped to an address of some code which should be called to handle it. The mapping is called a method table. In normal case the method table is defined for a class. Let's look how all of these are organized in ELENA. 

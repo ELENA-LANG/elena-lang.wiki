@@ -305,7 +305,7 @@ The output will be:
 
 A function in ELENA is a special case of an object which contains only one method and cannot have fields (it is called stateless or a singleton).
 
-**program** is an example of a function containing the maid body of the program. A function as well as method can have arguments. The arguments
+**program** is an example of a function containing the main body of the program. A function as well as method can have arguments. The arguments
 are placed inside brackets and are comma separated:
 
     function invokeMyClass(myObject)

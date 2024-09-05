@@ -222,7 +222,7 @@ And the output is
 
     My program returns the program result
 
-#Variable declaration
+## Variable declaration
 
 A variable is a named place in the program memory (for example in the function stack). We can assign a value to it,
 read this value or change it. In the simplest case to declare variable we have to use **var** attribute:
@@ -256,7 +256,7 @@ The variables are used to store some values for further use in the code. So let'
        console.printLine("Hello, ", myFirstName, " ", myLastName);
     }    
 
-#Classes and functions
+## Classes and functions
 
 ELENA is an object-oriented programming language. So the code must be declared inside one or another class.
 A class is a combination of a data (class variables or fields) and a code (class methods). For the language with late binding

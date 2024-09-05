@@ -209,7 +209,7 @@ First our main program has to be modified to return a result.
     public program()
        = "the program result";
 
-Then we define the private symbol which executes the program and prints the result
+Then we define the public symbol which executes the program and prints the result
 
     public mySystemEntry =
        console.printLine("My program returns ", forward program());

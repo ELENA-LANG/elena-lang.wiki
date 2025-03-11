@@ -22,13 +22,14 @@ we need only to provide a path to the source file, like this:
 
 If everything is setup correctly, the compiler will generate the following output:
 
-    ELENA Command-line compiler 6.0.595 (C)2005-2024 by Aleksey Rakov
+    ELENA Command-line compiler 6.6.129 (C)2005-2025 by Aleksey Rakov, ELENA-LANG Org
+    
     Project: sample1, Platform: Win_x86, Target type: STA Console
     Cleaning up
-    Parsing sample1.l
+    Parsing sample1.L
     Compiling sample1.
     saving sample1
-
+    
     Successfully compiled
     Linking..
     Successfully linked

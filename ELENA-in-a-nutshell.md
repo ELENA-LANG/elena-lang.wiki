@@ -150,8 +150,9 @@ program entry invokes the wrapper code which put our main program entry inside t
 
 Where is the program entry symbol is defined? When our program was compiled the compiler generates the following info:
 
-    ELENA Command-line compiler 6.0.552 (C)2005-2023 by Aleksey Rakov
-    Project: program1, Platform: Win_x86, Target type: STA Console
+    ELENA Command-line compiler 6.6.129 (C)2005-2025 by Aleksey Rakov, ELENA-LANG Org
+    
+    Project: sample1, Platform: Win_x86, Target type: STA Console
 
 **STA Console** is a project template used to compile the console application. The template can be based on another one and so on. The available 
 templates are listed in *elc60.cfg* configuration file:

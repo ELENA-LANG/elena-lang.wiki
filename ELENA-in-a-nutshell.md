@@ -230,7 +230,7 @@ The extension is declared in **extensions** module so we will need to import it 
 
 And we have to tell the compiler that we have a new program entry:
 
-    elena-cli program2.l -f$symbol_entry=program2'mySystemEntry
+    elena-cli sample2.l -f$symbol_entry=sample2'mySystemEntry
 
 And the output is
 

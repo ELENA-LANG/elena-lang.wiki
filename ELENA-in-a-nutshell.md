@@ -136,8 +136,8 @@ close | closes the current procedure frame and restore the previous
 quit | exits the procedure
 
 At the moment we don't need to understand it exactly, it is enough to take a first look at it. The code is simple. The **console** symbol and
-a literal constant are stored into the stack. After that the message **writeLine[2]** is send to the console (inside the square brackets is
-the number of arguments including a target class).
+a literal constant are stored into the stack (sp[0], sp[1]). After that the message **writeLine[2]** is send to the console (inside the square brackets is
+the number of arguments).
 
 ## System and Program Entries
 

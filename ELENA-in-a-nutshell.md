@@ -103,7 +103,7 @@ We can print its content as well:
 
     >program.1
     
-    >@function program.function:#invoke
+    @function program.function:#invoke
                xflush       sp:0
                open           :4, :0
                store        fp:1
@@ -113,13 +113,13 @@ We can print its content as well:
                peek         fp:2
                store        sp:0
                mov        mssg:writeLine[2]
-               call       mssg:writeLine[2], class:system'Console
+               call       mssg:writeLine[2], class:system'ConsoleHelperImpl
                peek         fp:1
     Lab00:     nop
                close          :0
                quit           
     @end
-   
+       
     >
 
 The program is encoded with byte-code - intermediate code which is translated by JIT compiler either during the program linkage or on the fly 

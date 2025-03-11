@@ -225,6 +225,9 @@ Then we define the public symbol which executes the program and prints the resul
     public mySystemEntry =
        console.printLine("My program returns ", forward program());
 
+NOTE that instead **writeLine** we are using an extension method **printLine** which can accept several arguments and prints them. 
+The extension is declared in **extensions** module so we will need to import it as well.
+
 And we have to tell the compiler that we have a new program entry:
 
     elena-cli program2.l -f$symbol_entry=program2'mySystemEntry

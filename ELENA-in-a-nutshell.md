@@ -60,7 +60,7 @@ Type the following command:
 
 and the output will be following:
 
-    ELENA command line ByteCode Viewer 6.0.81 (C)2011-2023 by Aleksey Rakov
+    ELENA command line ByteCode Viewer 6.6.6 (C)2021-24 by Aleksey Rakov
     module sample1 loaded
     namespace : sample1
     name      : 
@@ -68,13 +68,16 @@ and the output will be following:
     author    : 
     
     list of commands
-    ?                       - list all classes
+    ?                       - list all classes / symbols
+    ?~<filter>              - list classes / symbols matching a filter
     <class>                 - view class members
+    <class>.~<filter>       - view class members matching a filter
     <class>.<message>       - view a method byte codes
     <class>.<index>         - view a method specified by an index byte codes
     #<symbol>               - view symbol byte codes
+    -a                      - toggle displaying class attributes mode
     -b                      - toggle bytecode mode
-    -h                      - toggle method hints mode
+    -h                      - toggle displaying method hints mode
     -p                      - toggle pagination mode
     -q                      - quit
     -t                      - toggle ignore-breakpoint mode

@@ -155,7 +155,7 @@ Where is the program entry symbol is defined? When our program was compiled the 
     Project: sample1, Platform: Win_x86, Target type: STA Console
 
 **STA Console** is a project template used to compile the console application. The template can be based on another one and so on. The available 
-templates are listed in *elc60.cfg* configuration file:
+templates are listed in *elc60.cfg* configuration file (you can find it in the BIN folder):
 
      <templates>
         <template key="console">templates\win_console60.cfg</template>

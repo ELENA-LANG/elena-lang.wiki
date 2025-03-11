@@ -186,13 +186,19 @@ So let's look into the forward section of *win_console60.cfg* :
           function(AbortException e)
           {
           }
-        
+    
           function(Exception err)
           {
+             startUpEvents.handlingError(err);
+    
              console.writeLine(err);
     
              extern ExitLA(-1);
           }
+       }
+       finally
+       {
+          startUpEvents.stopping()
        }
     }
 

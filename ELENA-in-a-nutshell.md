@@ -218,7 +218,7 @@ entry which will print the result of the main program.
 First our main program has to be modified to return a result.
 
     public program()
-       = "the program result";
+       = "a result";
 
 Then we define the public symbol which executes the program and prints the result
 
@@ -234,7 +234,7 @@ And we have to tell the compiler that we have a new program entry:
 
 And the output is
 
-    My program returns the program result
+    My program returns a result
 
 ## Variable declaration
 

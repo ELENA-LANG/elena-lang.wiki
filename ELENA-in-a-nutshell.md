@@ -12,7 +12,7 @@ We will begin with "Hello, World!" program. To do it let's create a source file 
 
     public program()
     {
-       console.writeLine("Here my first program in ELENA!")
+       Console.writeLine("Here my first program in ELENA!")
     } 
 
 To compile the program we can use ELENA command-line compiler **elena-cli** or **elena64-cli** (for 64 bit version). For our simplest case
@@ -191,7 +191,7 @@ So let's look into the forward section of *win_console60.cfg* :
           {
              startUpEvents.handlingError(err);
     
-             console.writeLine(err);
+             Console.writeLine(err);
     
              extern ExitLA(-1);
           }
@@ -223,7 +223,7 @@ First our main program has to be modified to return a result.
 Then we define the public symbol which executes the program and prints the result
 
     public mySystemEntry =
-       console.printLine("My program returns ", forward program());
+       Console.printLine("My program returns ", forward program());
 
 NOTE that instead **writeLine** we are using an extension method **printLine** which can accept several arguments and prints them. 
 The extension is declared in **extensions** module so we will need to import it as well.

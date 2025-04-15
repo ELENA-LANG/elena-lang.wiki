@@ -86,7 +86,7 @@ The project file can contain the project for a different target machines. For ex
 Here the list of most common settings:
 
 Name | Description
------------------
+-----|------------
 project/executable | specifies an executable file path
 project/namespace | specifies the project root namespace
 project/template | specifies a project type

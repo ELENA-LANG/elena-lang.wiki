@@ -4,7 +4,7 @@
 
 ### Windows
 
-Please type <root>\bin\elena-cli and the compiler will display the helper page:
+Please type *app_root*\bin\elena-cli and the compiler will display the helper page:
 
     ELENA Command-line compiler 6.6.176 (C)2005-2025 by Aleksey Rakov, ELENA-LANG Org
     elena-cli {-key} {source-file+ | project-file}

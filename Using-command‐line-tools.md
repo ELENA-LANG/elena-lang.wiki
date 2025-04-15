@@ -54,7 +54,7 @@ The output will be:
 
 The important information is a platform name - Win_x86 and a target type STA Console.
 
-Win_x86 indicates that it 32 bit code will be generated and STA Console means that we are creating a stand-alone single-thread console application.
+Win_x86 indicates that 32-bit code will be generated and STA Console means that we are creating a stand-alone single-thread console application.
 
 If we want to have a more complex project, a project file must be created:
 

@@ -92,8 +92,11 @@ project/namespace | specifies the project root namespace
 project/template | specifies a project type
 files/module/include | specifies a source file
 
-The project type describes the type of the project. If it is only a library (no executable) it must be set to **lib60**.
-As mentioned above **console** specifies the stand-alone single-thread console application.
-**mt_console** is a multi-thread console application.
-**gui** is a stand-alone single-thread GUI application
-**vm_console** is a virtual machine single-thread console client
+Project types:
+Name | Description
+-----|------------
+lib60 | a library (no executable)
+console | a stand-alone single-thread console application
+mt_console | a stand-alone multi-thread console application
+vm_console | a virtual machine single-thread console client
+gui | a stand-alone single-thread GUI application

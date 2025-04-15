@@ -40,3 +40,60 @@ And compile it:
 
 The output will be:
 
+    ELENA Command-line compiler 6.6.176 (C)2005-2025 by Aleksey Rakov, ELENA-LANG Org
+    
+    Project: sandbox, Platform: Win_x86, Target type: STA Console
+    Cleaning up
+    Parsing sandbox.l
+    Compiling sandbox.
+    saving sandbox
+    
+    Successfully compiled
+    Linking..
+    Successfully linked
+
+The important information is a platform name - Win_x86 and a target type STA Console.
+
+Win_x86 indicates that it 32 bit code will be generated and STA Console means that we are creating a stand-alone single-thread console application.
+
+If we want to have a more complex project, a project file must be created:
+
+    <configuration>
+      <platform key="Win_x86">
+         <project>
+            <executable>translit</executable>
+         </project>
+      </platform>
+      <platform key="Win_x64">
+         <project>
+            <executable>translit64</executable>
+         </project>
+      </platform>
+      <project>
+         <namespace>translit</namespace>
+         <template>console</template>
+      </project>
+      <files>
+         <module>
+            <include>translit.l</include>
+            <include>control.l</include>
+         </module>
+      </files>
+    </configuration>
+    
+The project file can contain the project for a different target machines. For example this project can be compiled both for 32 bit version (Win_x86) and for 64 bit one (Win_x64).
+
+Here the list of most common settings:
+
+Name | Description
+-----------------
+project/executable | specifies an executable file path
+project/namespace | specifies the project root namespace
+project/template | specifies a project type
+files/module/include | specifies a source file
+
+The project type describes the type of the project. If it is only a library (no executable) it must be set to **lib60**.
+As mentioned above **console** specifies the stand-alone single-thread console application.
+**mt_console** is a multi-thread console application.
+**gui** is a stand-alone single-thread GUI application
+**vm_console** is a virtual machine single-thread console client

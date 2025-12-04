@@ -442,8 +442,8 @@ Similar the different integer types can be used and the result is the biggest op
        .writeLine(4 & 2)
        .writeLine(3 | 10000000000l)
        .writeLine(5 ^ 3)
-       .writeLine(5 $shl 2)
-       .writeLine(5 $shr 1);
+       .writeLine(5 shl:2)
+       .writeLine(5 shr:1);
 
 The result is:
 

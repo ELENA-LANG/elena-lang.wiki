@@ -513,10 +513,10 @@ Operators are ordered in the following manner, from highest precedence to lowest
 
 Category | Operators
 -------- | ---------
-Multiplication | *, /, $shl, $shr
+Multiplication | *, /, shl, shr
 Addition | +, -
 Comparisons | ==, !=, <, >, <=, >=
-Bitwise | &&, \|\|, ^^
+Bitwise | &, \|, ^
 
 #### Numerical Conversions
 

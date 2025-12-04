@@ -597,7 +597,7 @@ will generate the following result:
 Method | Description
 ------ | -----------
 Absolute | Returns the absolute value
-Inverted | Returns the inverted value
+BInverted | Returns the inverted value
 Negative | Returns the negated value
 
 These properties can be used to return negative, positive or inverted values:

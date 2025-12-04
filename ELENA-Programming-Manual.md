@@ -255,7 +255,7 @@ The output will be:
 
 A variable is a named place in the program memory (for example in the function stack) which contains a value. In the simplest case it is a reference to an object or null pointer - **nil** value. A variable name can contain any UTF-8 symbols (except special ones, white-spaces; the leading character cannot be a digit) and is case-sensitive. There are no reserved keywords. Variables with duplicate names (declared in the same scope) are not allowed. 
 
-    public program()
+    public Program()
     {
         var myFirstVariable := "Hello";
         var Δ := 1;
@@ -266,7 +266,7 @@ assigning and equivalent operators are not the same in ELENA*). The value can be
 
 The declaration and assigning can be separated:
 
-    public program()
+    public Program()
     {
         var myFirstVariable;         // declaring a new variable myFirstVariable
         myFirstVariable := "Hello";  // assigning a value
@@ -294,7 +294,7 @@ where **string** is an alias of **system'String** class.
 
 The variable type restricts the possible values of the variable. The biggest difference with statically-typed languages that the type-check happens in **run-time** (though the compiler will warn that no conversion routine was found if both variables are strong-typed). So for example the following code can be compiled but will generate a run-time error:
 
-    public program()
+    public Program()
     {
         var o := 2;
         string v := o;
@@ -330,6 +330,7 @@ Numbers are one of the most essential data types of a programming language. ELEN
 Alias | Type | Signed? | Number of bits | Smallest value | Largest value
 ----- | ---- | ------- | -------------- | -------------- | --------------
 byte | system'ByteNumber | No | 8 | 0 | 2^8 - 1
+sbyte | system'SByteNumber | Yes | 8 | -127 | 128
 short | system'ShortNumber | Yes | 16 | -2^15 | 2^15-1
 int | system'IntNumber | Yes | 32 | -2^31 | 2^31-1
 uint | system'UIntNumber | No | 32 | 0 | 2^32-1
@@ -345,10 +346,10 @@ Numbers are primitive built-in types. They could be stored directly in the progr
 
     import extensions;
 
-    public program()
+    public Program()
     {
        int n := 2;
-       console.printLine(n);
+       Console.printLine(n);
     }
 
 The result is    
@@ -406,7 +407,7 @@ x / y | Division operator
 
 The operands can be of different types. The result of the arithmetic operation, in this case, is the biggest operand type (byte < short < int < long < real). E.g. when we sum an integer and a floating-point numbers the result is floating-point. The division of two integer types are always an integer. If one of the operands is a floating-point number the division is floating point one. 
 
-    console
+    Console
        .writeLine(3*4)
        .writeLine(3*4.0r)
        .writeLine(5/2)
@@ -421,7 +422,7 @@ The result is:
 
 Several operation can be used together:
 
-     console.writeLine(1+2*3.5-3l/2);
+     Console.writeLine(1+2*3.5-3l/2);
  
 #### Bitwise Operators
 
@@ -437,7 +438,7 @@ x $shr y | bitwise **shift right** operator
 
 Similar the different integer types can be used and the result is the biggest operand type.
 
-    console
+    Console
        .writeLine(4 & 2)
        .writeLine(3 | 10000000000l)
        .writeLine(5 ^ 3)
@@ -490,9 +491,9 @@ The result of a comparison is Boolean values : **true** or **false**.
 
     import extensions;
       
-    public program()
+    public Program()
     {
-        console
+        Console
            .printLine(2.0r == 2)
            .printLine(2 == 3)
            .printLine(2 < 3)       
@@ -536,7 +537,7 @@ Here several examples:
 
     import extensions;
     
-    public program()
+    public Program()
     {
         int n := 3;
         
@@ -579,9 +580,9 @@ For examples the code:
 
     import extensions;
     
-    public program()
+    public Program()
     {
-        console
+        Console
             .printLine("8.anyMask(15)=", 8.anyMask(15))
             .printLine("8l.allMask(15)=", 8l.allMask(15))
     }
@@ -603,11 +604,11 @@ These properties can be used to return negative, positive or inverted values:
 
     import extensions;
     
-    public program()
+    public Program()
     {
         int r := -123;
         
-        console
+        Console
             .printLine(r,".Inverted = ", r.BInverted)
             .printLine(r,".Negative = ", r.Negative)
             .printLine(r,".Absolute = ", r.Absolute)
@@ -634,11 +635,11 @@ The usage is quite straightforward:
 
     import extensions;
     
-    public program()
+    public Program()
     {
         int n := 2;
         
-        console
+        Console
             .printLine(n," is odd : ", n.isOdd())
             .printLine(n," is even : ", n.isEven())
             .printLine(n," is zero : ", n.isZero())
@@ -665,9 +666,9 @@ A modulo operation is implemented in ELENA with a help of an extension method **
 
     import extensions;
     
-    public program()
+    public Program()
     {
-        console.printLine("5 % 2 = ", 5.mod(2))
+        Console.printLine("5 % 2 = ", 5.mod(2))
     }
 
 The result is as expected one:
@@ -679,18 +680,18 @@ Instead of extension method we can use an appropriate function declared in **ext
     import extensions;
     import extensions'math;
     
-    public program()
+    public Program()
     {
-        console.printLine("5 % 2 = ", modulo(5, 2))
+        Console.printLine("5 % 2 = ", modulo(5, 2))
     }
 
 A fraction of two integer numbers is always an integer. If we need an exact result we can use **realDiv** extension:
 
     import extensions;
 
-    public program()
+    public Program()
     {
-        console.printLine("5 / 2 = ", 5.realDiv(2))
+        Console.printLine("5 / 2 = ", 5.realDiv(2))
     }
 
 The output will be:
@@ -717,9 +718,9 @@ We can use either extension methods (declared in **system'math**) or functions (
     import system'math;
     import extensions'math;
     
-    public program()
+    public Program()
     {
-        console
+        Console
             .printLine("foor(5.6)=", floor(5.6r))
             .printLine("ceil(5.6)=", 5.6r.ceil())
     }
@@ -755,9 +756,9 @@ Similar both extension methods and functions can be used:
     
     Pi = RealNumber.Pi;
     
-    public program()
+    public Program()
     {
-        console
+        Console
             .printLine("sin(π/3) = ",(Pi / 3).sin())
             .printLine("cos(π/3) = ",cos(Pi / 3))
             .printLine("tan(π/3) = ",tan(Pi / 3))
@@ -790,16 +791,16 @@ A character is a 32-bit primitive value represented by **system'CharValue** clas
 
     import extensions;
      
-    public program()
+    public Program()
     {
         auto s := "♥♦♣♠";    
         
         char ch := s[0];
         int  code := ch.toInt();
         
-        console.printLine(ch);
-        console.printLine(code);
-        console.printLine(ch == code);
+        Console.printLine(ch);
+        Console.printLine(code);
+        Console.printLine(ch == code);
     }
 
 The result is:
@@ -810,7 +811,7 @@ The result is:
 
 ELENA supports character literal constant as well:
 
-    console.printLine($9829); // character literal
+    Console.printLine($9829); // character literal
 
 which will be printed like this:
 
@@ -825,7 +826,7 @@ The string literals are enclosed in double quotes:
 
 If the string itself contains double quote it should be doubled:
 
-    console.printLine("The string can contain a symbol """);
+    Console.printLine("The string can contain a symbol """);
 
 The output is:
 
@@ -833,7 +834,7 @@ The output is:
 
 Multi-line string is supported as well:
 
-    console.printLine("This is a string with
+    Console.printLine("This is a string with
     two lines");
 
 The result:
@@ -843,8 +844,8 @@ The result:
 
 An empty string can be a string literal without content or a constant **emptyString**:
 
-    console.printLine("");
-    console.printLine(emptyString);
+    Console.printLine("");
+    Console.printLine(EmptyString);
 
 #### Reading string content
 
@@ -854,13 +855,13 @@ Let's print a first, second and the last characters of the given string. As it w
 
     import extensions;
     
-    public program()
+    public Program()
     {
         auto s := "Hello";    
         
-        console.printLine(s[0]); // printing the first element
-        console.printLine(s[1]); // printing the second element
-        console.printLine(s[s.Length - 1]); // printing the last element
+        Console.printLine(s[0]); // printing the first element
+        Console.printLine(s[1]); // printing the second element
+        Console.printLine(s[s.Length - 1]); // printing the last element
     }
 
 The output is:
@@ -873,9 +874,9 @@ Let's try it with Russian word:
 
     auto s := "Привет";    
     
-    console.printLine(s[0]); // printing the first element
-    console.printLine(s[1]); // printing the second element
-    console.printLine(s[s.Length - 1]); // printing the last element
+    Console.printLine(s[0]); // printing the first element
+    Console.printLine(s[1]); // printing the second element
+    Console.printLine(s[s.Length - 1]); // printing the last element
 
 There error is raised for the second element:
 
@@ -897,9 +898,9 @@ We can actually fix the problem using UTF-16. Now every symbol is encoded in onl
 
     auto s := "Привет"w;    
     
-    console.printLine(s[0]); // printing the first element
-    console.printLine(s[1]); // printing the second element
-    console.printLine(s[s.Length - 1]); // printing the last element
+    Console.printLine(s[0]); // printing the first element
+    Console.printLine(s[1]); // printing the second element
+    Console.printLine(s[s.Length - 1]); // printing the last element
 
 And the output is:
 
@@ -914,8 +915,8 @@ To correctly read the next character, we have to use a character **Length** (for
     auto s1 := "Привет";    
     auto s2 := "你好世界"w;    
     
-    console.printLine(s1[s1[0].Length]);     // printing the second element of UTF-8 string
-    console.printLine(s2[s2[0].WideLength]); // printing the second element of UTF-16 string
+    Console.printLine(s1[s1[0].Length]);     // printing the second element of UTF-8 string
+    Console.printLine(s2[s2[0].WideLength]); // printing the second element of UTF-16 string
 
 Enumerators can be used to simplify the task:
 
@@ -923,9 +924,9 @@ Enumerators can be used to simplify the task:
     auto it := s.enumerator();   // creating a string enumerator
 
     it.next();                   // going to the first element
-    console.printLine(*it); // printing the current element  
+    Console.printLine(*it); // printing the current element  
     it.next();                   // going to the second element
-    console.printLine(*it); // printing the current element  
+    Console.printLine(*it); // printing the current element  
 
 The output as expected:
 
@@ -937,11 +938,11 @@ To read the last one we have go to the end one by one. Instead let's use an exte
     import extensions;
     import system'routines;
  
-    public program()
+    public Program()
     {
         auto s1 := "Привет";    
         
-        console.printLine(s1.LastMember);
+        Console.printLine(s1.LastMember);
     }
 
 The output is
@@ -952,9 +953,9 @@ The output is
 
 You can compare two strings:
 
-    console.printLine("""string1"" < ""string2""=", "string1" < "string2");
-    console.printLine("""string1"" > ""string2""=", "string1" > "string2");
-    console.printLine("""string1"" == ""string2""=", "string1" == "string2");
+    Console.printLine("""string1"" < ""string2""=", "string1" < "string2");
+    Console.printLine("""string1"" > ""string2""=", "string1" > "string2");
+    Console.printLine("""string1"" == ""string2""=", "string1" == "string2");
 
 with the following result:
 
@@ -966,9 +967,9 @@ Several strings or a string and a char can be concatenated. The result of the op
 
     import extensions;
     
-    public program()
+    public Program()
     {
-        console.print("Hello" + " " + " World " + $10);
+        Console.print("Hello" + " " + " World " + $10);
     }
 
 The result will be
@@ -977,7 +978,7 @@ The result will be
 
 We can insert a sub string into or delete it from given string:
 
-    console.printLine("Hillo World".delete(1,1).insert(1, "e"));
+    Console.printLine("Hillo World".delete(1,1).insert(1, "e"));
 
 The output is:
 
@@ -987,8 +988,8 @@ The first operand is a position in the given string (*note that we can corrupt t
 
 We can find a position of a sub string in the given one.
 
-    console.printLine("Hello World".indexOf(0, " "));
-    console.printLine("Hello World".indexOf(0, "!"));
+    Console.printLine("Hello World".indexOf(0, " "));
+    Console.printLine("Hello World".indexOf(0, "!"));
 
 The result will be
 
@@ -999,7 +1000,7 @@ The first operand is starting index and the second one is the sub string to be f
 
 We can return a sub string from the given one:
 
-    console.printLine("Hello World".Substring(6,5));
+    Console.printLine("Hello World".Substring(6,5));
 
 and the result is:
 
@@ -1025,9 +1026,9 @@ Every ELENA class supports **toPrintable()** method which returns a string that 
 
     import extensions;
     
-    public program()
+    public Program()
     {
-        console.printLine(console.toPrintable());
+        Console.printLine(Console.toPrintable());
     }
 
 The output will be the class name (*$private prefix indicates the class is private*):
@@ -1038,10 +1039,10 @@ Basic types override this method and return its text value:
 
     import extensions;
     
-    public program()
+    public Program()
     {
-        console.printLine(12.toPrintable());
-        console.printLine(23.4r.toPrintable());
+        Console.printLine(12.toPrintable());
+        Console.printLine(23.4r.toPrintable());
     }
 
 with the result:
@@ -1051,8 +1052,9 @@ with the result:
 
 Alternatively we can use **toString()** extension:
 
-        console.printLine(12.toString());
-        console.printLine(23.4r.toString());
+        
+        Console.printLine(12.toString());
+        Console.printLine(23.4r.toString());
 
 Similar a string supports the conversion to basic types:
 
@@ -1063,12 +1065,12 @@ The direct conversion between a character and an integer is possible, using exte
 
     import extensions;
     
-    public program()
+    public Program()
     {
         auto ch := $78;
         int code := ch.toInt();
         
-        console.printLine("code of ", ch, " is ", code);
+        Console.printLine("code of ", ch, " is ", code);
     }
 
 And the result will be:
@@ -1089,15 +1091,15 @@ A function can be named or anonymous. A named one can be public or private. Anon
         ^ x + y
     }
     
-    public program()
+    public Program()
     {
         // using named private function
-        console.printLine(F(1,2));
+        Console.printLine(F(1,2));
         
         // declaring and assigning anonymous function
         var f := (x,y){ ^ x * y};
         // invoking a function
-        console.printLine(f(1,2));    
+        Console.printLine(f(1,2));    
     }
 
 The result is:
@@ -1128,13 +1130,13 @@ Variables declared outside the function scope can be referred inside it. The app
 
     import extensions;
     
-    public program()
+    public Program()
     {
         var n := 3;
         
         var f := (x => n + x );
     
-        console.printLine(f(1))
+        Console.printLine(f(1))
     }
 
 The result will be:
@@ -1150,12 +1152,12 @@ The function arguments can be weak or strong-typed.
     Test(int x, int y)
         = x.allMask(y);
     
-    public program()
+    public Program()
     {
-        console.printLine(Test(11,4));
+        Console.printLine(Test(11,4));
 
         var test := (int x, int y => x.anyMask(y));
-        console.printLine(Test(12,4));
+        Console.printLine(Test(12,4));
     }
  
 The result is:
@@ -1178,12 +1180,12 @@ We can use variadic arguments
         ^ sum
     }
     
-    public program()
+    public Program()
     {
-        console.printLine(Sum(1));
-        console.printLine(Sum(1,2));
-        console.printLine(Sum(1,2,3));
-        console.printLine(Sum(1,2,3,4));
+        Console.printLine(Sum(1));
+        Console.printLine(Sum(1,2));
+        Console.printLine(Sum(1,2,3));
+        Console.printLine(Sum(1,2,3,4));
     }
 
 The result will be:

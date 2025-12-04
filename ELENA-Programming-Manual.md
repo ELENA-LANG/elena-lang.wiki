@@ -430,11 +430,11 @@ Bitwise operators are supported only by integer numbers.
 
 Expression | Name  
 ---------- | ---- 
-x && y | bitwise **and** operator
-x \|\| y | bitwise **or** operator
-x ^^ y | bitwise **xor** operator
-x $shl y | bitwise **shift left** operator
-x $shr y | bitwise **shift right** operator
+x & y | bitwise **and** operator
+x \| y | bitwise **or** operator
+x ^ y | bitwise **xor** operator
+x shl: y | bitwise **shift left** operator
+x shr: y | bitwise **shift right** operator
 
 Similar the different integer types can be used and the result is the biggest operand type.
 

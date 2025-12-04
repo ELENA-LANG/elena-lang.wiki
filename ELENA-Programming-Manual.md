@@ -234,17 +234,17 @@ In this case it inherits all the parent settings except the overloaded ones. The
 
 A program entry is a main program code which is called at the program startup (after some preparations). When the last statement is executed the program is terminated. Any exception happens in the main code (or in nested one) will be caught by the system handler allowing graceful program exit.
 
-To create an entry point we have to declare a public function with a name **program** and no arguments in the project root namespace (in the simplest case in any of the project source files). Writing a function is quite straightforward for anyone familiar with C-like languages:
+To create an entry point we have to declare a public function with a name **Program** and no arguments in the project root namespace (in the simplest case in any of the project source files). Writing a function is quite straightforward for anyone familiar with C-like languages:
 
-    public program()
+    public Program()
     {
     }
 
-The code is written inside curly brackets and consists of statements. A statement has to be terminated with semicolon (except the last one, where the semicolon is optional). A typical statement is a method call (a message sending), an operation or a control-flow statement. In our case we will print a text on the system console using **console** symbol. The message argument is a string literal (enclosed in double quotes):
+The code is written inside curly brackets and consists of statements. A statement has to be terminated with semicolon (except the last one, where the semicolon is optional). A typical statement is a method call (a message sending), an operation or a control-flow statement. In our case we will print a text on the system console using **Console** symbol. The message argument is a string literal (enclosed in double quotes):
 
-    public program()
+    public Program()
     {
-       console.writeLine("Hello World!");
+       Console.writeLine("Hello World!");
     }
 
 The output will be:

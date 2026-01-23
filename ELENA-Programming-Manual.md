@@ -1211,11 +1211,11 @@ When an argument can be changed inside the function it should be passed with **r
         int x := 2;
         int y := 3;
         
-        console.printLine(x,",",y);
+        Console.printLine(x,",",y);
         
         Exchange(ref x, ref y);
         
-        console.printLine(x,",",y)
+        Console.printLine(x,",",y)
     }
 
 The result is
@@ -1235,7 +1235,7 @@ The rest is a message argument list. The number of arguments should match the me
 The message function can be created dynamically or using a message literal. The message literal consists of a prefix attribute **mssg**, the message name and the number of parameters enclosed in the square brackets:
 
     var message := mssg writeLine[2];
-    message(console,"Hello");
+    message(Console,"Hello");
 
 The result is:
 
@@ -1248,7 +1248,7 @@ An extension message is invoked by **system'ExtensionMessage**. It contains the 
     var n := RealNumber.Pi / 2;
     var f := mssg sin<system'math'mathOp>[0];
     
-    console.printLine(f(n));
+    Console.printLine(f(n));
 
 The result is:
 
@@ -1259,7 +1259,7 @@ The result is:
 If the number of arguments can be different we can use the message name function. The message name literal starts with a prefix **subj** and a message name. The argument counter is not included.
 
     var m := mssg writeLine;
-    m(console,"Hello");
+    m(Console,"Hello");
 
 The result is:
 
@@ -1273,7 +1273,7 @@ ELENA supports rich set of control flow constructs : branching, looping, excepti
 
 A **BoolValue** (alias **bool**) is a boolean type that has one of two possible values : **true** and **false**. It is a typical result of comparison operations. A boolean value is required by control flow statements (though non-boolean result can be used as well, providing a conversion operation exists). It supports typical comparison and logical operations:
 
-    console
+    Console
         .printLine("true==false : ",true == false)
         .printLine("true!=false : ",true != false)
         .printLine("true and false : ",true && false)
@@ -1290,11 +1290,11 @@ The results are:
 
 A boolean inversion is implemented via **Inverted** property:
 
-    console.printLine("not ",true,"=",true.Inverted)
+    Console.printLine("not ",true,"=",true.Inverted)
 
 or using the operator:
 
-    console.printLine("not ",true,"=",!true)
+    Console.printLine("not ",true,"=",!true)
 
 and the result is:
 
@@ -1308,7 +1308,7 @@ A boolean value can be used directly for branching operation. The message **if**
     {
         var n := 2;
         
-        (n == 2).if({ console.printLine("true!") },{ console.printLine("false!") });
+        (n == 2).if({ Console.printLine("true!") },{ Console.printLine("false!") });
     }
 
 with the result:

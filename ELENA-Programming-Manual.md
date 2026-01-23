@@ -1980,7 +1980,7 @@ Though we could directly inherit the interface:
     {
         notify() 
         {
-            console.printLine("I'm notified")
+            Console.printLine("I'm notified")
         }
     }
 
@@ -2001,13 +2001,13 @@ it is unpractical, because we cannot extends the class functionality. Instead we
         // implementing an interface method
         notify() 
         {
-            console.printLine("I'm notified")
+            Console.printLine("I'm notified")
         }
         
         // implementing some other functionality
         doSomework()
         {
-            console.printLine("I'm doing some work")
+            Console.printLine("I'm doing some work")
         }
     }
     
@@ -2017,7 +2017,7 @@ it is unpractical, because we cannot extends the class functionality. Instead we
         observer.notify()
     }
     
-    public program()
+    public Program()
     {
         // creating an intance of MyClass
         auto myObject := new MyClass();
@@ -2058,13 +2058,13 @@ The class can implement several interfaces (so we can by-pass a problem with a s
         // implementing an interface method
         notify() 
         {
-            console.printLine("I'm notified")
+            Console.printLine("I'm notified")
         }
         
         // implementing the second interface
         doSomework()
         {
-            console.printLine("I'm doing some work")
+            Console.printLine("I'm doing some work")
         }
     }
     
@@ -2074,7 +2074,7 @@ The class can implement several interfaces (so we can by-pass a problem with a s
         observer.notify()
     }
     
-    public program()
+    public Program()
     {
         // creating an intance of MyClass 
         auto myObject := new MyClass();

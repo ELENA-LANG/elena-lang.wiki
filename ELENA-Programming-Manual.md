@@ -842,7 +842,7 @@ The result:
     This is a string with
     two lines
 
-An empty string can be a string literal without content or a constant **emptyString**:
+An empty string can be a string literal without content or a constant **EmptyString**:
 
     Console.printLine("");
     Console.printLine(EmptyString);
@@ -1444,7 +1444,7 @@ If we need to execute an iteration step before the condition check we can skip t
         Console.printLine("The sum is ", sum)
     }
 
-In this example we read numbers from the console until an empty line is encountered, and print the sum. A method **readLine** reads the next line of characters from the console. **emptyString** is an empty string literal constant. An extension method **toInt** converts a string to an integer.
+In this example we read numbers from the console until an empty line is encountered, and print the sum. A method **readLine** reads the next line of characters from the console. **EmptyString** is an empty string literal constant. An extension method **toInt** converts a string to an integer.
 
 The output looks like this:
 
@@ -1543,21 +1543,21 @@ Raising an exception in ELENA is straightforward.
 
 To handle it we have to write **TRY-CATCH** or **TRY-FINALLY** constructs.
 
-    public program()
+    public Program()
     {
-        console.print("Enter the first number:");
+        Console.print("Enter the first number:");
         var l := console.readLine().toInt();
         
-        console.print("Enter the second number:");
+        Console.print("Enter the second number:");
         var r := console.readLine().toInt();
     
         try
         {
-            console.printLine("The result is ", divide(l,r))
+            Console.printLine("The result is ", divide(l,r))
         }
         catch(InvalidArgumentException e)
         {
-            console.printLine("The second argument cannot be a zero")
+            Console.printLine("The second argument cannot be a zero")
         };
     }
 
@@ -1571,7 +1571,7 @@ An anonymous function declared after **catch** token is invoked if the raised ex
 
         catch(Exception e)
         {
-            console.printLine("An operation error")
+            Console.printLine("An operation error")
         };
 
 Several exception handlers can be declared inside the nested class:
@@ -1580,12 +1580,12 @@ Several exception handlers can be declared inside the nested class:
     {
         function(InvalidArgumentException e)
         {
-           console.printLine("The second argument cannot be a zero")
+           Console.printLine("The second argument cannot be a zero")
         }
         
         function(Exception e)
         {
-            console.printLine("An operation error")
+            Console.printLine("An operation error")
         }
     }
 
@@ -1595,9 +1595,9 @@ If we need to execute the code whenever an exception is raised or the code works
 
     import extensions;
     
-    public program()
+    public Program()
     {
-        console.printLine("Try");
+        Console.printLine("Try");
         try
         {
             var o := new Object();
@@ -1605,11 +1605,11 @@ If we need to execute the code whenever an exception is raised or the code works
         }
         catch(Exception e)
         {
-            console.printLine("Error!");
+            Console.printLine("Error!");
         }
         finally
         {
-            console.printLine("Finally");
+            Console.printLine("Finally");
         }
     }
 
@@ -1626,7 +1626,7 @@ If the second line is commented out the output will be:
 
 If we want to execute the code after the operation whenever an exception is raised, we can skip catch part:
 
-        console.printLine("Try");
+        Console.printLine("Try");
         try
         {
             var o := new Object();
@@ -1634,7 +1634,7 @@ If we want to execute the code after the operation whenever an exception is rais
         }
         finally
         {
-            console.printLine("Finally");
+            Console.printLine("Finally");
         }
 
 And the result is:

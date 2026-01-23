@@ -1783,11 +1783,11 @@ Declaring and using classes is straightforward for anyone familiar with C-like o
         // declaring a method named printMe
         method printMe()
         {
-            console.printLine(a)
+            Console.printLine(a)
         }
     }
     
-    public program()
+    public Program()
     {
         // creating an instance of A class
         var o := new A();
@@ -1817,7 +1817,7 @@ The classes form an hierarchy. Every one (except the super one) has a parent. If
         
         printMe()
         {
-            console.printLine("parent:",f)
+            Console.printLine("parent:",f)
         }
     }
     
@@ -1830,11 +1830,11 @@ The classes form an hierarchy. Every one (except the super one) has a parent. If
 
         printMe()
         {
-            console.printLine("child:",f)
+            Console.printLine("child:",f)
         }
     }
     
-    public program()
+    public Program()
     {
         Parent p := new Parent();
         Child c := new Child();
@@ -1895,14 +1895,14 @@ In ELENA a type (or a class) can be used directly in the code like any other sym
         // sending a message - name and returning a result of the operation 
         = class.new();
     
-    public program()
+    public Program()
     {
         // creating objects using a class directly
         var a := factory(A);
         var b := factory(B);
         
         // printing the object types
-        console
+        Console
             .printLine(a)
             .printLine(b);
     }
@@ -1920,7 +1920,7 @@ By default a class is declared private. It means it cannot be accessed outside i
 
 Now the class can be accessed either outside the library or by a reference:
 
-    public program()
+    public Program()
     {
         var b := new mylib'B()
     }
@@ -1943,11 +1943,11 @@ An abstract class is a special class used as a basis for creating specific class
         // overriding an abstract method
         run()
         {
-            console.printLine("running safely")
+            Console.printLine("running safely")
         }
     }    
     
-    public program()
+    public Program()
     {
         Bike obj := new Honda4();
         obj.run()

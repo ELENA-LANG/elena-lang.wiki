@@ -1401,11 +1401,11 @@ ELENA provides several type of loop constructs : for, while, until, do-until, do
 
     import extensions;
     
-    public program()
+    public Program()
     {
         for (var i := 0; i < 5; i++)
         {
-            console.printLine(i)
+            Console.printLine(i)
         }
     }
 
@@ -1423,25 +1423,25 @@ Similar if the loop body contains only single statement we can omit the brackets
 
     import extensions;
     
-    public program()
+    public Program()
     {
         for (var i := 0; i < 5; i++)
-            console.printLine(i)
+            Console.printLine(i)
     }
 
 If we need to execute an iteration step before the condition check we can skip the last expression. In this case the first expression will both initialize and iterate the loop variable on every step. The condition (second expression) will work similar, the loop continues until a false value is encountered. As a result the iteration step is guarantee to be executed at least once.
 
     import extensions;
     
-    public program()
+    public Program()
     {
         var sum := 0;
-        for(var line := console.readLine(); line != emptyString)
+        for(var line := Console.readLine(); line != EmptyString)
         {
             sum += line.toInt()
         };
         
-        console.printLine("The sum is ", sum)
+        Console.printLine("The sum is ", sum)
     }
 
 In this example we read numbers from the console until an empty line is encountered, and print the sum. A method **readLine** reads the next line of characters from the console. **emptyString** is an empty string literal constant. An extension method **toInt** converts a string to an integer.
@@ -1458,12 +1458,12 @@ The output looks like this:
 
     import extensions;
     
-    public program()
+    public Program()
     {
         auto s := "♥♦♣♠";
         auto e := s.enumerator();
         while (e.next()) {
-            console.printLine(*e)
+            Console.printLine(*e)
         }
     }
 
@@ -1478,12 +1478,12 @@ The opposite construct is **UNTIL**. It repeats the code until the condition is 
 
     import extensions;
     
-    public program()
+    public Program()
     {
         var n := 23;
         until(n == 0)
         {
-           console.printLine(n);
+           Console.printLine(n);
          
            n /= 3
         }
@@ -1501,7 +1501,7 @@ If we need to execute the loop at least once whatever condition is, we have to u
 
     import extensions;
     
-    public program()
+    public Program()
     {
         int counter := 5;
         int factorial := 1;
@@ -1512,7 +1512,7 @@ If we need to execute the loop at least once whatever condition is, we have to u
         }
         while(counter > 0);
         
-        console.printLine(factorial)
+        Console.printLine(factorial)
     }
 
 *Note that we have to put colon after **while** token*

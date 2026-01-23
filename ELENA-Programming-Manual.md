@@ -1383,7 +1383,7 @@ if we need only true-part, we can skip the else block.
 
 Alternatively only else part can be written:
 
-    ifnot (n == 2)
+    if:not (n == 2)
     {
         Console.printLine("n!=2")
     }

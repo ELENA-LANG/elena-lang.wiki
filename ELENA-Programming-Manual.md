@@ -2728,12 +2728,12 @@ A default constructor is an implicit (unnamed) constructor without arguments. A 
         }
     }    
     
-    public program()
+    public Program()
     {
         // create an object using default constructor  
         var a := new A();
         
-        console.printLine(a)
+        Console.printLine(a)
     }
 
 And the output is:
@@ -2747,12 +2747,12 @@ If no constructors are declared the default one is auto-generated.
     // declaring a class without constructors
     A;
     
-    public program()
+    public Program()
     {
         // create an object using default constructor  
         var a := new A();
         
-        console.printLine(a)
+        Console.printLine(a)
     }
 
 If the default constructor is internal, it cannot be called outside the module the class is declared in. 
@@ -2765,7 +2765,7 @@ be compiled:
         protected constructor() {}
     }
     
-    public program()
+    public Program()
     {
         var a := new A();
     }
@@ -2788,7 +2788,7 @@ The object still can be created if we provide a public named constructor:
         }
     }
     
-    public program()
+    public Program()
     {
         // calling a public named constructor
         var a := A.new();
@@ -2805,7 +2805,7 @@ The default constructor can be private as well. In this case, class cannot be in
     
     B : A;
     
-    public program()
+    public Program()
     {
         var b := new B();
     }
@@ -2826,7 +2826,7 @@ Unlike **sealed** classes, ones with private constructors can be inherited inter
         {
             printMe()
             {
-                console.writeLine("A.Value1")
+                Console.writeLine("A.Value1")
             }
         };
         
@@ -2834,12 +2834,12 @@ Unlike **sealed** classes, ones with private constructors can be inherited inter
         {
             printMe()
             {
-                console.writeLine("A.Value2")
+                Console.writeLine("A.Value2")
             }
         };
     }
     
-    public program()
+    public Program()
     {
         var a1 := A.Value1;
         var a2 := A.Value2;
@@ -2864,23 +2864,23 @@ Named constructors are constructors with explicitly stated names. In many aspect
         // declaring a default constructor
         constructor()
         {
-            console.writeLine("default constructor")
+            Console.writeLine("default constructor")
         }
         
         // declaring a named constructor with an integer argument
         constructor new(int arg)
         {
-            console.writeLine("A.new<int>[2]")
+            Console.writeLine("A.new<int>[2]")
         }
         
         // declaring a second named constructor with an integer argument
         constructor load(int arg)
         {
-            console.writeLine("A.load<int>[2]")
+            Console.writeLine("A.load<int>[2]")
         }
     }
     
-    public program()
+    public Program()
     {
         // creating a class using a default constructor
         var a1 := new A();        
@@ -2906,11 +2906,11 @@ If default constructor is not explicitly declared the protected one is auto-gene
     {
         constructor new(int arg)
         {
-            console.writeLine("A.new<int>[2]")
+            Console.writeLine("A.new<int>[2]")
         }
     }
     
-    public program()
+    public Program()
     {
         // will generate a compile-time error
         var a1 := new A();    
@@ -2923,13 +2923,13 @@ We can invoke another named-constructor from a constructor. To do it the resend 
         // declaring a default constructor
         constructor()
         {
-            console.writeLine("default constructor")
+            Console.writeLine("default constructor")
         }     
         
         // declaring a named constructor with an integer argument
         constructor new(int arg)
         {
-            console.writeLine("A.new<int>[2]")
+            Console.writeLine("A.new<int>[2]")
         }
         
         // declaring a second named constructor with an integer argument
@@ -2937,11 +2937,11 @@ We can invoke another named-constructor from a constructor. To do it the resend 
             // declaring a resending expression
             <= new(arg)
         {
-            console.writeLine("A.load<int>[2]")
+            Console.writeLine("A.load<int>[2]")
         }
     }
     
-    public program()
+    public Program()
     {
         var a := A.load(1);    
     }
@@ -2958,13 +2958,13 @@ Similar the parent constructor could be called (providing the class does not con
     {
         constructor()
         {
-            console.writeLine("base default constructor")
+            Console.writeLine("base default constructor")
         } 
         
         // declaring a named constructor with an integer argument
         constructor new(int arg)
         {
-            console.writeLine("Base.new<int>[2]")
+            Console.writeLine("Base.new<int>[2]")
         }
     }
     
@@ -2973,7 +2973,7 @@ Similar the parent constructor could be called (providing the class does not con
         // declaring a default constructor
         constructor()
         {
-            console.writeLine("A default constructor")
+            Console.writeLine("A default constructor")
         } 
                 
         // declaring a second named constructor with an integer argument
@@ -2981,11 +2981,11 @@ Similar the parent constructor could be called (providing the class does not con
             // invoking a parent constructor
             <= super new(arg)
         {
-            console.writeLine("A.load<int>[2]")
+            Console.writeLine("A.load<int>[2]")
         }
     }
     
-    public program()
+    public Program()
     {
         var a := A.load(1);    
     }
@@ -3004,7 +3004,7 @@ If we want to call the parent constructor with the same name we have to declare 
     {
         constructor new()
         {
-            console.printLine("parent constructor")
+            Console.printLine("parent constructor")
         }
     }
     
@@ -3014,11 +3014,11 @@ If we want to call the parent constructor with the same name we have to declare 
             // declaring redirection to the parent
             <= super new()
         {
-            console.printLine("child constructor")
+            Console.printLine("child constructor")
         }
     }
     
-    public program()
+    public Program()
     {
         Child.new();
     }
@@ -3048,7 +3048,7 @@ convert the instance of a specified type if there is a conversion constructor wi
         }
     }
     
-    public program()
+    public Program()
     {
         A a := new A();
         
@@ -3068,26 +3068,26 @@ Constructors like normal methods can be dispatched based on the passed arguments
     {
         constructor new(int arg)
         {
-            console.printLine("Passing an integer to named constructor")
+            Console.printLine("Passing an integer to named constructor")
         }
         
         constructor new(string arg)
         {
-            console.printLine("Passing a string to named constructor")
+            Console.printLine("Passing a string to named constructor")
         }
         
         constructor(int arg)
         {
-            console.printLine("Passing an integer to unnamed constructor")
+            Console.printLine("Passing an integer to unnamed constructor")
         }
         
         constructor(string arg)
         {
-            console.printLine("Passing a string to unnamed constructor")
+            Console.printLine("Passing a string to unnamed constructor")
         }
     }
     
-    public program()
+    public Program()
     {
         // compile-time dispatching
         A a1 := A.new(1);
@@ -3157,7 +3157,7 @@ Typecasting constructor is the only way to create a **string** class (one with v
             = new object[](n);
     }
     
-    public program()
+    public Program()
     {
         var myArray := MyArray.allocate(3);
     } 
@@ -3173,11 +3173,11 @@ an exception is raised. The method which implements the method resolving is call
         // declaring a method
         callMe()
         {
-            console.writeLine("I'm called")
+            Console.writeLine("I'm called")
         }
     }
     
-    public program()
+    public Program()
     {
         var a := new A();
         // invoking a method by sending a message
@@ -3195,14 +3195,14 @@ The method body is placed after the brackets. In normal cases the code is enclos
     {
         methodWithoutArgs()
         {
-           console.writeLine("A method body is placed here")
+           Console.writeLine("A method body is placed here")
         }
         
         methodWithWeakArgs(arg1, arg2)
         {
-            console.write("methodWithWeakArgs is called with two args:");
-            console.writeLine(arg1);
-            console.writeLine(arg2);
+            Console.write("methodWithWeakArgs is called with two args:");
+            Console.writeLine(arg1);
+            Console.writeLine(arg2);
         }
         
         methodWithStrongTypedArgs(int arg1, string arg2)
@@ -3216,18 +3216,18 @@ All methods should return the value. If the return statement is not specified, t
     {
         myMethod()
         {
-            console.writeLine("myMethod is called and return")
+            Console.writeLine("myMethod is called and return")
             // the returning value is not specified, so the method returns an instance
             // to the current class
         }
     }
     
-    public program()
+    public Program()
     {
         var a := new A();
         
         var retVal := a.myMethod();
-        console.write(retVal);
+        Console.write(retVal);
     }
 
 And the result is:
@@ -3246,12 +3246,12 @@ To return a value from the method we have to use a return operator - **^**. It t
         }
     }
     
-    public program()
+    public Program()
     {
         var a := new A();
         
         var retVal := a.sum(1,2);
-        console.write(retVal);
+        Console.write(retVal);
     }
 
 The program will print the sum of two numbers:
@@ -3292,7 +3292,7 @@ declare **private** attribute:
         // declaring a private method
         private myPrivateMethod()
         { 
-            console.writeLine("private method is fired")
+            Console.writeLine("private method is fired")
         } 
 
         // declaring a public method
@@ -3303,7 +3303,7 @@ declare **private** attribute:
         }   
     }
 
-    public program()
+    public Program()
     {
         var a := new A();
         a.privateMethodTester() 
@@ -3315,7 +3315,7 @@ And the result is:
 
 If we would like to call it directly, an exception is raised:
 
-    public program()
+    public Program()
     {
         var a := new A();
         a.myPrivateMethod() 
@@ -3338,7 +3338,7 @@ all class children we have to declare **protected** one:
         // declaring a protected method
         protected myProtectedMethod()
         {
-            console.writeLine("A-secific call")
+            Console.writeLine("A-secific call")
         } 
         
         // declaring a public method to invoke the protected one
@@ -3353,11 +3353,11 @@ all class children we have to declare **protected** one:
         // overridong the protected method
         protected myProtectedMethod()
         {
-            console.writeLine("B-secific call")
+            Console.writeLine("B-secific call")
         }         
     }
     
-    public program()
+    public Program()
     {
         var a := new A();
         // calling a protected method from A
@@ -3379,11 +3379,11 @@ The last visibility attribute is **internal**. All internal methods are accessib
         // declaring internal method  
         internal myInternalMethod()
         {
-            console.writeLine("Internal method fired")
+            Console.writeLine("Internal method fired")
         } 
     }
     
-    public program()
+    public Program()
     {
         auto a := new A();
     
@@ -3393,7 +3393,7 @@ The last visibility attribute is **internal**. All internal methods are accessib
 
 Note that ELENA is a dynamic language, so in normal case any message can be send. That's why to enforce the method visibility we have to deal only with compile-time dispatching. So for example the same code will not work if the variable is weak:
 
-    public program()
+    public Program()
     {
         // declaring a weak-typed variable 
         var a := new A();
@@ -3416,11 +3416,11 @@ There are two built-in method variables in every class method : **self** and **s
         {
             // self refers to the message target - 
             // an instance of class A
-            console.printLine(self)
+            Console.printLine(self)
         }
     }
     
-    public program()
+    public Program()
     {
         var a := new A();
         
@@ -3442,7 +3442,7 @@ We have to use **self** variable if we want to invoke another method of the same
         {
             // self refers to the message target - 
             // an instance of class A
-            console.printLine(self)
+            Console.printLine(self)
         }
         
         invokeWhoAmI()
@@ -3452,7 +3452,7 @@ We have to use **self** variable if we want to invoke another method of the same
         }
     }
     
-    public program()
+    public Program()
     {
         var a := new A();
         
@@ -3472,7 +3472,7 @@ The result is the same:
     {
         test()
         {
-            console.printLine("Base.test()")
+            Console.printLine("Base.test()")
         }
     } 
     
@@ -3483,11 +3483,11 @@ The result is the same:
             // calling the parent method
             super.test();
             
-            console.printLine("A.test()");        
+            Console.printLine("A.test()");        
         }
     }
     
-    public program()
+    public Program()
     {
         var a := new A();
         
@@ -3568,16 +3568,16 @@ run-time (so called message dispatching).
         // but different signatures
         myMethod(int n)
         {
-            console.printLine("myMethod<int>(",n,")")
+            Console.printLine("myMethod<int>(",n,")")
         }
         
         myMethod(string s)
         {
-            console.printLine("myMethod<string>(",s,")")
+            Console.printLine("myMethod<string>(",s,")")
         }
     }  
     
-    public program()
+    public Program()
     {
         auto o := new A();
         // overloading a message in compile-time
@@ -3610,19 +3610,19 @@ If no method matches the arguments an exception is invoked:
         // but different signatures
         myMethod(int n)
         {
-            console.printLine("myMethod<int>(",n,")")
+            Console.printLine("myMethod<int>(",n,")")
         }
         
         myMethod(string s)
         {
-            console.printLine("myMethod<string>(",s,")")
+            Console.printLine("myMethod<string>(",s,")")
         }
     }  
     
     // declaring a dummy class
     B;
     
-    public program()
+    public Program()
     {
         var o := new A();
         // dispatching a message in run-time
@@ -3648,25 +3648,25 @@ We can declare a default message handler which will be called for any non-resolv
         // but different signatures
         myMethod(int n)
         {
-            console.printLine("myMethod<int>(",n,")")
+            Console.printLine("myMethod<int>(",n,")")
         }
         
         myMethod(string s)
         {
-            console.printLine("myMethod<string>(",s,")")
+            Console.printLine("myMethod<string>(",s,")")
         }
         
         // default method
         myMethod(o)
         {
-            console.printLine("deault myMethod(",o,")")
+            Console.printLine("deault myMethod(",o,")")
         }    
     }   
         
     // declaring a dummy class
     B;
     
-    public program()
+    public Program()
     {
         var o := new A();
         // dispatching a message in run-time    
@@ -3689,11 +3689,11 @@ Variadic functions are functions which take a variable number of arguments. For 
 
     import extensions;
     
-    public program()
+    public Program()
     {
-        console.print("variadic function ", "can ", "take ");
-        console.print("any ", "number ", "of ", "arguments ");
-        console.printLine("!")
+        Console.print("variadic function ", "can ", "take ");
+        Console.print("any ", "number ", "of ", "arguments ");
+        Console.printLine("!")
     }
 
 Variadic methods can mix normal and variadic arguments. But the variadic argument should be the last one. The variadic argument starts with **params** attribute and should be an array type.
@@ -3719,13 +3719,13 @@ Variadic methods can mix normal and variadic arguments. But the variadic argumen
         }
     }
     
-    public program()
+    public Program()
     {
         // variadic argument can be empty
-        console.printLine(Ops.sum(1));
+        Console.printLine(Ops.sum(1));
         // or contains "any" number of arguments
-        console.printLine(Ops.sum(1,2));
-        console.printLine(Ops.sum(1,2,3,4,5));
+        Console.printLine(Ops.sum(1,2));
+        Console.printLine(Ops.sum(1,2,3,4,5));
     }
 
 The result is:
@@ -3746,11 +3746,11 @@ A variadic argument can be boxed into normal array automatically:
             var o := args;
             
             // print a boxed variadic argument as a collection 
-            console.printLine(o.asEnumerable())
+            Console.printLine(o.asEnumerable())
         }
     }
     
-    public program()
+    public Program()
     {
         Ops.boxVArg(1,2.0r,"abc");
     }
@@ -3768,7 +3768,7 @@ In some cases we have to pass a variadic argument further into another variadic 
         concat(params int[] args)
         {
             string ret ;
-            for(int i := 0, i < args.Length, i += 1)
+            for(int i := 0; i < args.Length; i++)
             {
                 if (ret == nil) {
                     ret := ""
@@ -3784,7 +3784,7 @@ In some cases we have to pass a variadic argument further into another variadic 
         int sum(params int[] args)
         {
             int sum := 0;
-            for(int i := 0, i < args.Length, i += 1)
+            for(int i := 0; i < args.Length; i++)
             {
                 sum := sum + args[i]
             };
@@ -3795,12 +3795,12 @@ In some cases we have to pass a variadic argument further into another variadic 
         sumAndPrint(params int[] args)
         {
             // passing variadic argument further
-            console.printLine("sum(",self.concat(params args),")=",
+            Console.printLine("sum(",self.concat(params args),")=",
                 self.sum(params args));
         }
     }
     
-    public program()
+    public Program()
     {
         Ops.sumAndPrint(1,2,3,4,5);
     }
@@ -3828,15 +3828,15 @@ To declare a "by reference" argument it must be preceded by **ref** attribute. S
         v2 := tmp
     }
     
-    public program()
+    public Program()
     {
         var o1 := 2;
         var o2 := "abc";
         
-        console.printLine("before:",o1,",",o2);
+        Console.printLine("before:",o1,",",o2);
         // passing byref parameters
         exchange(ref o1, ref o2);
-        console.printLine("after:",o1,",",o2)
+        Console.printLine("after:",o1,",",o2)
     }
 
 The result is:
@@ -3866,13 +3866,13 @@ The result is:
         }
     }
     
-    public program()
+    public Program()
     {
         // we can declare byref arguments just in-place
         minMax(ref int min, ref int max, 1,3,-4,7);
         
-        console.printLine("min is ", min);
-        console.printLine("max is ", max);
+        Console.printLine("min is ", min);
+        Console.printLine("max is ", max);
     }
 
 The output is:
@@ -4000,12 +4000,12 @@ Let's implement mixin classes to simulate multiple-inheritance. A mixin is a cla
         dispatch() => CameraFeature;
     }
      
-    public program()
+    public Program()
     {
        var cp := new CameraPhone();
      
-       console.writeLine(cp.cameraMsg);
-       console.writeLine(cp.mobileMsg)
+       Console.writeLine(cp.cameraMsg);
+       Console.writeLine(cp.mobileMsg)
     }
 
 And the result is:
@@ -4026,17 +4026,17 @@ A Generic method is a special type of the methods which accepts any incoming mes
         // declaring a generic method accepting any method with a single argument 
         generic(n)
         {
-            console.printLine("generic[2]")
+            Console.printLine("generic[2]")
         }
         
         // declaring a generic method accepting any method with two arguments 
         generic(n1,n2)
         {
-            console.printLine("generic[3]")
+            Console.printLine("generic[3]")
         }
     }
     
-    public program()
+    public Program()
     {
         var a := new A();
         a.testMe(2);
@@ -4059,16 +4059,16 @@ It is possible to identify the incoming message using built-in variable **__rece
         generic(n)
         {
             // __received refers to the current message
-            console.printLine("message ",__received," is invoked")
+            Console.printLine("message ",__received," is invoked")
         }
         
         generic(n1,n2)
         {
-            console.printLine("message ",__received," is invoked")
+            Console.printLine("message ",__received," is invoked")
         }
     }
     
-    public program()
+    public Program()
     {
         var a := new A();
         a.testMe(2);
@@ -4090,11 +4090,11 @@ Properties are special sort of class members used to mimic field-like syntax. Th
 
     import extensions;
     
-    public program()
+    public Program()
     {
         var s := "MyString";
         // accessing a class property is quite straight-forward
-        console.printLine("s.Length=",s.Length);
+        Console.printLine("s.Length=",s.Length);
     }
 
 The output is:
@@ -4114,11 +4114,11 @@ In simplest case the property declaration is quite straight-forward and consists
         X = x;
     }
     
-    public program()
+    public Program()
     {
         var a := new A();
         
-        console.printLine("a.X=",a.X);
+        Console.printLine("a.X=",a.X);
     }
 
 The result is:
@@ -4143,11 +4143,11 @@ In case the get-method requires several code lines, the full get-method declarat
         }
     }
     
-    public program()
+    public Program()
     {
         var a := new A();
         
-        console.printLine("a.RealX=",a.RealX);
+        Console.printLine("a.RealX=",a.RealX);
     }
 
 with the following result:
@@ -4173,14 +4173,14 @@ If we need to set a property value, set-method should be declared as well:
         }
     }
     
-    public program()
+    public Program()
     {
         var a := new A();
         
         // setting a property value
         a.X := 3;
         
-        console.printLine("a.X=",a.X);
+        Console.printLine("a.X=",a.X);
     }
 
 The result is:
@@ -4223,11 +4223,11 @@ We can use **prop** property templates to simplify our code:
         printMe()
         {
             // we can use the field directly
-            console.printLine("A.X=",X)
+            Console.printLine("A.X=",X)
         }
     }
     
-    public program()
+    public Program()
     {
         // outside the class the appropriate property can be used
         var a := new A();

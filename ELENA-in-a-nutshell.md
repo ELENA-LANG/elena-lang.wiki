@@ -854,8 +854,8 @@ The method will be invoked every time we have to typecast the decorator. We can 
 
  After this we can dynamically inherit this interface and create a proxy class:
 
-    var proxyType := type.__inheritProxy();
-    var proxy := proxyType.__newProxy(self);
+    var proxy := ::{ dispatch() => self; };
+    proxy.__injectInferface(type);
 
 So our final code will look like this:
 

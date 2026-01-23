@@ -2113,12 +2113,12 @@ The singleton class is declared with **singleton** attribute. It can be referred
         }
     }
     
-    public program()
+    public Program()
     {
         var str := "My string";
         
         // calling a singleton method
-        console.printLine("Calling StringHelpers.First(""",str,""")=", 
+        Console.printLine("Calling StringHelpers.First(""",str,""")=", 
              StringHelpers.first(str))
     }
 
@@ -2153,11 +2153,11 @@ In most cases the use of structs is quite straightforward.
        
        printMe()
        {
-           console.printLine("Record(",x,",",y,")");
+           Console.printLine("Record(",x,",",y,")");
        }
     }    
     
-    public program()
+    public Program()
     {
         // creating a struct
         auto r := new Record(2, 4);
@@ -2206,11 +2206,11 @@ In normal cases extension classes is never used directly (except in mixins). To 
         // every member of the extension is an extension method
         printMe()
         {
-            console.printLine("I'm printing ", self);
+            Console.printLine("I'm printing ", self);
         }
     }
     
-    public program()
+    public Program()
     {
         // invoking an extension method for various types
         2.printMe();
@@ -2230,11 +2230,11 @@ Extensions methods are used in ELENA in many places. For example **print** and *
     {
         printMe()
         {
-            console.printLine("I'm printing myself");
+            Console.printLine("I'm printing myself");
         }
     }
     
-    public program()
+    public Program()
     {
         auto o := new MyClass();
         o.printMe();
@@ -2246,7 +2246,7 @@ The correct method will be invoked:
 
 But if the object is of weak type, the extension will be called:
 
-    public program()
+    public Program()
     {
         var o := new MyClass();
         o.printMe();
@@ -2265,7 +2265,7 @@ Extensions can be weak one, meaning that they can extends any object (or instanc
     {
         printMe()
         {
-            console.printLine("I'm printing MyClass");
+            Console.printLine("I'm printing MyClass");
         }
     }
     
@@ -2273,7 +2273,7 @@ Extensions can be weak one, meaning that they can extends any object (or instanc
     {
     }
     
-    public program()
+    public Program()
     {
         auto o := new MyClass();
         o.printMe();
@@ -2297,7 +2297,7 @@ The extension can be resolved both in compile and run time. The compiler tries t
         // extending an instance of A 
         whoAmI()
         {
-            console.printLine("I'm instance of A")
+            Console.printLine("I'm instance of A")
         }
     }
     
@@ -2306,11 +2306,11 @@ The extension can be resolved both in compile and run time. The compiler tries t
         // extending an instance of B 
         whoAmI()
         {
-            console.printLine("I'm instance of B")
+            Console.printLine("I'm instance of B")
         }
     }
     
-    public program()
+    public Program()
     {
         // declaring weak-typed variables
         var a := new A();
@@ -2390,11 +2390,11 @@ The fields can be accessed in the method by their name.
         printX()
         {
             // field is referred by its name
-            console.printLine("MyClass.x=",x)
+            Console.printLine("MyClass.x=",x)
         }    
     }    
     
-    public program()
+    public Program()
     {
         var o := new MyClass();
         
@@ -2422,11 +2422,11 @@ If a local variable and a field names are the same we can use **this** prefix to
         printX()
         {
             // field is directly referred using this prefix
-            console.printLine("MyClass.x=",this x)
+            Console.printLine("MyClass.x=",this x)
         }    
     }
     
-    public program()
+    public Program()
     {
         var o := new MyClass(3);
         
@@ -2455,7 +2455,7 @@ Constructors are traditional place to initialize the fields. But in some cases i
 
 In this case, we could not declare a constructor at all and use the default one:
 
-    public program()
+    public Program()
     {
         var p := new Record();
     }
@@ -2477,11 +2477,11 @@ And of course we could use it for initializing class fields right in the code:
         
         printMe()
         {
-            console.printLine("x:",x,",y:",y)
+            Console.printLine("x:",x,",y:",y)
         }
     }
     
-    public program()
+    public Program()
     {
         var p := new Point
         {

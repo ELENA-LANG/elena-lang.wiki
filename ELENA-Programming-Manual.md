@@ -1348,7 +1348,7 @@ If right operands are not functions the operator returns true-part if the lopera
 
     var n := 2;
     
-    Console.printLine(n == 2 ? "n==2" : "n!=2");
+    Console.printLine((n == 2) ? "n==2" : "n!=2");
 
 with the similar result:
 

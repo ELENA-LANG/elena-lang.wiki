@@ -1304,7 +1304,7 @@ A boolean value can be used directly for branching operation. The message **if**
 
     import extensions;
     
-    public program()
+    public Program()
     {
         var n := 2;
         

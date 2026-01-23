@@ -592,7 +592,7 @@ This approach can be used with mixins as well:
         var a := new A();
         var b := new B();
         
-        var cloneOfA := lscript.interpret(
+        var cloneOfA := LScript.interpretLine(
         "{
             bar() { system'Console.writeLine(""bar from clone""); }      
             

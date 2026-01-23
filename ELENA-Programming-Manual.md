@@ -387,8 +387,8 @@ For unsigned, short or byte integers, both conversions are possible with a loss 
         int  n := 300;
         
         short s := n; // works
-        byte  b := n; // works, but the value is 44
         int  sn := x; // works, but the value is -2 
+        byte  b := n; // fails with an out of range exception
 
 ### Mathematical Operations and Functions
 

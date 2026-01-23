@@ -2515,7 +2515,7 @@ Read-only fields are special type of class fields which can be initialized only 
         printMe()
         {
             // can be used in class methods but cannot be changed
-            console.printLine("MyClass.x=",x)
+            Console.printLine("MyClass.x=",x)
         }
     }
 
@@ -2535,7 +2535,7 @@ Let's implement a singleton pattern (*Note that we declare a dynamic singleton t
         
         callMe()
         {
-            console.printLine("I'm a singleton")
+            Console.printLine("I'm a singleton")
         }
         
         // declaring a static field
@@ -2556,7 +2556,7 @@ Let's implement a singleton pattern (*Note that we declare a dynamic singleton t
         }
     }
     
-    public program()
+    public Program()
     {
         DynamicSingleton.Instance.callMe();
     }
@@ -2573,11 +2573,11 @@ Static singleton (declared with **singleton** attribute) can have static fields 
         
         printMe()
         {
-            console.printLine(mySingletonField)
+            Console.printLine(mySingletonField)
         }
     }
     
-    public program()
+    public Program()
     {
         MySingleton.printMe()
     }

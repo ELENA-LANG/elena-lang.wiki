@@ -10,7 +10,7 @@ In this series of posts we will learn ELENA in details. Let's start!
 
 We will begin with "Hello, World!" program. To do it let's create a source file (e.g. "sample1.l") and write the following code: 
 
-    public program()
+    public Program()
     {
        Console.writeLine("Here my first program in ELENA!")
     } 
@@ -86,7 +86,7 @@ and the output will be following:
 
 To see the main program let's type:
 
-    >program
+    >Program
     
     @parent  system'Object
     @flag  elClosed
@@ -94,16 +94,16 @@ To see the main program let's type:
     @flag  elRole
     @flag  elSealed
     @flag  elStateless
-    #1: @function program.function:#invoke
+    #1: @function Program.function:#invoke
 
 As it was said above, we see that the function is in fact a class. Flag **elStateless** indicates that it is a singleton.
 And it contains a special method - **function[0]**
 
 We can print its content as well:
 
-    >program.1
+    >Program.1
     
-    @function program.function:#invoke
+    @function Program.function:#invoke
                xflush       sp:0
                open           :4, :0
                store        fp:1
@@ -179,7 +179,7 @@ So let's look into the forward section of *win_console60.cfg* :
     {
        try
        {
-          forward program();
+          forward Program();
        }
        catch::
        {
@@ -207,9 +207,9 @@ So let's look into the forward section of *win_console60.cfg* :
 
 As you see the entry symbol invokes the function **entry**. Inside the function we can see try-catch block around the proper program entry call:
 
-    forward program();
+    forward Program();
 
-With a help of the compiler magic, **forward program** is resolved automatically. All we need is to declare a function named **program** inside
+With a help of the compiler magic, **forward Program** is resolved automatically. All we need is to declare a function named **Program** inside
 the program main namespace. 
 
 Is it possible to override the program entry? Yes. We can easily define our own entry wrapper. Let's do it. For example we can define the
@@ -217,13 +217,13 @@ entry which will print the result of the main program.
 
 First our main program has to be modified to return a result.
 
-    public program()
+    public Program()
        = "a result";
 
 Then we define the public symbol which executes the program and prints the result
 
     public mySystemEntry =
-       Console.printLine("My program returns ", forward program());
+       Console.printLine("My program returns ", forward Program());
 
 NOTE that instead **writeLine** we are using an extension method **printLine** which can accept several arguments and prints them. 
 The extension is declared in **extensions** module so we will need to import it as well.
@@ -245,29 +245,29 @@ read this value or change it. In the simplest case to declare variable we have t
 
 We can assign a value to it:
 
-    myFirstName := console.readLine();
+    myFirstName := Console.readLine();
 
 *Note that it is a first point where ELENA syntax diverges from C-style one and follows in footsteps of Pascal and Smalltalk. The difference
 between **:=** (assignment) and **=** (equivalence) does play a role in the language.*
 
 We can make both a declaration and an assignment in one line:
 
-    var mySecondName := console.readLine();
+    var mySecondName := Console.readLine();
 
 The variables are used to store some values for further use in the code. So let's do it:
 
     import extensions;
     
-    public program()
+    public Program()
     {
-       console.write("Enter your first name:");
+       Console.write("Enter your first name:");
        var myFirstName;
-       myFirstName := console.readLine();
+       myFirstName := Console.readLine();
     
-       console.write("Enter your last name:");
-       var myLastName := console.readLine();
+       Console.write("Enter your last name:");
+       var myLastName := Console.readLine();
     
-       console.printLine("Hello, ", myFirstName, " ", myLastName);
+       Console.printLine("Hello, ", myFirstName, " ", myLastName);
     }    
 
 ## Classes and functions
@@ -280,10 +280,10 @@ the request with a help of a method table - a list of mapping between the messag
 
 So our operation
 
-    console.write("Enter your first name:");
+    Console.write("Enter your first name:");
 
 can be interpreted as an operation of sending a message **write[2]** (where a number inside the square brackets indicate a number of
-arguments plus the message target) to the object **console**.
+arguments plus the message target) to the object **Console**.
 
 *Note: it is important to take this into account when considering how the method call is implemented in ELENA, in the most generic case
 the actual code which is invoked are defined inside the target dispatcher. The message is passed as a special constant and it is possible
@@ -297,7 +297,7 @@ So how we can declare a class. It is quite straight-forward:
        
        method doMyFirstOperation()
        {
-          console.writeLine("My first method is invoked"); 
+          Console.writeLine("My first method is invoked"); 
        }
     }
 
@@ -306,7 +306,7 @@ myFirstMethod() contains the method code which prints the greeting from our firs
 
 To use the object we have to create an instance of it by calling a constructor.
 
-    public program()
+    public Program()
     {
        var myFirstObject := new MyFirstClass();
 
@@ -331,7 +331,7 @@ are placed inside brackets and are comma separated:
 
 To call a function all we need is to write a function name placing arguments inside brackets:
 
-    public program()
+    public Program()
     {
        invokeMyClass(new MyFirstClass());  
     }
@@ -348,11 +348,11 @@ So let's write an example. We will declare a class and defines the method **foo*
     {
        foo(param)
        {
-           console.writeLine(param)
+           Console.writeLine(param)
        }
     }
     
-    public program()
+    public Program()
     {
        var a := new A();
        a.foo("bar")
@@ -369,8 +369,8 @@ and look into the generated code:
     ELENA command line ByteCode Viewer 5.2.82 (C)2011-2020 by Alexei Rakov
     program3.nl module loaded
 
-    >program.1
-    @method program.#invoke
+    >Program.1
+    @method Program.#invoke
         open       1h
         pusha      
         pushr      0
@@ -450,7 +450,7 @@ In dynamic language you may always ignore types and pass any object as you wish.
     {
         bar()
         {
-            console.printLine("bar")
+            Console.printLine("bar")
         }
     }
         
@@ -458,12 +458,12 @@ In dynamic language you may always ignore types and pass any object as you wish.
     {
         proceed(o)
         {     
-            console.print(o,":");
+            Console.print(o,":");
             o.bar()
         }
     }
     
-    public program() 
+    public Program() 
     {
         var a := new A();
         C.proceed(a)
@@ -482,7 +482,7 @@ be of course to check the object type:
     {
         bar()
         {
-            console.printLine("bar")
+            Console.printLine("bar")
         }
     }
         
@@ -490,7 +490,7 @@ be of course to check the object type:
     {
         foo()
         {
-            console.printLine("foo")
+            Console.printLine("foo")
         }
     }
     
@@ -498,7 +498,7 @@ be of course to check the object type:
     {
         proceed(o)
         {
-            console.print(o,":");
+            Console.print(o,":");
             if (o.instanceOf(A))
             {
                 o.bar()
@@ -510,7 +510,7 @@ be of course to check the object type:
         }
     }
     
-    public program() 
+    public Program() 
     {
         var a := new A();
         var b := new B();
@@ -546,7 +546,7 @@ This approach can be used with mixins as well:
     {
         bar()
         {
-            console.printLine("bar")
+            Console.printLine("bar")
         }
         
         reactToC(c)
@@ -559,7 +559,7 @@ This approach can be used with mixins as well:
     {
         foo()
         {
-            console.printLine("foo")
+            Console.printLine("foo")
         }
         
         reactToC(c)
@@ -582,19 +582,19 @@ This approach can be used with mixins as well:
         
         proceed(o)
         {
-            console.print(o,":");
+            Console.print(o,":");
             o.reactToC(self)
         }
     }
     
-    public program() 
+    public Program() 
     {
         var a := new A();
         var b := new B();
         
         var cloneOfA := lscript.interpret(
         "{
-            bar() { system'console.writeLine(""bar from clone""); }      
+            bar() { system'Console.writeLine(""bar from clone""); }      
             
             reactToC(c) { c.proceedA(self); }  
         }");
@@ -623,7 +623,7 @@ in compile-time if there is enough information. Then the argument type is not kn
     {
         bar()
         {
-            console.writeLine("bar")
+            Console.writeLine("bar")
         }    
     }
     
@@ -631,7 +631,7 @@ in compile-time if there is enough information. Then the argument type is not kn
     {
         foo()
         {
-            console.writeLine("foo")
+            Console.writeLine("foo")
         }    
     }
     
@@ -640,25 +640,25 @@ in compile-time if there is enough information. Then the argument type is not kn
         // declaring multi-method proceed
         proceed(A a)
         {
-            console.print(a,":");
+            Console.print(a,":");
             a.bar()
         }
         
         proceed(B b)
         {
-            console.print(b,":");
+            Console.print(b,":");
             b.foo()
         }
         
         // default handler
         proceed(o)
         {
-            console.printLine(o,": unknown");
+            Console.printLine(o,": unknown");
         }
         
     }
     
-    public program()
+    public Program()
     {
         var a := new A();
         var b := new B();
@@ -721,7 +721,7 @@ for example **decorator** pattern.
     {
         bar()
         {
-            console.writeLine("bar")
+            Console.writeLine("bar")
         }    
     }
     
@@ -729,7 +729,7 @@ for example **decorator** pattern.
     {
         foo()
         {
-            console.writeLine("foo")
+            Console.writeLine("foo")
         }    
     }
     
@@ -737,13 +737,13 @@ for example **decorator** pattern.
     {
         proceed(IA a)
         {
-            console.print(a,":");
+            Console.print(a,":");
             a.bar()
         }
         
         proceed(IB b)
         {
-            console.print(b,":");
+            Console.print(b,":");
             b.foo()
         }
     
@@ -762,13 +762,13 @@ This approach works quite well. But what if we would like to introduce a mixin. 
         
         generic()
         {
-            console.print("decorating ");
+            Console.print("decorating ");
             
             __received(target)
         }
     }
 
-    public program()
+    public Program()
     {
         var a := new A();
         var b := new B();
@@ -859,7 +859,7 @@ The method will be invoked every time we have to typecast the decorator. We can 
 
 So our final code will look like this:
 
-    public program()
+    public Program()
     {
         var a := new A();
         var b := new B();

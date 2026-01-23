@@ -839,12 +839,12 @@ But what to do with the second interface. Of course we could provide the second 
     
         generic cast()
         {
-            var type := __received.__getFirstSignatureMember();
-            
-            var proxyType := type.__inheritProxy();
-            var proxy := proxyType.__newProxy(self);
-            
-            ^ __received(proxy);
+           var type := __received.__getFirstSignatureMember();
+           
+           var proxy := ::{ dispatch() => self; };
+           proxy.__injectInferface(type);
+              
+           ^ __received(proxy);
         }
     }
     

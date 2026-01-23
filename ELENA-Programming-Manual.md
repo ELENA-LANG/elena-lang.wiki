@@ -1319,7 +1319,7 @@ with the result:
 
     var n := 2;
     
-    console.printLine((n != 2).iif("true", "false") )
+    Console.printLine((n != 2).iif("true", "false") )
 
 The output is as expected:
 
@@ -1331,12 +1331,12 @@ ELENA supports built-in branching operator **?**. It requires that an loperand i
 
     import extensions;
 
-    public program()
+    public Program()
     {
         var n := 2;
         
-        (n == 2) ? { console.printLine("n==2") };
-        (n == 3) ? { console.printLine("n==3") } ! { console.printLine("n!=3") }
+        (n == 2) ? { Console.printLine("n==2") };
+        (n == 3) ? { Console.printLine("n==3") } ! { Console.printLine("n!=3") }
     }
 
 The following result will be printed:
@@ -1348,7 +1348,7 @@ If right operands are not functions the operator returns true-part if the lopera
 
     var n := 2;
     
-    console.printLine(n == 2 ? "n==2" : "n!=2");
+    Console.printLine(n == 2 ? "n==2" : "n!=2");
 
 with the similar result:
 
@@ -1363,11 +1363,11 @@ Let's start with **if-else**, known for many.
     var n := 2;
     if (n == 2)
     {
-        console.printLine("n==2")
+        Console.printLine("n==2")
     }
     else
     {
-        console.printLine("n!=2")
+        Console.printLine("n!=2")
     }
 
 the result is
@@ -1378,20 +1378,20 @@ if we need only true-part, we can skip the else block.
 
     if (n == 2)
     {
-        console.printLine("n==2")
+        Console.printLine("n==2")
     }
 
 Alternatively only else part can be written:
 
     ifnot (n == 2)
     {
-        console.printLine("n!=2")
+        Console.printLine("n!=2")
     }
  
 If the code brackets contains only single statement we can write the statement directly - if it is the last block:
 
     if(n == 2)
-       console.printLine("n==2");
+       Console.printLine("n==2");
 
 #### Looping statements
 

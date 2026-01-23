@@ -1660,9 +1660,9 @@ A typical symbol use case is a value which can be reused further in the code:
     
     real PiOver2 = RealNumber.Pi / 2;
     
-    public program()
+    public Program()
     {
-        console.printLine("sin(",PiOver2,")=", sin(PiOver2))
+        Console.printLine("sin(",PiOver2,")=", sin(PiOver2))
     }
 
 Here we declare a private strong-typed symbol PiOver2. The type can be omitted. In this case it will be a weak typed value. The result is:
@@ -1678,11 +1678,11 @@ If the symbol value can be calculated in compile-time we can declare a constant 
     
     public const int N = 3;
     
-    public program()
+    public Program()
     {
         for (int i := 0; i < N; i++)
         {
-            console.printLine(i,"^2=", sqr(i))
+            Console.printLine(i,"^2=", sqr(i))
         }
     }
 
@@ -1699,11 +1699,11 @@ A normal symbols is evaluated every time it is used. A static symbol is a specia
     import extensions;
     import extensions'math;
     
-    static inputedNumber = console.print("Enter the number:").readLine().toInt();
+    static inputedNumber = Console.print("Enter the number:").readLine().toInt();
     
-    public program()
+    public Program()
     {
-        console.printLine(inputedNumber,"^3 = ", power(inputedNumber, 3))
+        Console.printLine(inputedNumber,"^3 = ", power(inputedNumber, 3))
     }
 
 In this example the symbol is evaluated only once and the entered value is preserved, so the number should be entered only once:
@@ -1717,11 +1717,11 @@ A preloaded symbol is a special symbol which is automatically evaluated on the p
 
     import extensions;
     
-    onModuleUse : preloaded = console.printLine("Starting");
+    onModuleUse : preloaded = Console.printLine("Starting");
     
-    public program()
+    public Program()
     {
-        console.printLine("Hello World")
+        Console.printLine("Hello World")
     }
 
 The output is:

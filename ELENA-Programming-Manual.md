@@ -302,7 +302,7 @@ The variable type restricts the possible values of the variable. The biggest dif
   
 and the output is:
 
-    system'IntNumber : Method typecast:#cast[1] not found
+    system'IntNumber : Method typecast:#cast<system'String>[1] not found    
     Call stack:
     sandbox'program.function:#invoke:sandbox.l(4)
     system'$private'entry.function:#invoke:app.l(5)

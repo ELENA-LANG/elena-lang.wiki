@@ -2596,11 +2596,11 @@ Class constants are constants declared on the level of the class. They can be in
     
        printNickname()
        {
-          console.printLine(nickName);
+          Console.printLine(nickName);
        }
     }
     
-    public program()
+    public Program()
     {
        var a := new A();
        a.printNickname();
@@ -2621,7 +2621,7 @@ There is a special case of the class constants: accumulators. They can be used t
         // declaring inheritable static method (it will be accessible in all derived classes)
         sealed static printFamily()
         {
-            console.printLine(theFamily.asEnumerable())
+            Console.printLine(theFamily.asEnumerable())
         }
     }
     
@@ -2637,12 +2637,12 @@ There is a special case of the class constants: accumulators. They can be used t
         this theFamily += B;
     }    
     
-    public program()
+    public Program()
     {
-        console.print("A:");
+        Console.print("A:");
         A.printFamily();
         
-        console.print("B:");
+        Console.print("B:");
         B.printFamily();
     }
 

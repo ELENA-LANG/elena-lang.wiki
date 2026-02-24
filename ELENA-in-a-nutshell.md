@@ -6,7 +6,7 @@ into your applications. Both stand-alone applications and Virtual machine client
 
 In this series of posts we will learn ELENA in details. Let's start!
 
-*Hello world example*
+# Hello world example
 
 We will begin with "Hello, World!" program. To do it let's create a source file (e.g. "sample1.l") and write the following code: 
 
@@ -46,7 +46,7 @@ And now it can be executed:
     Here my first program in ELENA!
 
 The source code is quite simple and easy to understand. For the console application the main program must be declared inside 
-a public function with a name **program**. In our case the program prints a string to the screen. **console** is a special object
+a public function with a name **Program** (the current convention is the names of classes and symbols must start with a capital letter). In our case the program prints a string to the screen. **Console** is a special object
 implementing basic operations with a console (we call it a symbol). The method **writeLine** does exactly what we expect : prints 
 the string and moves the cursor to the new line. 
 
@@ -107,7 +107,7 @@ We can print its content as well:
                xflush       sp:0
                open           :4, :0
                store        fp:1
-               call     symbol:system'console
+               call     symbol:system'Console
                store        fp:2
                xstore       sp:1, strconst:Here my first program in ELENA!
                peek         fp:2
@@ -123,21 +123,23 @@ We can print its content as well:
     >
 
 The program is encoded with byte-code - intermediate code which is translated by JIT compiler either during the program linkage or on the fly 
-by the virtual machine. Here is a list of some of them:
+by the virtual machine. Here is a list of some bytecodes:
 
 opcode| Description
 -------- | -----------
-open  |  opens a new procedure frame
-store | saves an object accumulator into the stack
-call  | calls a function
-mov   | assigns a constant to the data accumulator
-peek  | loads an object from the stack
-close | closes the current procedure frame and restore the previous
+call f  | calls a function f
+call m, r  | calls a method m in the class r directly
+close n2 | closes the current procedure frame and restore the previous, releasing a data stack 
+mov m   | assigns a constant to the data accumulator
+open n1, n2  |  opens a new procedure frame with managed stack size n1 and data stack size n2
+peek  fi | gets an object from the stack at a frame position fi
+store fi | stores an object accumulator at a frame position fi
+store si | stores an object accumulator at a stack position si (e.g. from the stack top)
 quit | exits the procedure
+xstore si, r | stores the constant r at the stack position si
 
-At the moment we don't need to understand it exactly, it is enough to take a first look at it. The code is simple. The **console** symbol and
-a literal constant are stored into the stack (sp[0], sp[1]). After that the message **writeLine[2]** is send to the console (inside the square brackets is
-the number of arguments).
+At the moment we don't need to understand it exactly, it is enough to take a first look at it. The code is simple. The **Console** symbol and
+a literal constant are stored into the stack (sp[0], sp[1]). After that the message **writeLine[2]** is send to the console (inside the square brackets is the number of arguments).
 
 ## System and Program Entries
 

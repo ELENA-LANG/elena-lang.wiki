@@ -6,7 +6,7 @@ into your applications. Both stand-alone applications and Virtual machine client
 
 In this series of posts we will learn ELENA in details. Let's start!
 
-# Hello world example
+## Hello world example
 
 We will begin with "Hello, World!" program. To do it let's create a source file (e.g. "sample1.l") and write the following code: 
 

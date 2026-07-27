@@ -139,7 +139,7 @@ CPU | OS
 ---------- | -----------
 x86 | Windows / Linux
 x86-64 | Windows / Linux
-Aarch64 | Linux
+Aarch64 | Linux / MacOS
 PPC64le | Linux
 
 The following project targets are supported:
